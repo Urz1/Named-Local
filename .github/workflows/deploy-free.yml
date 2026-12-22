@@ -1,0 +1,72 @@
+# Push to main -> migrate the database and deploy the API, the website and the admin app to
+# Cloudflare Workers (free plan). One-time setup: GitHub secrets CLOUDFLARE_API_TOKEN and
+# CLOUDFLARE_ACCOUNT_ID (docs/RUNBOOK.md, "Automatic deploys").
+name: Deploy production
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false # never interrupt a migration half way
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Tests and type checks
+        run: |
+          pnpm typecheck
+          pnpm test
+
+      - name: Migrate database
+        working-directory: apps/api
+        run: pnpm exec wrangler d1 migrations apply DB --remote --env production
+
+      - name: Deploy API
+        working-directory: apps/api
+        run: pnpm exec wrangler deploy --env production --var BUILD_SHA:${{ github.sha }}
+
+      - name: Build and deploy website
+        working-directory: apps/web
+        env:
+          NODE_ENV: production
+          PUBLIC_API_URL: https://api.whenaiasks.com
+          PUBLIC_SITE_URL: https://whenaiasks.com
+          PUBLIC_TURNSTILE_SITE_KEY: 0x4AAAAAAG898DLzVVwtbq9S # public site key, not a secret
+        run: |
+          pnpm build
+          rm -rf .wrangler-out && mkdir .wrangler-out
+          cp -r .cloudflare/output/v1/workers/default/bundle .cloudflare/output/v1/workers/default/assets .wrangler-out/
+          rm -rf .cloudflare/output
+          ../api/node_modules/.bin/wrangler deploy --config wrangler.deploy.jsonc
+
+      - name: Build and deploy admin
+        working-directory: apps/admin
+        run: |
+          NODE_ENV=production pnpm build
+          ../api/node_modules/.bin/wrangler deploy
+
+      - name: Smoke test
+        run: |
+          sleep 10
+          curl -fsS https://api.whenaiasks.com/api/health | grep -q '"ok":true'
+          curl -fsS -o /dev/null https://whenaiasks.com/
+          curl -fsS -o /dev/null https://app.whenaiasks.com/
