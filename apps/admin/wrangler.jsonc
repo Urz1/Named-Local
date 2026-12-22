@@ -2,6 +2,7 @@
   // Admin dashboard: static Vite build + a tiny Worker that forwards /api/* to the API Worker.
   "name": "named-local-admin",
   "main": "worker/index.ts",
+  "routes": [{ "pattern": "app.whenaiasks.com", "custom_domain": true }],
   "compatibility_date": "2026-12-17",
   "assets": {
     "directory": "./dist",

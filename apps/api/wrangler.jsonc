@@ -196,6 +196,7 @@
     },
     "production": {
       "name": "named-local-api",
+      "routes": [{ "pattern": "api.whenaiasks.com", "custom_domain": true }],
       "vars": {
         "ENVIRONMENT": "production",
         "BUILD_SHA": "unknown",
