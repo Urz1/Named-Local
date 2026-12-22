@@ -1,0 +1,13 @@
+{
+  // Deploys the built Astro site (pnpm build) as a Cloudflare Worker with static assets.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "named-local-web",
+  "main": ".wrangler-out/bundle/entry.mjs",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".wrangler-out/assets",
+    "binding": "ASSETS"
+  },
+  "observability": { "enabled": true }
+}
