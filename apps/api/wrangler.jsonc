@@ -207,7 +207,7 @@
         {
           "binding": "DB",
           "database_name": "named-local-prod",
-          "database_id": "REPLACE_WITH_PROD_D1_ID",
+          "database_id": "b5a2fd68-1c5d-4aac-b890-233dc9b69f5d",
           "migrations_dir": "../../packages/db/migrations"
         }
       ],
