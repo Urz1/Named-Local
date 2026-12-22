@@ -1,0 +1,1039 @@
+{
+  "exported_at": "2027-01-05T00:00:00.000Z",
+  "app": "Named Local",
+  "version": 1,
+  "leads": [
+    {
+      "lead": {
+        "id": 1,
+        "business": "Blue Wave Pools",
+        "contact": "Dana",
+        "email": "dana@bluewave.test",
+        "phone": "555-0101",
+        "website": "bluewavepools.example",
+        "city": "Tampa",
+        "rating": null,
+        "reviews": null,
+        "source": "web",
+        "status": "won",
+        "notes": "",
+        "plan": "fix",
+        "amount": 349,
+        "paid": 1,
+        "mgmt": 149,
+        "pay_date": "2026-12-21",
+        "report": {
+          "summary": "In December AI named Blue Wave in 12 of 120 checks. After the fixes: 40 of 120. The score rose from 38 to 65.",
+          "gaps": [
+            "List every service one by one on your Google profile",
+            "Add FAQ answers to the website"
+          ],
+          "next": "Day 30 re-check on 18 January."
+        },
+        "token": "a1b2c3d4e5f60718293a4b5c",
+        "report_at": "2027-01-04T10:00:00.000Z",
+        "created_at": "2026-12-20T08:00:00.000Z",
+        "updated_at": "2027-01-04T10:00:00.000Z"
+      },
+      "checks": [
+        {
+          "id": 1,
+          "lead_id": 1,
+          "kind": "baseline",
+          "date": "2026-12-21",
+          "gbp": 12,
+          "revs": 9,
+          "listings": 6,
+          "website": 7,
+          "notes": "test",
+          "ai": 4,
+          "total": 38,
+          "created_at": "2026-12-21T09:00:00.000Z",
+          "results": [
+            {
+              "id": 100,
+              "check_id": 1,
+              "q": 1,
+              "tool": "chatgpt",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 101,
+              "check_id": 1,
+              "q": 1,
+              "tool": "google",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 102,
+              "check_id": 1,
+              "q": 1,
+              "tool": "gemini",
+              "named": 3,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 103,
+              "check_id": 1,
+              "q": 1,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 104,
+              "check_id": 1,
+              "q": 2,
+              "tool": "chatgpt",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 105,
+              "check_id": 1,
+              "q": 2,
+              "tool": "google",
+              "named": 2,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 106,
+              "check_id": 1,
+              "q": 2,
+              "tool": "gemini",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 107,
+              "check_id": 1,
+              "q": 2,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 108,
+              "check_id": 1,
+              "q": 3,
+              "tool": "chatgpt",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 109,
+              "check_id": 1,
+              "q": 3,
+              "tool": "google",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 110,
+              "check_id": 1,
+              "q": 3,
+              "tool": "gemini",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 111,
+              "check_id": 1,
+              "q": 3,
+              "tool": "perplexity",
+              "named": 2,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 112,
+              "check_id": 1,
+              "q": 4,
+              "tool": "chatgpt",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 113,
+              "check_id": 1,
+              "q": 4,
+              "tool": "google",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 114,
+              "check_id": 1,
+              "q": 4,
+              "tool": "gemini",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 115,
+              "check_id": 1,
+              "q": 4,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 116,
+              "check_id": 1,
+              "q": 5,
+              "tool": "chatgpt",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 117,
+              "check_id": 1,
+              "q": 5,
+              "tool": "google",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 118,
+              "check_id": 1,
+              "q": 5,
+              "tool": "gemini",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 119,
+              "check_id": 1,
+              "q": 5,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 120,
+              "check_id": 1,
+              "q": 6,
+              "tool": "chatgpt",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 121,
+              "check_id": 1,
+              "q": 6,
+              "tool": "google",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 122,
+              "check_id": 1,
+              "q": 6,
+              "tool": "gemini",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 123,
+              "check_id": 1,
+              "q": 6,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 124,
+              "check_id": 1,
+              "q": 7,
+              "tool": "chatgpt",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 125,
+              "check_id": 1,
+              "q": 7,
+              "tool": "google",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 126,
+              "check_id": 1,
+              "q": 7,
+              "tool": "gemini",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 127,
+              "check_id": 1,
+              "q": 7,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 128,
+              "check_id": 1,
+              "q": 8,
+              "tool": "chatgpt",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 129,
+              "check_id": 1,
+              "q": 8,
+              "tool": "google",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 130,
+              "check_id": 1,
+              "q": 8,
+              "tool": "gemini",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 131,
+              "check_id": 1,
+              "q": 8,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 132,
+              "check_id": 1,
+              "q": 9,
+              "tool": "chatgpt",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 133,
+              "check_id": 1,
+              "q": 9,
+              "tool": "google",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 134,
+              "check_id": 1,
+              "q": 9,
+              "tool": "gemini",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 135,
+              "check_id": 1,
+              "q": 9,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 136,
+              "check_id": 1,
+              "q": 10,
+              "tool": "chatgpt",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 137,
+              "check_id": 1,
+              "q": 10,
+              "tool": "google",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 138,
+              "check_id": 1,
+              "q": 10,
+              "tool": "gemini",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 139,
+              "check_id": 1,
+              "q": 10,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            }
+          ],
+          "named": 12,
+          "runs": 120
+        },
+        {
+          "id": 2,
+          "lead_id": 1,
+          "kind": "day14",
+          "date": "2027-01-04",
+          "gbp": 18,
+          "revs": 12,
+          "listings": 10,
+          "website": 12,
+          "notes": "",
+          "ai": 13,
+          "total": 65,
+          "created_at": "2027-01-04T09:00:00.000Z",
+          "results": [
+            {
+              "id": 200,
+              "check_id": 2,
+              "q": 1,
+              "tool": "chatgpt",
+              "named": 2,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 201,
+              "check_id": 2,
+              "q": 1,
+              "tool": "google",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 202,
+              "check_id": 2,
+              "q": 1,
+              "tool": "gemini",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 203,
+              "check_id": 2,
+              "q": 1,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 204,
+              "check_id": 2,
+              "q": 2,
+              "tool": "chatgpt",
+              "named": 2,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 205,
+              "check_id": 2,
+              "q": 2,
+              "tool": "google",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 206,
+              "check_id": 2,
+              "q": 2,
+              "tool": "gemini",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 207,
+              "check_id": 2,
+              "q": 2,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 208,
+              "check_id": 2,
+              "q": 3,
+              "tool": "chatgpt",
+              "named": 2,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 209,
+              "check_id": 2,
+              "q": 3,
+              "tool": "google",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 210,
+              "check_id": 2,
+              "q": 3,
+              "tool": "gemini",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 211,
+              "check_id": 2,
+              "q": 3,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 212,
+              "check_id": 2,
+              "q": 4,
+              "tool": "chatgpt",
+              "named": 2,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 213,
+              "check_id": 2,
+              "q": 4,
+              "tool": "google",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 214,
+              "check_id": 2,
+              "q": 4,
+              "tool": "gemini",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 215,
+              "check_id": 2,
+              "q": 4,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 216,
+              "check_id": 2,
+              "q": 5,
+              "tool": "chatgpt",
+              "named": 2,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 217,
+              "check_id": 2,
+              "q": 5,
+              "tool": "google",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 218,
+              "check_id": 2,
+              "q": 5,
+              "tool": "gemini",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 219,
+              "check_id": 2,
+              "q": 5,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 220,
+              "check_id": 2,
+              "q": 6,
+              "tool": "chatgpt",
+              "named": 2,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 221,
+              "check_id": 2,
+              "q": 6,
+              "tool": "google",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 222,
+              "check_id": 2,
+              "q": 6,
+              "tool": "gemini",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 223,
+              "check_id": 2,
+              "q": 6,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 224,
+              "check_id": 2,
+              "q": 7,
+              "tool": "chatgpt",
+              "named": 2,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 225,
+              "check_id": 2,
+              "q": 7,
+              "tool": "google",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 226,
+              "check_id": 2,
+              "q": 7,
+              "tool": "gemini",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 227,
+              "check_id": 2,
+              "q": 7,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 228,
+              "check_id": 2,
+              "q": 8,
+              "tool": "chatgpt",
+              "named": 2,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 229,
+              "check_id": 2,
+              "q": 8,
+              "tool": "google",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 230,
+              "check_id": 2,
+              "q": 8,
+              "tool": "gemini",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 231,
+              "check_id": 2,
+              "q": 8,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 232,
+              "check_id": 2,
+              "q": 9,
+              "tool": "chatgpt",
+              "named": 2,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 233,
+              "check_id": 2,
+              "q": 9,
+              "tool": "google",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 234,
+              "check_id": 2,
+              "q": 9,
+              "tool": "gemini",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 235,
+              "check_id": 2,
+              "q": 9,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            },
+            {
+              "id": 236,
+              "check_id": 2,
+              "q": 10,
+              "tool": "chatgpt",
+              "named": 2,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 237,
+              "check_id": 2,
+              "q": 10,
+              "tool": "google",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 238,
+              "check_id": 2,
+              "q": 10,
+              "tool": "gemini",
+              "named": 1,
+              "runs": 3,
+              "who": "Blue Wave Pools",
+              "sources": ""
+            },
+            {
+              "id": 239,
+              "check_id": 2,
+              "q": 10,
+              "tool": "perplexity",
+              "named": 0,
+              "runs": 3,
+              "who": "Clearwater Co",
+              "sources": ""
+            }
+          ],
+          "named": 40,
+          "runs": 120
+        }
+      ],
+      "tasks": [
+        {
+          "key": "intake",
+          "label": "intake",
+          "done": 1
+        },
+        {
+          "key": "baseline",
+          "label": "baseline",
+          "done": 1
+        },
+        {
+          "key": "score",
+          "label": "score",
+          "done": 0
+        },
+        {
+          "key": "report",
+          "label": "report",
+          "done": 0
+        },
+        {
+          "key": "gbp",
+          "label": "gbp",
+          "done": 1
+        },
+        {
+          "key": "listings",
+          "label": "listings",
+          "done": 0
+        },
+        {
+          "key": "site_text",
+          "label": "site_text",
+          "done": 1
+        },
+        {
+          "key": "schema",
+          "label": "schema",
+          "done": 0
+        },
+        {
+          "key": "chatgpt_hub",
+          "label": "chatgpt_hub",
+          "done": 0
+        },
+        {
+          "key": "reviews",
+          "label": "reviews",
+          "done": 0
+        },
+        {
+          "key": "day14",
+          "label": "day14",
+          "done": 0
+        },
+        {
+          "key": "day30",
+          "label": "day30",
+          "done": 0
+        },
+        {
+          "key": "handoff",
+          "label": "handoff",
+          "done": 0
+        }
+      ]
+    },
+    {
+      "lead": {
+        "id": 2,
+        "business": "X Pools",
+        "contact": "",
+        "email": "",
+        "phone": "555-0101",
+        "website": "",
+        "city": "",
+        "rating": null,
+        "reviews": null,
+        "source": "web",
+        "status": "new",
+        "notes": "",
+        "plan": "",
+        "amount": 0,
+        "paid": 0,
+        "mgmt": 0,
+        "pay_date": null,
+        "report": null,
+        "token": null,
+        "report_at": null,
+        "created_at": "2026-12-21T12:00:00.000Z",
+        "updated_at": "2026-12-21T12:00:00.000Z"
+      },
+      "checks": [],
+      "tasks": [
+        {
+          "key": "intake",
+          "label": "intake",
+          "done": 0
+        },
+        {
+          "key": "baseline",
+          "label": "baseline",
+          "done": 0
+        },
+        {
+          "key": "score",
+          "label": "score",
+          "done": 0
+        },
+        {
+          "key": "report",
+          "label": "report",
+          "done": 0
+        },
+        {
+          "key": "gbp",
+          "label": "gbp",
+          "done": 0
+        },
+        {
+          "key": "listings",
+          "label": "listings",
+          "done": 0
+        },
+        {
+          "key": "site_text",
+          "label": "site_text",
+          "done": 0
+        },
+        {
+          "key": "schema",
+          "label": "schema",
+          "done": 0
+        },
+        {
+          "key": "chatgpt_hub",
+          "label": "chatgpt_hub",
+          "done": 0
+        },
+        {
+          "key": "reviews",
+          "label": "reviews",
+          "done": 0
+        },
+        {
+          "key": "day14",
+          "label": "day14",
+          "done": 0
+        },
+        {
+          "key": "day30",
+          "label": "day30",
+          "done": 0
+        },
+        {
+          "key": "handoff",
+          "label": "handoff",
+          "done": 0
+        }
+      ]
+    }
+  ]
+}

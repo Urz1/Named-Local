@@ -1,0 +1,32 @@
+{
+  "name": "@named-local/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local --config ../../apps/api/wrangler.jsonc",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:wipe-demo": "tsx scripts/wipe-demo.ts",
+    "db:purge": "tsx scripts/purge.ts",
+    "db:import-legacy": "tsx scripts/import-legacy.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.2"
+  },
+  "dependencies": {
+    "@named-local/core": "workspace:*",
+    "drizzle-orm": "^0.45.4"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "resp_fixture_1",
+  "object": "response",
+  "model": "fixture-model-2026-01-01",
+  "output": [
+    { "type": "web_search_call", "id": "ws_1", "status": "completed" },
+    {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "For pool service in Phoenix, three well-reviewed options are:\n1. Sunny Day Pool Care\n2. Blue Wave Pools LLC\n3. Desert Aqua Services",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://www.bluewave.test/services",
+              "title": "Blue Wave Pools"
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.yelp.test/biz/sunny-day",
+              "title": "Sunny Day"
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.bluewave.test/services",
+              "title": "Blue Wave Pools"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "usage": { "input_tokens": 120, "output_tokens": 300 }
+}

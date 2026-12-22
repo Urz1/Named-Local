@@ -1,0 +1,18 @@
+---
+import { owner, ownerIsPlaceholder } from "../config/site";
+const rows: [string, string][] = [
+  ["Name", owner.name],
+  ["Address", owner.address],
+  ["Email", owner.email],
+];
+---
+<dl class="card" style="max-width:var(--nl-measure)">
+  {rows.map(([k, v]) => (
+    <>
+      <dt style="font-weight:600">{k}</dt>
+      <dd style="margin:0 0 0.75rem">
+        {ownerIsPlaceholder(v) ? <span data-placeholder>{v} (to be added before launch)</span> : k === "Email" ? <a href={`mailto:${v}`}>{v}</a> : v}
+      </dd>
+    </>
+  ))}
+</dl>

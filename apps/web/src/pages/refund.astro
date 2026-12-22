@@ -1,0 +1,33 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { price } from "../lib/money";
+---
+<Legal title="Refund Policy" description="When Named Local refunds in full, and when it does not." path="/refund/" tagline="Plain words.">
+  <h2>The short version</h2>
+  <p>I refund in full if I do not deliver the work as described, or if you are not satisfied with the quality of the work within 14 days of receiving the Fix report. I do not refund because AI did not mention you, because I do not control AI answers.</p>
+
+  <h2>Free AI Check: $0</h2>
+  <p>There is nothing to refund. The check is free. If it shows nothing to fix, you pay nothing and we stop there.</p>
+
+  <h2>AI Visibility Fix: {price("fix")} once ({price("launch")} launch price for the first 5)</h2>
+  <ul>
+    <li>Full refund if I do not deliver the Fix as described, including the day 14 and day 30 re-checks.</li>
+    <li>Full refund if you are not satisfied with the quality of the work within 14 days of receiving the Fix report. No questions asked.</li>
+    <li>Full refund if the free check shows nothing to fix. In that case I will not charge you at all.</li>
+    <li>No refund because ChatGPT, Google AI, Gemini or Perplexity did not mention you. I fix the information AI tools read. I do not control AI answers and I cannot promise a mention.</li>
+    <li>No refund after 14 days from receiving the Fix report, unless I failed to deliver the work.</li>
+  </ul>
+
+  <h2>Fix + Watch: {price("fixwatch")} once, then $149/month</h2>
+  <ul>
+    <li>The Fix part follows the rules above.</li>
+    <li>The Watch part (monthly re-checks) can be cancelled any time. You pay only for months already run.</li>
+    <li>If I miss two monthly re-checks in a row, that month is refunded.</li>
+  </ul>
+
+  <h2>How to ask for a refund</h2>
+  <p>Reply to the email that sent you your report, or write to the email address below with your business name and the word "refund". I reply within 1 business day. Refunds go back to the same payment method, usually within 5 to 10 business days.</p>
+
+  <h2>What "quality of the work" means</h2>
+  <p>It means the tasks listed on the offer page were done: the Google Business Profile cleanup, the matching listings, the website text and FAQ, the schema and crawler check, the review requests, the ChatGPT Business Hub claim, and the day 14 and day 30 re-checks with a before/after report. It does not mean a higher score or a mention.</p>
+</Legal>

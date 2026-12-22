@@ -1,0 +1,109 @@
+/* Shared base styles. Import after tokens.css. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body {
+  margin: 0;
+  background: var(--nl-bg);
+  color: var(--nl-text);
+  font: var(--nl-text-base) / 1.65 var(--nl-font-body);
+  overflow-x: hidden;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--nl-font-display);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--nl-space-4);
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--nl-text-2xl);
+}
+h2 {
+  font-size: var(--nl-text-xl);
+}
+h3 {
+  font-size: var(--nl-text-lg);
+}
+p {
+  margin: 0 0 var(--nl-space-4);
+}
+a {
+  color: var(--nl-link);
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  color: var(--nl-teal-900);
+}
+:focus-visible {
+  outline: 3px solid var(--nl-focus);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+img,
+svg {
+  max-width: 100%;
+}
+.wrap {
+  width: min(100% - 2.5rem, var(--nl-page));
+  margin-inline: auto;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--nl-teal-800);
+  color: #fff;
+  padding: var(--nl-space-3) var(--nl-space-4);
+  z-index: 100;
+}
+.skip:focus {
+  left: var(--nl-space-3);
+  top: var(--nl-space-3);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nl-space-2);
+  min-height: 48px;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--nl-radius);
+  background: var(--nl-teal-800);
+  color: #fff;
+  font: 600 1rem / 1.2 var(--nl-font-body);
+  border: 2px solid var(--nl-teal-800);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover {
+  background: var(--nl-teal-900);
+  border-color: var(--nl-teal-900);
+  color: #fff;
+}
+.btn[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--nl-teal-800);
+}
+.btn--ghost:hover {
+  background: var(--nl-teal-100);
+  color: var(--nl-teal-900);
+}

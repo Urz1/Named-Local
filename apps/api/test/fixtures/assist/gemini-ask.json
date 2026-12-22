@@ -1,0 +1,37 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          { "text": "Highly rated pool companies in Phoenix include " },
+          { "text": "Blue Wave Pools and Sunny Day Pool Care." }
+        ]
+      },
+      "groundingMetadata": {
+        "webSearchQueries": ["best pool service phoenix"],
+        "groundingChunks": [
+          {
+            "web": {
+              "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AAA",
+              "title": "bluewave.test"
+            }
+          },
+          {
+            "web": {
+              "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/BBB",
+              "title": "Sunny Day Pools"
+            }
+          },
+          { "web": { "uri": "https://www.yelp.test/biz/sunny-day", "title": "Yelp" } }
+        ]
+      }
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 90,
+    "candidatesTokenCount": 150,
+    "thoughtsTokenCount": 50
+  },
+  "modelVersion": "fixture-gemini-2026-01-01"
+}

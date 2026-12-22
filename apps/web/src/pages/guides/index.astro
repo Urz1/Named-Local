@@ -1,0 +1,28 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const guides = (await getCollection("guides")).sort((a, b) => a.data.order - b.data.order);
+---
+<Base
+  title="Guides for pool service owners"
+  description="Plain-language guides for pool service and repair owners: Google visibility, reviews, first customers, and whether AI tools name your business."
+  path="/guides/"
+  og="/og/guides.png"
+>
+  <div class="wrap page-head">
+    <h1>Guides for pool service owners</h1>
+    <p class="lede">Plain-language guides. No jargon. No sales pitch inside.</p>
+  </div>
+  <div class="wrap">
+    <ul class="guide-list">
+      {guides.map((g) => (
+        <li class="card">
+          <a class="title" href={`/guides/${g.id}/`}>{g.data.title}</a>
+          <p style="margin:0.4rem 0 0">{g.data.standfirst}</p>
+        </li>
+      ))}
+    </ul>
+    <p style="margin-top:var(--nl-space-6)"><a href="/">Back to the home page</a></p>
+  </div>
+</Base>

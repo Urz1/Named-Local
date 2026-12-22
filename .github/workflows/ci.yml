@@ -1,0 +1,134 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - name: Admin app, no `any` types
+        run: pnpm --filter @named-local/admin check:any
+      - name: Admin app, bundle budget (gzip)
+        run: pnpm --filter @named-local/admin check:bundle
+
+  admin-e2e:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @named-local/admin exec playwright install --with-deps chromium
+      # Starts the real Worker on a throwaway local D1 with a throwaway owner, builds the admin app,
+      # then runs the golden path (login -> lead -> baseline -> publish -> public link) and axe on
+      # every screen in light and dark. Any serious or critical axe violation fails the job.
+      - name: Playwright (golden path + axe)
+        run: pnpm --filter @named-local/admin e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: admin-test-output
+          path: apps/admin/test-results
+
+  deploy-preview:
+    needs: verify
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Deploy API preview
+        working-directory: apps/api
+        run: pnpm exec wrangler deploy --env preview --var BUILD_SHA:${{ github.sha }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  web-e2e:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @named-local/web exec playwright install --with-deps chromium
+      # Playwright builds the site, starts the real Worker on a throwaway local D1,
+      # submits the lead form with Cloudflare's published Turnstile test keys, and runs axe + SEO checks.
+      - name: Playwright (form end to end, axe, SEO)
+        run: pnpm --filter @named-local/web e2e
+      - name: Lighthouse CI (mobile, >= 95 on all four categories)
+        working-directory: apps/web
+        run: |
+          PUBLIC_SITE_URL=http://localhost:4321 PUBLIC_API_URL=http://localhost:8788 \
+          PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA pnpm build
+          pnpm lhci
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: web-test-output
+          path: |
+            apps/web/test-results
+            apps/web/.lighthouseci
+
+  supply-chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Fails on high/critical advisories. Moderate ones are printed but do not block: today they are
+      # all build-time chains (see docs/RUNBOOK.md, "Dependencies"). Renovate raises the fix PRs.
+      - name: pnpm audit (high and above)
+        run: pnpm audit --audit-level high
+      - name: Moderate advisories (informational)
+        run: pnpm audit --audit-level moderate || true
+      - name: License allow-list
+        run: node scripts/check-licenses.mjs
+      - name: SBOM (CycloneDX, production dependencies)
+        run: node scripts/sbom.mjs --prod > sbom.cdx.json
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom-${{ github.sha }}
+          path: sbom.cdx.json
+          retention-days: 90

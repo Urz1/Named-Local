@@ -1,0 +1,13 @@
+---
+// /report/ with no token. Old links looked like /report/?t=<token>: forward those to the new path
+// (a redirect with Referrer-Policy: no-referrer, set by the middleware, so nothing leaks).
+export const prerender = false;
+import Gone from "../../components/report/Gone.astro";
+import ReportLayout from "../../layouts/ReportLayout.astro";
+import { isValidToken } from "../../lib/report";
+
+const t = Astro.url.searchParams.get("t") ?? "";
+if (isValidToken(t)) return Astro.redirect(`/report/${t}/`, 302);
+Astro.response.status = 404;
+---
+<ReportLayout title="Report"><Gone variant="gone" /></ReportLayout>

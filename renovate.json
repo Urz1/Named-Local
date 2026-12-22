@@ -1,0 +1,39 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":pinDevDependencies",
+    "helpers:pinGitHubActionDigestsToSemver"
+  ],
+  "timezone": "UTC",
+  "schedule": ["before 6am on monday"],
+  "prConcurrentLimit": 5,
+  "minimumReleaseAge": "3 days",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on the first day of the month"]
+  },
+  "vulnerabilityAlerts": {
+    "labels": ["security"],
+    "schedule": ["at any time"],
+    "minimumReleaseAge": null
+  },
+  "packageRules": [
+    { "groupName": "Cloudflare tooling", "matchPackageNames": ["wrangler", "/^@cloudflare\\//"] },
+    { "groupName": "Sentry", "matchPackageNames": ["/^@sentry\\//", "getsentry/action-release"] },
+    { "groupName": "Astro", "matchPackageNames": ["astro", "/^@astrojs\\//"] },
+    { "groupName": "Drizzle", "matchPackageNames": ["drizzle-orm", "drizzle-kit"] },
+    {
+      "groupName": "Lint and commit tooling",
+      "matchPackageNames": ["@biomejs/biome", "lefthook", "/^@commitlint\\//"],
+      "automerge": true,
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "matchPackageNames": ["node"],
+      "enabled": false,
+      "description": "Node is pinned in .nvmrc; bump deliberately with the Workers compatibility date."
+    }
+  ]
+}

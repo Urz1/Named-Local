@@ -1,0 +1,39 @@
+# Copy to .dev.vars for `wrangler dev`. Never commit .dev.vars.
+# Production/preview secrets are set with `wrangler secret put <NAME> [--env production]`.
+
+# Required. >= 32 random characters. Generate one:  openssl rand -base64 48
+# If unset or shorter than 32 characters, ALL admin and auth routes answer 503 (fail closed).
+BETTER_AUTH_SECRET=
+
+# Cloudflare's published always-pass TEST secret (dev only). Use the real secret in production.
+# If unset, POST /api/leads answers 503 (fail closed).
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+
+# Optional: new-lead alert + report-ready email. Without them nothing is sent (and nothing breaks).
+RESEND_API_KEY=
+EMAIL_FROM=Named Local <alerts@your-verified-domain.example>
+OWNER_ALERT_EMAIL=
+
+# Optional: error reporting.
+SENTRY_DSN=
+
+# Optional: evidence uploads (R2 S3 API token with Object Read & Write on the evidence bucket only).
+R2_ACCOUNT_ID=
+R2_ACCESS_KEY_ID=
+R2_SECRET_ACCESS_KEY=
+R2_BUCKET_NAME=named-local-evidence-dev
+
+# Optional: assisted checks (docs/ASSIST.md). A tool is offered only when BOTH its key and model are set.
+# Model names are deliberately not defaulted: ids and prices change. Use the provider's current names.
+# OPENAI_API_KEY is also used by the "who was named" parser, so the parser model is required too.
+OPENAI_API_KEY=
+GEMINI_API_KEY=
+PERPLEXITY_API_KEY=
+ASSIST_MODEL_CHATGPT=
+ASSIST_MODEL_GEMINI=
+ASSIST_MODEL_PERPLEXITY=
+ASSIST_MODEL_PARSER=
+# Real prices (USD) so the budget guard is accurate. Shape:
+# {"openai":{"inputPerMTokUsd":0,"outputPerMTokUsd":0,"perSearchUsd":0},"gemini":{...},"perplexity":{...},"parser":{...}}
+# Unset = deliberately high placeholder prices, so the guard stops early rather than late.
+ASSIST_PRICING_JSON=

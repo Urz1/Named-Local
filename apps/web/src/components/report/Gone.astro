@@ -1,0 +1,23 @@
+---
+interface Props {
+  variant: "gone" | "unavailable";
+}
+const { variant } = Astro.props;
+---
+<main id="main" class="rp-wrap rp-gone">
+  <p class="rp-brand">Named Local</p>
+  {variant === "gone" ? (
+    <>
+      <h1>This report is no longer available</h1>
+      <p>
+        The link may have been replaced or switched off. If you were expecting a report, please ask
+        the person who sent you the link for a new one.
+      </p>
+    </>
+  ) : (
+    <>
+      <h1>We can't show this report right now</h1>
+      <p>Something went wrong on our side. Please try again in a minute.</p>
+    </>
+  )}
+</main>

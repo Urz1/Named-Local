@@ -1,0 +1,9 @@
+---
+interface Props {
+  id: string;
+  /** 1-based position in the page's source list. */
+  n: number;
+}
+const { id, n } = Astro.props;
+---
+<sup><a href={`#src-${id}`} aria-label={`Source ${n}`}>{n}</a></sup>

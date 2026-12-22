@@ -1,0 +1,7 @@
+.cloudflare/
+dist/
+.astro/
+e2e/.state/
+test-results/
+playwright-report/
+.lighthouseci/

@@ -1,0 +1,10 @@
+{
+  "_comment": "The one place owner details live. Legal pages read from here. Replace every [bracketed] value; `NODE_ENV=production pnpm build` fails while any placeholder remains.",
+  "siteUrl": "https://example.com",
+  "owner": {
+    "name": "[OWNER LEGAL NAME]",
+    "address": "[BUSINESS ADDRESS]",
+    "email": "[CONTACT EMAIL]"
+  },
+  "legalReviewed": false
+}

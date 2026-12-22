@@ -1,0 +1,52 @@
+/* Named Local design tokens. One source for the public site and the OG image generator. */
+:root {
+  /* Colour: warm sand paper, deep pool teal, tile blue, sun. Contrast pairs are noted. */
+  --nl-sand-50: #fbf8f2;
+  --nl-sand-100: #f4eee3; /* page background */
+  --nl-sand-200: #e8dfce;
+  --nl-sand-300: #d6c9b1; /* borders */
+  --nl-ink-900: #11262d; /* text on sand: 13.6:1 */
+  --nl-ink-700: #2f4850; /* secondary text: 8.4:1 */
+  --nl-ink-600: #45595f; /* muted text on sand: 6.4:1 */
+  --nl-teal-800: #0a4d58; /* primary button, links: 8.2:1 on sand, white on it 9.5:1 */
+  --nl-teal-900: #073a43;
+  --nl-teal-100: #d5ebea;
+  --nl-tile-500: #1b7ea6;
+  --nl-sun-400: #f0b44c; /* highlight chips: ink text on it 8.5:1 */
+  --nl-sun-100: #fbefd2;
+  --nl-clay-700: #a1401f; /* errors: 6.1:1 on sand-50 */
+  --nl-moss-700: #1d6b3c; /* success: 6.5:1 on white */
+
+  --nl-bg: var(--nl-sand-100);
+  --nl-surface: #ffffff;
+  --nl-text: var(--nl-ink-900);
+  --nl-text-muted: var(--nl-ink-600);
+  --nl-border: var(--nl-sand-300);
+  --nl-link: var(--nl-teal-800);
+  --nl-focus: #0a4d58;
+
+  /* Type */
+  --nl-font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --nl-font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --nl-text-sm: 0.9375rem;
+  --nl-text-base: 1.0625rem;
+  --nl-text-lg: 1.25rem;
+  --nl-text-xl: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem);
+  --nl-text-2xl: clamp(2.1rem, 1.5rem + 3vw, 3.6rem);
+
+  /* Space (4px base) */
+  --nl-space-1: 0.25rem;
+  --nl-space-2: 0.5rem;
+  --nl-space-3: 0.75rem;
+  --nl-space-4: 1rem;
+  --nl-space-5: 1.5rem;
+  --nl-space-6: 2rem;
+  --nl-space-7: 3rem;
+  --nl-space-8: 4.5rem;
+
+  --nl-radius-sm: 6px;
+  --nl-radius: 12px;
+  --nl-radius-lg: 20px;
+  --nl-measure: 68ch;
+  --nl-page: 68rem;
+}

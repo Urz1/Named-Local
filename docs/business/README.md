@@ -1,0 +1,1 @@
+Business documents moved here from the repo root in Chunk 1. Paths such as `app/...` inside these files refer to the old prototype, now at `legacy/app/`. Paths such as `files/` and `ops/` are relative to this folder.

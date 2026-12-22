@@ -1,0 +1,10 @@
+{
+  "model": "fixture-parser-2026-01-01",
+  "output": [
+    {
+      "type": "message",
+      "content": [{ "type": "output_text", "text": "Sure! Here are the businesses: Blue Wave." }]
+    }
+  ],
+  "usage": { "input_tokens": 300, "output_tokens": 20 }
+}

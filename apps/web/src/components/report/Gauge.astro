@@ -1,0 +1,15 @@
+---
+import { gaugeGeometry } from "@named-local/core";
+
+interface Props {
+  total: number;
+}
+const { total } = Astro.props;
+const g = gaugeGeometry(total);
+---
+<svg class="rp-gauge-svg" viewBox="0 0 200 200" role="img" aria-label={`AI Visibility Score: ${total} out of 100`}>
+  <path d={g.track} class="rp-gauge-track" />
+  {g.value && <path d={g.value} class="rp-gauge-value" />}
+  <text x="100" y="108" text-anchor="middle" class="rp-gauge-num">{total}</text>
+  <text x="100" y="134" text-anchor="middle" class="rp-gauge-of">out of 100</text>
+</svg>

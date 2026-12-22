@@ -1,0 +1,196 @@
+---
+export const prerender = false;
+
+import {
+  AREAS,
+  areaBreakdown,
+  CHECK_KIND_LABEL,
+  deltaText,
+  namedLine,
+  REPORT_FOOTER_NOTE,
+  REPORT_HONESTY_NOTE,
+  TOOL_LABEL,
+  trendPoints,
+} from "@named-local/core";
+import Gauge from "../../components/report/Gauge.astro";
+import Gone from "../../components/report/Gone.astro";
+import TrendChart from "../../components/report/TrendChart.astro";
+import { apiUrl } from "../../config/site";
+import ReportLayout from "../../layouts/ReportLayout.astro";
+import { fetchReport, formatDay, isLikelyBot, pdfUrl } from "../../lib/report";
+
+const { token = "" } = Astro.params;
+const h = Astro.request.headers;
+// Only a real person's page view records the first-opened receipt (not scanners or previews).
+const countView = !isLikelyBot(h.get("user-agent"), h.get("sec-purpose") ?? h.get("purpose"));
+const result = await fetchReport(token, { apiUrl, countView });
+
+if (result.kind === "gone") Astro.response.status = 404;
+if (result.kind === "unavailable") {
+  Astro.response.status = 503;
+  Astro.response.headers.set("retry-after", "30");
+}
+
+const r = result.kind === "ok" ? result.report : null;
+const cur = r?.current ?? null;
+const base = r?.baseline ?? null;
+const compare = r !== null && r.checks.length > 1 && cur !== null && base !== null && cur !== base;
+const rows = cur ? areaBreakdown(cur, compare ? base : null) : [];
+const points = r ? trendPoints(r.checks) : [];
+const title = r ? `AI Visibility Report: ${r.business}` : "Report";
+const pct = (n: number | null) => (n === null ? "-" : `${n}%`);
+---
+<ReportLayout title={title}>
+  {r === null ? (
+    <Gone variant={result.kind === "unavailable" ? "unavailable" : "gone"} />
+  ) : (
+    <main id="main" class="rp-wrap">
+      <header class="rp-head">
+        <div>
+          <p class="rp-brand">Named Local</p>
+          <h1>AI Visibility Report</h1>
+          <p class="rp-sub">
+            <strong>{r.business}</strong>
+            {r.city && <span> · {r.city}</span>}
+            {r.date && <span> · <time datetime={r.date} data-testid="report-date">{formatDay(r.date)}</time></span>}
+          </p>
+        </div>
+        <a class="rp-btn rp-noprint" href={pdfUrl(apiUrl, token)} data-testid="pdf-link" rel="noreferrer">
+          Download PDF
+        </a>
+      </header>
+
+      {cur && (
+        <section class="rp-card rp-hero" aria-labelledby="score-h">
+          <div class="rp-gauge"><Gauge total={cur.total} /></div>
+          <div>
+            <h2 id="score-h">AI Visibility Score</h2>
+            <p class="rp-named" data-testid="named-line">{namedLine(cur.named, cur.runs)}</p>
+            {compare && base && (
+              <p class="rp-compare" data-testid="compare-line">
+                {CHECK_KIND_LABEL[base.kind]} <strong>{base.total}</strong> → {CHECK_KIND_LABEL[cur.kind]} <strong>{cur.total}</strong>{" "}
+                ({deltaText(cur.total - base.total)} points)
+              </p>
+            )}
+            <p class="rp-muted">
+              The score is out of 100: {AREAS.map((a) => `${a.max} ${a.label}`).join(", ")}.
+            </p>
+          </div>
+        </section>
+      )}
+
+      {r.summary && (
+        <section class="rp-card" aria-labelledby="short-h">
+          <h2 id="short-h">The short answer</h2>
+          <p class="rp-pre">{r.summary}</p>
+        </section>
+      )}
+
+      {cur && (
+        <section class="rp-card" aria-labelledby="areas-h">
+          <h2 id="areas-h">Your score by area</h2>
+          <ul class="rp-areas">
+            {rows.map((row) => (
+              <li>
+                <div class="rp-area-top">
+                  <span>{row.label}</span>
+                  <span class="rp-num">
+                    <strong>{row.points}</strong> / {row.max}
+                    {row.was !== null && <span class="rp-muted"> (was {row.was}{row.delta !== null && row.delta !== 0 ? `, ${deltaText(row.delta)}` : ""})</span>}
+                  </span>
+                </div>
+                <div class="rp-bar" aria-hidden="true"><span style={`width:${row.pct}%`}></span></div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {points.length > 0 && (
+        <section class="rp-card" aria-labelledby="trend-h">
+          <h2 id="trend-h">Baseline, day 14 and day 30</h2>
+          <TrendChart points={points} />
+          <table class="rp-table">
+            <caption class="rp-sr">Every check, in date order</caption>
+            <thead>
+              <tr><th scope="col">Check</th><th scope="col">Date</th><th scope="col">Named in</th><th scope="col" class="rp-r">Score</th></tr>
+            </thead>
+            <tbody>
+              {r.checks.map((c) => (
+                <tr>
+                  <th scope="row">{CHECK_KIND_LABEL[c.kind]}</th>
+                  <td>{formatDay(c.date)}</td>
+                  <td>{c.named} of {c.runs} runs ({pct(c.share)})</td>
+                  <td class="rp-r rp-num"><strong>{c.total}</strong> / 100</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+
+      {r.competitors.length > 0 && (
+        <section class="rp-card" aria-labelledby="comp-h">
+          <h2 id="comp-h">Who AI names instead of you</h2>
+          <p class="rp-muted">The businesses named most often in the same answers (top {r.competitors.length}).</p>
+          <table class="rp-table" data-testid="competitors">
+            <thead><tr><th scope="col">Business</th><th scope="col" class="rp-r">Times named</th></tr></thead>
+            <tbody>
+              {r.competitors.map((c) => (<tr><th scope="row">{c.name}</th><td class="rp-r rp-num">{c.n}</td></tr>))}
+            </tbody>
+          </table>
+        </section>
+      )}
+
+      {r.evidence.length > 0 && (
+        <section class="rp-card" aria-labelledby="ev-h">
+          <h2 id="ev-h">Evidence</h2>
+          <p class="rp-muted">Screenshots of AI answers on the check dates. They show one answer on one day; answers change.</p>
+          <ul class="rp-shots" data-testid="evidence">
+            {r.evidence.map((e, i) => {
+              const what = [e.tool ? TOOL_LABEL[e.tool] : null, e.q ? `question ${e.q}` : null].filter(Boolean).join(", ");
+              const alt = `Screenshot${what ? `: ${what}` : ""}${e.caption ? `. ${e.caption}` : ""}`;
+              return (
+                <li>
+                  <figure>
+                    <div class="rp-shot"><img src={e.url} alt={alt} loading={i < 4 ? "eager" : "lazy"} decoding="async" /></div>
+                    <figcaption>{[what, e.caption].filter(Boolean).join(" - ") || "Screenshot"}</figcaption>
+                  </figure>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      {r.gaps.length > 0 && (
+        <section class="rp-card" aria-labelledby="gaps-h">
+          <h2 id="gaps-h">Top gaps and fixes</h2>
+          <ol class="rp-list">{r.gaps.map((g) => (<li>{g}</li>))}</ol>
+        </section>
+      )}
+
+      {r.done.length > 0 && (
+        <section class="rp-card" aria-labelledby="done-h">
+          <h2 id="done-h">What was done</h2>
+          <ul class="rp-list rp-ticks">{r.done.map((d) => (<li>{d}</li>))}</ul>
+        </section>
+      )}
+
+      {r.next && (
+        <section class="rp-card" aria-labelledby="next-h">
+          <h2 id="next-h">What happens next</h2>
+          <p class="rp-pre">{r.next}</p>
+        </section>
+      )}
+
+      <section class="rp-note" aria-labelledby="about-h" data-testid="honesty-note">
+        <h2 id="about-h" class="rp-note-h">About this report</h2>
+        <p>{REPORT_HONESTY_NOTE}</p>
+      </section>
+      <footer class="rp-foot">
+        <p>Prepared by Named Local. {REPORT_FOOTER_NOTE}</p>
+      </footer>
+    </main>
+  )}
+</ReportLayout>

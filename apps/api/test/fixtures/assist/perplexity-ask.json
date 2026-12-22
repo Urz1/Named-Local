@@ -1,0 +1,20 @@
+{
+  "id": "pplx-fixture-1",
+  "model": "fixture-sonar",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Try Blue Wave Pools or Cactus Pools for repairs in Phoenix."
+      }
+    }
+  ],
+  "citations": [
+    "https://www.bluewave.test/",
+    "https://www.cactus.test/pools",
+    "https://www.bluewave.test/"
+  ],
+  "search_results": [{ "title": "x", "url": "https://ignored.test/" }],
+  "usage": { "prompt_tokens": 60, "completion_tokens": 100 }
+}

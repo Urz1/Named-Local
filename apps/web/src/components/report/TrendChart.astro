@@ -1,0 +1,48 @@
+---
+import { type TrendPoint, deltaText } from "@named-local/core";
+import { formatDay } from "../../lib/report";
+
+interface Props {
+  points: TrendPoint[];
+}
+const { points } = Astro.props;
+
+const W = 640;
+const H = 280;
+const L = 56;
+const R = 72;
+const T = 28;
+const B = 60;
+const x = (i: number) => (points.length === 1 ? (L + W - R) / 2 : L + ((W - L - R) * i) / (points.length - 1));
+const y = (v: number) => T + (H - T - B) * (1 - Math.max(0, Math.min(100, v)) / 100);
+const first = points[0];
+const last = points[points.length - 1];
+const summary =
+  first && last && points.length > 1
+    ? `AI Visibility Score by check: ${points.map((p) => `${p.label} ${p.total}`).join(", ")}. Change from ${first.label} to ${last.label}: ${deltaText(last.total - first.total)} points.`
+    : `AI Visibility Score: ${first ? `${first.label} ${first.total}` : "no checks yet"}.`;
+---
+<figure class="rp-chart">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="trend-title trend-desc" class="rp-chart-svg">
+    <title id="trend-title">Score at baseline, day 14 and day 30</title>
+    <desc id="trend-desc">{summary}</desc>
+    {[0, 25, 50, 75, 100].map((v) => (
+      <g>
+        <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} class="rp-grid" />
+        <text x={L - 8} y={y(v) + 4} text-anchor="end" class="rp-axis">{v}</text>
+      </g>
+    ))}
+    {points.length > 1 && (
+      <polyline points={points.map((p, i) => `${x(i).toFixed(1)},${y(p.total).toFixed(1)}`).join(" ")} class="rp-line" />
+    )}
+    {points.map((p, i) => (
+      <g>
+        <circle cx={x(i)} cy={y(p.total)} r="6" class="rp-dot" />
+        <text x={x(i)} y={y(p.total) - 14} text-anchor="middle" class="rp-val">{p.total}</text>
+        <text x={x(i)} y={H - B + 22} text-anchor="middle" class="rp-xl">{p.label}</text>
+        <text x={x(i)} y={H - B + 40} text-anchor="middle" class="rp-xd">{formatDay(p.date)}</text>
+      </g>
+    ))}
+  </svg>
+  <figcaption class="rp-muted">Each dot is the 0 to 100 score at that check. Same numbers as a table below.</figcaption>
+</figure>

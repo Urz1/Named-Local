@@ -1,0 +1,15 @@
+{
+  "model": "fixture-parser-2026-01-01",
+  "output": [
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "{\"businesses\":[{\"name\":\"Sunny Day Pool Care\",\"position\":1,\"phone\":null,\"website\":null},{\"name\":\"Desert Aqua Services\",\"position\":2,\"phone\":null,\"website\":null},{\"name\":\"Cactus Pools\",\"position\":3,\"phone\":null,\"website\":null}],\"declined\":false}"
+        }
+      ]
+    }
+  ],
+  "usage": { "input_tokens": 380, "output_tokens": 80 }
+}

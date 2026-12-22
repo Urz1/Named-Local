@@ -1,0 +1,24 @@
+---
+import { getSource } from "../data/sources";
+
+interface Props {
+  ids: string[];
+  /** Prefix keeps element ids unique when a page has two footnote lists. */
+  heading?: string;
+}
+const { ids, heading = "Sources" } = Astro.props;
+const sources = ids.map(getSource);
+---
+<aside class="footnotes" aria-label={heading}>
+  <h2>{heading}</h2>
+  <ol>
+    {
+      sources.map((s) => (
+        <li id={`src-${s.id}`}>
+          {s.publisher}, <cite>{s.title}</cite>, {s.date}.{" "}
+          {s.url ? <a href={s.url} rel="noopener noreferrer">Open source</a> : <span>Citation only; no public link recorded yet.</span>}
+        </li>
+      ))
+    }
+  </ol>
+</aside>

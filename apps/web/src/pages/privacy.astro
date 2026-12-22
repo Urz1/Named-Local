@@ -1,0 +1,36 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { plausibleDomain } from "../config/site";
+---
+<Legal title="Privacy notice" description="What Named Local collects from the free check form, why, where it is stored, and how to have it deleted." path="/privacy/" tagline="Plain words.">
+  <h2>What I collect from the free check form</h2>
+  <ul>
+    <li>Your pool business name, city and email address.</li>
+    <li>Your name, phone number and website, only if you give them.</li>
+    <li>Your IP address is read by Cloudflare to apply a rate limit and the spam check. I do not store it with your lead.</li>
+  </ul>
+
+  <h2>Why I collect it</h2>
+  <p>Only to run the free AI check for your business and to reply to you about it. I do not sell or rent your details. I do not add you to a mailing list.</p>
+
+  <h2>Who handles it for me</h2>
+  <ul>
+    <li><strong>Cloudflare</strong> hosts this site and the private database that stores your request, and provides the Turnstile spam check on the form.</li>
+    <li><strong>Resend</strong> delivers the email that tells me a new request arrived and, later, any email I send you about your report.</li>
+  </ul>
+  <p>The database is private. Only the owner can read it, by signing in. Leads are not shown anywhere on this website.</p>
+
+  <h2>Analytics</h2>
+  {plausibleDomain
+    ? <p>This site uses Plausible, a cookieless analytics service. It counts visits and form submissions without personal data and without cookies. It does not follow you across sites.</p>
+    : <p>This site currently runs no analytics or advertising scripts. If that changes, this notice and the <a href="/cookies/">cookie notice</a> will change first.</p>}
+
+  <h2>Client reports</h2>
+  <p>A client report is shared by a private link with a long random code. Anyone with the link can open it. I send the link only to the client. The report does not show your email, phone or contact name.</p>
+
+  <h2>How long I keep it</h2>
+  <p>I keep lead details for as long as needed to reply and do the work, and then to keep simple business records. Ask me to delete your details at any time and I will remove them.</p>
+
+  <h2>Your choices</h2>
+  <p>To ask for a copy of your details or to have them deleted, reply to any email from me or write to the address below. I will confirm within 7 days.</p>
+</Legal>

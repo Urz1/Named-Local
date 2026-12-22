@@ -1,0 +1,249 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "named-local-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "upload_source_maps": true,
+  "vars": {
+    "ENVIRONMENT": "dev",
+    "BUILD_SHA": "dev",
+    "APP_ORIGIN": "http://localhost:8787",
+    "PUBLIC_SITE_URL": "http://localhost:4321",
+    "PUBLIC_ORIGINS": "http://localhost:4321"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "named-local-dev",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../packages/db/migrations"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "EVIDENCE", "bucket_name": "named-local-evidence-dev" },
+    { "binding": "BACKUPS", "bucket_name": "named-local-backups-dev" }
+  ],
+  "queues": {
+    "producers": [{ "binding": "ASSIST_QUEUE", "queue": "named-local-assist-dev" }],
+    // max_concurrency 1: one run at a time, so the budget guard sees every reservation in order.
+    "consumers": [
+      {
+        "queue": "named-local-assist-dev",
+        "max_batch_size": 5,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "max_concurrency": 1
+      }
+    ]
+  },
+  "ratelimits": [
+    { "name": "LEAD_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+    { "name": "REPORT_LIMITER", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } },
+    { "name": "AUTH_LIMITER", "namespace_id": "1003", "simple": { "limit": 10, "period": 60 } },
+    { "name": "ADMIN_LIMITER", "namespace_id": "1004", "simple": { "limit": 120, "period": 60 } }
+  ],
+  "env": {
+    "e2e": {
+      // End-to-end tests only: same as dev, with limits high enough for a full browser run.
+      "name": "named-local-api-e2e",
+      "vars": {
+        "ENVIRONMENT": "dev",
+        "BUILD_SHA": "e2e",
+        "APP_ORIGIN": "http://localhost:8790",
+        "PUBLIC_SITE_URL": "http://localhost:4321",
+        "PUBLIC_ORIGINS": "http://localhost:4321"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "named-local-e2e",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "../../packages/db/migrations"
+        }
+      ],
+      "r2_buckets": [
+        { "binding": "EVIDENCE", "bucket_name": "named-local-evidence-e2e" },
+        { "binding": "BACKUPS", "bucket_name": "named-local-backups-e2e" }
+      ],
+      // No queue in E2E: assisted checks are exercised with seeded rows, never real providers.
+      "queues": { "producers": [], "consumers": [] },
+      "ratelimits": [
+        {
+          "name": "LEAD_LIMITER",
+          "namespace_id": "1001",
+          "simple": { "limit": 1000, "period": 60 }
+        },
+        {
+          "name": "REPORT_LIMITER",
+          "namespace_id": "1002",
+          "simple": { "limit": 1000, "period": 60 }
+        },
+        {
+          "name": "AUTH_LIMITER",
+          "namespace_id": "1003",
+          "simple": { "limit": 1000, "period": 60 }
+        },
+        {
+          "name": "ADMIN_LIMITER",
+          "namespace_id": "1004",
+          "simple": { "limit": 100000, "period": 60 }
+        }
+      ]
+    },
+    "preview": {
+      "name": "named-local-api-preview",
+      // Replace the example domains before the first deploy (see docs/RUNBOOK.md).
+      "vars": {
+        "ENVIRONMENT": "preview",
+        "BUILD_SHA": "unknown",
+        "APP_ORIGIN": "https://app-preview.example.com",
+        "PUBLIC_SITE_URL": "https://preview.example.com",
+        "PUBLIC_ORIGINS": "https://preview.example.com"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "named-local-preview",
+          "database_id": "REPLACE_WITH_PREVIEW_D1_ID",
+          "migrations_dir": "../../packages/db/migrations"
+        }
+      ],
+      "r2_buckets": [
+        { "binding": "EVIDENCE", "bucket_name": "named-local-evidence-preview" },
+        { "binding": "BACKUPS", "bucket_name": "named-local-backups-preview" }
+      ],
+      "queues": {
+        "producers": [{ "binding": "ASSIST_QUEUE", "queue": "named-local-assist-preview" }],
+        // max_concurrency 1: one run at a time, so the budget guard sees every reservation in order.
+        "consumers": [
+          {
+            "queue": "named-local-assist-preview",
+            "max_batch_size": 5,
+            "max_batch_timeout": 5,
+            "max_retries": 3,
+            "max_concurrency": 1
+          }
+        ]
+      },
+      "ratelimits": [
+        { "name": "LEAD_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+        {
+          "name": "REPORT_LIMITER",
+          "namespace_id": "1002",
+          "simple": { "limit": 30, "period": 60 }
+        },
+        { "name": "AUTH_LIMITER", "namespace_id": "1003", "simple": { "limit": 10, "period": 60 } },
+        {
+          "name": "ADMIN_LIMITER",
+          "namespace_id": "1004",
+          "simple": { "limit": 120, "period": 60 }
+        }
+      ]
+    },
+    "staging": {
+      "name": "named-local-api-staging",
+      // Replace the example domains before the first deploy (see docs/RUNBOOK.md).
+      "vars": {
+        "ENVIRONMENT": "staging",
+        "BUILD_SHA": "unknown",
+        "APP_ORIGIN": "https://app-staging.example.com",
+        "PUBLIC_SITE_URL": "https://staging.example.com",
+        "PUBLIC_ORIGINS": "https://staging.example.com"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "named-local-staging",
+          "database_id": "REPLACE_WITH_STAGING_D1_ID",
+          "migrations_dir": "../../packages/db/migrations"
+        }
+      ],
+      "r2_buckets": [
+        { "binding": "EVIDENCE", "bucket_name": "named-local-evidence-staging" },
+        { "binding": "BACKUPS", "bucket_name": "named-local-backups-staging" }
+      ],
+      // Same schedule as production minus the morning digest: staging must prove backups and alerts work.
+      "triggers": { "crons": ["17 3 * * *", "*/10 * * * *"] },
+      "queues": {
+        "producers": [{ "binding": "ASSIST_QUEUE", "queue": "named-local-assist-staging" }],
+        // max_concurrency 1: one run at a time, so the budget guard sees every reservation in order.
+        "consumers": [
+          {
+            "queue": "named-local-assist-staging",
+            "max_batch_size": 5,
+            "max_batch_timeout": 5,
+            "max_retries": 3,
+            "max_concurrency": 1
+          }
+        ]
+      },
+      "ratelimits": [
+        { "name": "LEAD_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+        {
+          "name": "REPORT_LIMITER",
+          "namespace_id": "1002",
+          "simple": { "limit": 30, "period": 60 }
+        },
+        { "name": "AUTH_LIMITER", "namespace_id": "1003", "simple": { "limit": 10, "period": 60 } },
+        {
+          "name": "ADMIN_LIMITER",
+          "namespace_id": "1004",
+          "simple": { "limit": 120, "period": 60 }
+        }
+      ]
+    },
+    "production": {
+      "name": "named-local-api",
+      "vars": {
+        "ENVIRONMENT": "production",
+        "BUILD_SHA": "unknown",
+        "APP_ORIGIN": "https://app.example.com",
+        "PUBLIC_SITE_URL": "https://www.example.com",
+        "PUBLIC_ORIGINS": "https://www.example.com"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "named-local-prod",
+          "database_id": "REPLACE_WITH_PROD_D1_ID",
+          "migrations_dir": "../../packages/db/migrations"
+        }
+      ],
+      "r2_buckets": [
+        { "binding": "EVIDENCE", "bucket_name": "named-local-evidence-prod" },
+        { "binding": "BACKUPS", "bucket_name": "named-local-backups-prod" }
+      ],
+      // Daily at 13:00 UTC (06:00-09:00 in US time zones): stale-run sweep + morning digest.
+      "triggers": { "crons": ["0 13 * * *", "17 3 * * *", "*/10 * * * *"] },
+      "queues": {
+        "producers": [{ "binding": "ASSIST_QUEUE", "queue": "named-local-assist-prod" }],
+        // max_concurrency 1: one run at a time, so the budget guard sees every reservation in order.
+        "consumers": [
+          {
+            "queue": "named-local-assist-prod",
+            "max_batch_size": 5,
+            "max_batch_timeout": 5,
+            "max_retries": 3,
+            "max_concurrency": 1
+          }
+        ]
+      },
+      "ratelimits": [
+        { "name": "LEAD_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+        {
+          "name": "REPORT_LIMITER",
+          "namespace_id": "1002",
+          "simple": { "limit": 30, "period": 60 }
+        },
+        { "name": "AUTH_LIMITER", "namespace_id": "1003", "simple": { "limit": 10, "period": 60 } },
+        {
+          "name": "ADMIN_LIMITER",
+          "namespace_id": "1004",
+          "simple": { "limit": 120, "period": 60 }
+        }
+      ]
+    }
+  }
+}

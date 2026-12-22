@@ -1,0 +1,32 @@
+{
+  "name": "named-local",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "prepare": "lefthook install || true",
+    "db:generate": "pnpm --filter @named-local/db db:generate",
+    "db:migrate:local": "pnpm --filter @named-local/db db:migrate:local",
+    "db:seed": "pnpm --filter @named-local/db db:seed",
+    "db:wipe-demo": "pnpm --filter @named-local/db db:wipe-demo",
+    "db:purge": "pnpm --filter @named-local/db db:purge",
+    "db:import-legacy": "pnpm --filter @named-local/db db:import-legacy"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "lefthook": "^2.3.3",
+    "turbo": "^2.11.17",
+    "typescript": "^7.1.2"
+  }
+}

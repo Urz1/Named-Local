@@ -1,0 +1,23 @@
+{
+  "model": "fixture-model-2026-01-01",
+  "output": [
+    { "type": "web_search_call", "id": "ws_2", "status": "completed" },
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "Top picks in Phoenix: Sunny Day Pool Care, Desert Aqua Services and Cactus Pools.",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://www.yelp.test/biz/sunny-day",
+              "title": "Sunny Day"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "usage": { "input_tokens": 110, "output_tokens": 200 }
+}

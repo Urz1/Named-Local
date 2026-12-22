@@ -1,0 +1,9 @@
+{
+  "model": "fixture-sonar",
+  "choices": [{ "message": { "content": "Cactus Pools is a common pick." } }],
+  "search_results": [
+    { "title": "Cactus", "url": "https://www.cactus.test/pools" },
+    { "title": "no url" }
+  ],
+  "usage": { "prompt_tokens": 50, "completion_tokens": 40 }
+}

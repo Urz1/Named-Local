@@ -1,0 +1,35 @@
+{
+  "name": "@named-local/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "build": "wrangler deploy --dry-run --env production --outdir dist",
+    "typecheck": "wrangler types && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "deploy": "wrangler deploy",
+    "owner:create": "tsx scripts/owner-create.ts",
+    "openapi": "tsx scripts/generate-openapi.ts",
+    "assist:record": "tsx scripts/assist-record.ts"
+  },
+  "dependencies": {
+    "@hono/zod-openapi": "^1.6.5",
+    "@named-local/core": "workspace:*",
+    "@named-local/db": "workspace:*",
+    "@sentry/cloudflare": "^11.29.0",
+    "aws4fetch": "^1.0.20",
+    "better-auth": "^1.7.31",
+    "hono": "^5.0.4",
+    "pdf-lib": "^1.17.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.2"
+  }
+}
