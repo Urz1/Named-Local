@@ -1,6 +1,6 @@
 import {
   ASSIST_NOTE,
-  QUESTIONS,
+  questionsFor,
   REVIEW_KEYS,
   reviewKey,
   stepCell,
@@ -88,12 +88,14 @@ export function AssistReview({
   runs,
   jobId,
   leadId,
+  trade,
   checks,
   onChanged,
 }: {
   runs: AssistRun[];
   jobId: number;
   leadId: number;
+  trade: string;
   checks: CheckFull[];
   onChanged: () => void;
 }) {
@@ -257,7 +259,7 @@ export function AssistReview({
               <tr key={q} className="border-t border-border">
                 <th scope="row" className="max-w-xs py-1 pr-2 text-left font-normal">
                   <span className="text-muted-foreground">{q}.</span>{" "}
-                  {QUESTIONS[q - 1]?.replace("{city}", "…")}
+                  {questionsFor(trade)[q - 1]?.replace("{city}", "…")}
                 </th>
                 {tools.map((t) => (
                   <td key={t} className="px-2 py-1">

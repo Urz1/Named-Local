@@ -2,10 +2,12 @@
 import "@named-local/ui/tokens.css";
 import "@named-local/ui/base.css";
 import "../styles/site.css";
+import "../styles/story.css";
 import interUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
-import frauncesUrl from "@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url";
+import displayUrl from "@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import Tracking from "../components/Tracking.astro";
 import { plausibleDomain } from "../config/site";
 import { DEFAULT_DESCRIPTION, SITE_NAME, abs, organizationLd } from "../lib/seo";
 
@@ -46,12 +48,15 @@ const ld = [organizationLd(), ...jsonLd];
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
-    <meta name="theme-color" content="#f4eee3" />
+    <meta name="theme-color" content="#f6f1e7" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} guides`} href="/rss.xml" />
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayUrl} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:type" content={type} />
@@ -87,5 +92,6 @@ const ld = [organizationLd(), ...jsonLd];
       <slot />
     </main>
     <Footer />
+    <Tracking />
   </body>
 </html>

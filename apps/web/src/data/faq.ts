@@ -6,7 +6,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "I have been burned by marketing agencies before. Why is this different?",
-    a: "It is not an agency. No monthly contract. One price, written down before you pay. You see the screenshots of who AI names before you decide. The work is the Google profile, listings, website text and reviews — things you can check yourself. No reports full of clicks and impressions.",
+    a: "It is not an agency. No monthly contract. One price, written down before you pay. You see the screenshots of who AI names before you decide. The work is the Google profile, listings, website text and reviews, things you can check yourself. No reports full of clicks and impressions.",
   },
   {
     q: "My customers still find me on Google Maps. Should I care about AI?",
@@ -18,18 +18,18 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "I only have a handful of customers. How do I get reviews?",
-    a: "Start with your 3 happiest customers. I send a ready-made text. You send it yourself. Never pay for reviews — Google bans it and it can cost you the profile.",
+    a: "Start with your 3 happiest customers. I send a ready-made text. You send it yourself. Never pay for reviews. Google bans it and it can cost you the profile.",
   },
   {
     q: "What if the AI answers are all over the place?",
-    a: 'They are. That is why the report shows the share — "named in 4 of 120 checks" — not one answer. A single screenshot proves nothing; a repeated check does.',
+    a: 'They are. That is why the report shows the share: "named in 4 of 120 checks", not one answer. A single screenshot proves nothing. A repeated check does.',
   },
   {
-    q: "Why only pool companies?",
-    a: "One trade makes me sharper. I know the questions customers ask, the directories that matter and the competitors you face. Pool service has one of the biggest AI visibility gaps of any trade.",
+    q: "Which businesses is this for?",
+    a: "Local service businesses where one new customer is worth hundreds of dollars or more: plumbers, roofers, HVAC, pool service, dentists and similar. I tailor the questions, directories and competitors to your trade and city.",
   },
   {
     q: "How do I pay?",
-    a: "By invoice before the work starts — bank transfer or a payment link. The free check needs no payment at all.",
+    a: "By invoice before the work starts: bank transfer or a payment link. The free check needs no payment at all.",
   },
 ];

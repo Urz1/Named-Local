@@ -29,8 +29,8 @@ describe("followUps", () => {
       now,
     );
     expect(out.map((o) => o.id)).toEqual([6, 4, 3]);
-    expect(out.find((o) => o.id === 3)?.reason).toBe("New lead — no contact yet");
-    expect(out.find((o) => o.id === 4)?.reason).toBe("Checked — send the report");
+    expect(out.find((o) => o.id === 3)?.reason).toBe("New lead, no contact yet");
+    expect(out.find((o) => o.id === 4)?.reason).toBe("Checked, send the report");
     expect(out.find((o) => o.id === 6)?.reason).toBe("No update in 5 days");
   });
 });

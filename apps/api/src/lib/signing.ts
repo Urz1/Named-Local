@@ -16,14 +16,19 @@ const b64url = (buf: ArrayBuffer): string =>
     .replaceAll("/", "_")
     .replace(/=+$/, "");
 
+/**
+ * The signing key is derived for this one purpose (SHA-256 over a fixed label and the secret), so the
+ * raw session secret is never used directly as an HMAC key for anything else.
+ */
+async function signingKey(secret: string): Promise<CryptoKey> {
+  const material = await crypto.subtle.digest("SHA-256", enc.encode(`${VERSION}:key\n${secret}`));
+  return crypto.subtle.importKey("raw", material, { name: "HMAC", hash: "SHA-256" }, false, [
+    "sign",
+  ]);
+}
+
 async function hmac(secret: string, token: string, evidenceId: number, exp: number) {
-  const key = await crypto.subtle.importKey(
-    "raw",
-    enc.encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"],
-  );
+  const key = await signingKey(secret);
   return crypto.subtle.sign("HMAC", key, enc.encode(`${VERSION}\n${token}\n${evidenceId}\n${exp}`));
 }
 

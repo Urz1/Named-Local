@@ -1,4 +1,4 @@
-# 01 — Intake: how a request comes in
+# 01, Intake: how a request comes in
 
 ## Trigger
 
@@ -8,7 +8,7 @@ One of these happens:
 - An owner fills the form on the home page.
 - A partner (pool supply store, builder, agent) passes a name.
 
-## Step 1 — Add the lead (1 minute)
+## Step 1, Add the lead (1 minute)
 
 Open `/app`. Click "+ Add lead". Fill:
 
@@ -19,7 +19,7 @@ Open `/app`. Click "+ Add lead". Fill:
 
 Click "Save lead". The lead appears in the pipeline as "New".
 
-## Step 2 — Qualify (30 seconds)
+## Step 2, Qualify (30 seconds)
 
 Check all four:
 
@@ -30,7 +30,7 @@ Check all four:
 
 If any fail, move the lead to "Lost" with a note and stop. Do not run a check.
 
-## Step 3 — Run the free check (10 minutes)
+## Step 3, Run the free check (10 minutes)
 
 Free check uses 5 questions and 3 tools, one run each. Questions 1, 2, 3, 4 and 6 from `files/05-delivery-and-scripts.md` section A. Tools: ChatGPT, Google AI, Gemini.
 
@@ -40,17 +40,17 @@ Free check uses 5 questions and 3 tools, one run each. Questions 1, 2, 3, 4 and 
 4. Take a screenshot of each answer. Name files `company-q1-chatgpt.png`.
 5. Save screenshots in a folder per company.
 
-## Step 4 — Send the free check (5 minutes)
+## Step 4, Send the free check (5 minutes)
 
 Use template `templates/free-check-summary.md`. Fill the numbers and attach the screenshots. Send one email. Move the lead status to "Checked" after sending.
 
 If the free check shows nothing to fix (named in most runs, strong profile), tell the owner plainly and stop. Do not sell a Fix.
 
-## Step 5 — If the owner wants the Fix
+## Step 5, If the owner wants the Fix
 
 Send `templates/client-agreement.md`. Wait for "Agreed". Then send `templates/invoice.md` with the payment link. Work starts when payment arrives. Move the lead to "Call" when booked, then "Won" when paid.
 
-## Step 6 — Record payment
+## Step 6, Record payment
 
 In `/app`, open the lead. Set plan, amount, paid = yes, pay date. The status moves to "Won". The lead is now a client.
 

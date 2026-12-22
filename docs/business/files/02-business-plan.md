@@ -1,8 +1,8 @@
-# Part 2 — The business plan
+# Part 2, The business plan
 
 ## 1. The business in one line
 
-**Named Local** helps pool service and repair companies show up when customers ask ChatGPT, Google AI, Gemini or Perplexity for a recommendation — for one fixed price, with the fixes done for them.
+**WhenAIAsks** helps pool service and repair companies show up when customers ask ChatGPT, Google AI, Gemini or Perplexity for a recommendation, for one fixed price, with the fixes done for them.
 
 Tagline: *"When customers ask AI, get named."*
 
@@ -51,27 +51,27 @@ Each step has a time box. Total: about 7–9 hours for the first client, 4–5 h
 
 **What only the client can do:** give access, approve text, ask their customers for reviews, pay for their own website/hosting.
 
-## 6. Launch plan — first 14 days
+## 6. Launch plan, first 14 days
 
-**Day 0 — set up (needs about 3 hours, costs about $100 or less)**
+**Day 0, set up (needs about 3 hours, costs about $100 or less)**
 - Pick one metro area and confirm at least 25 pool companies on Google Maps with websites.
 - Buy a domain (about $10–$15/yr) and a Google Workspace mailbox (about $7/mo). Or start with a Gmail address, then upgrade.
 - Put the website live (the file `files/website/index.html` is ready; publish it or upload it to any host).
 - Set up a simple tracker sheet: business, phone, website, rating, review count, AI-named? (yes/no), free check sent, follow-up dates, status.
 - Print the price and rules from section 4. Stick to them.
 
-**Days 1–3 — free checks (the outreach engine)**
+**Days 1–3, free checks (the outreach engine)**
 - Build a list of 50 pool companies in the metro area.
 - For each, run the 5-question free check (10 minutes each). Save screenshots.
-- Send the cold email (script A). Lead with a fact about *them*: "I asked ChatGPT for the best pool company in [CITY] — it named 3 companies. Yours was not one."
+- Send the cold email (script A). Lead with a fact about *them*: "I asked ChatGPT for the best pool company in [CITY], it named 3 companies. Yours was not one."
 - Target: 50 checks done, 50 emails sent.
 
-**Days 4–7 — follow up and calls**
+**Days 4–7, follow up and calls**
 - Follow-up email 2 days later (script B). Then a short call (script C) to 20 of the best-fit ones.
 - Target: 15 conversations, 3 free checks requested directly, 1 paid Fix sold.
 - When someone says yes: send a 2-line invoice (PayPal, Stripe payment link, or bank transfer), then start step 1 the same day.
 
-**Days 8–14 — deliver and ask for referrals**
+**Days 8–14, deliver and ask for referrals**
 - Deliver the first Fix fully, including the day-14 re-check.
 - Ask each happy client: (1) a short review, (2) the names of 2 other pool owners.
 - Keep sending 10 free checks a day.
@@ -94,7 +94,7 @@ Each step has a time box. Total: about 7–9 hours for the first client, 4–5 h
 
 Revenue at a steady state of 6 Fixes + 10 Watch clients a month: about $3,600/mo before tax. Time: about 35–45 hours per week at that level.
 
-## 8. Legal and admin — only you can do these
+## 8. Legal and admin, only you can do these
 
 - Pick a business name and check it is free.
 - Register as a sole trader or a small company in your country (cost and rules differ; in many places a sole trader can start with no fee).
@@ -115,7 +115,7 @@ Revenue at a steady state of 6 Fixes + 10 Watch clients a month: about $3,600/mo
 | One client slows you down | Time boxes in section 5. Extra work beyond the list is a new paid task. |
 | Too many niches later | Only add a second niche after 10 happy clients in the first one. |
 
-## 10. First 90 days — goals
+## 10. First 90 days, goals
 
 - Day 30: 3 Fixes delivered, 1 review, 150 free checks sent.
 - Day 60: 8 Fixes delivered, 4 Watch clients, first referral client.
@@ -125,7 +125,7 @@ KPIs to check every Sunday: free checks sent, reply rate, calls booked, Fixes so
 
 ---
 
-## 11. Update — 21 Dec 2026 (late night)
+## 11. Update, 21 Dec 2026 (late night)
 
 **Launch city: Phoenix, Arizona (default, until the owner gives a city).** Do not launch in Tampa (Pool Pros Marketing is based there and sells the same service to pool companies) or Long Island (Actual Visibility).
 
@@ -141,7 +141,7 @@ KPIs to check every Sunday: free checks sent, reply rate, calls booked, Fixes so
 **Do not say "we are the only ones" or "nobody does this for pool companies".** The honest line: "Agencies charge $1,000+ a month. An automatic PDF costs $49 and nobody reads it. This is a real fix at one clear price."
 
 **Full competitor map (21 Dec 2026): see `COMPETITORS.md`.** Additions since the table above:
-- **Pool Profits is in Scottsdale, AZ** — same metro as our launch city. Sells full pool marketing (price on call) and a $197/mo CRM. Watch it, and check client reviews before pitching.
+- **Pool Profits is in Scottsdale, AZ**, same metro as our launch city. Sells full pool marketing (price on call) and a $197/mo CRM. Watch it, and check client reviews before pitching.
 - **Come Through Media** full menu (opened 21 Dec): $297 one-time setup; Get Online $497 + $79/mo; Get Found $997 + $346/mo (the monthly plan with AI re-checks); Dominate $1,997 + $1,044/mo. Our line: "they start at $297 and the AI re-checks sit in the $346/mo plan; with me the fix is $349 once."
 - **FoundByName**: done-for-you AI visibility subscription at $249/mo (launch price; $299 from 1 Jan 2027). Proves buyers exist; we win on one price and ownership.
 - **Pool Monopoly**: owners report ~$1,000/mo + $40/day ad spend, $210 per lead, $5,000 spent over ~6 weeks. Use in the "money you are already losing" line.
@@ -151,7 +151,7 @@ KPIs to check every Sunday: free checks sent, reply rate, calls booked, Fixes so
 
 ---
 
-## 12. Post-attack corrections — 21 Dec 2026 (see files/10-investor-attack.md)
+## 12. Post-attack corrections, 21 Dec 2026 (see files/10-investor-attack.md)
 
 **Channel order changed. Cold email is no longer the main channel.**
 

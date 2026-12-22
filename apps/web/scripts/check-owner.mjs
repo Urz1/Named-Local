@@ -2,7 +2,9 @@
 // Usage: node scripts/check-owner.mjs   (a no-op unless NODE_ENV=production)
 import { readFileSync } from "node:fs";
 
-const cfg = JSON.parse(readFileSync(new URL("../site.config.json", import.meta.url), "utf8"));
+// SITE_CONFIG_PATH lets the test run against a fixture instead of the real config.
+const cfgPath = process.env.SITE_CONFIG_PATH ?? new URL("../site.config.json", import.meta.url);
+const cfg = JSON.parse(readFileSync(cfgPath, "utf8"));
 const siteUrl = process.env.PUBLIC_SITE_URL || cfg.siteUrl;
 const isPlaceholder = (v) => {
   const s = String(v ?? "").trim();

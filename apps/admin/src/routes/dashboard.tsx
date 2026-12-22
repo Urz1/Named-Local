@@ -148,7 +148,7 @@ export function DashboardPage() {
                         {c.business}
                       </Link>
                       <p className="text-xs text-muted-foreground">
-                        {c.city ?? "—"} · last: {CALL_OUTCOME_LABEL[c.outcome]}
+                        {c.city ?? "-"} · last: {CALL_OUTCOME_LABEL[c.outcome]}
                         {c.phone ? ` · ${c.phone}` : ""}
                       </p>
                     </div>

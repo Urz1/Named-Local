@@ -1,6 +1,11 @@
 import "./zod-jitless";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { type PublicLeadFormValues, publicLeadFormSchema } from "@named-local/core";
+import {
+  type PublicLeadFormValues,
+  publicLeadFormSchema,
+  TRADE_KEYS,
+  TRADES,
+} from "@named-local/core";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -16,6 +21,7 @@ declare global {
       reset: (id?: string) => void;
       remove: (id?: string) => void;
     };
+    nlTrack?: (event: string, params?: Record<string, string>) => void;
     plausible?: (event: string, opts?: Record<string, unknown>) => void;
   }
 }
@@ -49,6 +55,30 @@ async function problemMessage(res: Response): Promise<string> {
   }
 }
 
+/** First-touch campaign data saved by Tracking.astro (never contains a click id value). */
+function readAttribution(): Record<string, string | null> | undefined {
+  try {
+    const a = JSON.parse(localStorage.getItem("nl_attr") ?? "null") as Record<
+      string,
+      unknown
+    > | null;
+    if (!a) return undefined;
+    const pick = (k: string) => (typeof a[k] === "string" ? (a[k] as string) : null);
+    return {
+      utmSource: pick("utmSource"),
+      utmMedium: pick("utmMedium"),
+      utmCampaign: pick("utmCampaign"),
+      utmContent: pick("utmContent"),
+      utmTerm: pick("utmTerm"),
+      clickIdKind: pick("clickIdKind"),
+      landingPath: pick("landingPath"),
+      referrerHost: pick("referrerHost"),
+    };
+  } catch {
+    return undefined;
+  }
+}
+
 export default function LeadForm({ apiUrl, turnstileSiteKey }: Props) {
   const {
     register,
@@ -61,6 +91,7 @@ export default function LeadForm({ apiUrl, turnstileSiteKey }: Props) {
       business: "",
       contact: "",
       city: "",
+      trade: "general",
       email: "",
       phone: "",
       website: "",
@@ -79,6 +110,7 @@ export default function LeadForm({ apiUrl, turnstileSiteKey }: Props) {
   const started = useRef(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
   const [lockedHeight, setLockedHeight] = useState<number | undefined>(undefined);
 
   // Load Turnstile on first interaction, not on page load: keeps the page fast and the
@@ -119,6 +151,12 @@ export default function LeadForm({ apiUrl, turnstileSiteKey }: Props) {
     };
   }, []);
 
+  // After a successful send the form is replaced by a short message: bring it into view.
+  useEffect(() => {
+    if (phase === "done")
+      successRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [phase]);
+
   // After a failed submit, move focus to the error summary so screen-reader users hear it.
   const errorCount = Object.keys(errors).length;
   useEffect(() => {
@@ -138,12 +176,17 @@ export default function LeadForm({ apiUrl, turnstileSiteKey }: Props) {
       const res = await fetch(`${apiUrl}/api/leads`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...values, turnstileToken: token || undefined }),
+        body: JSON.stringify({
+          ...values,
+          attribution: readAttribution(),
+          turnstileToken: token || undefined,
+        }),
       });
       if (!res.ok) throw new Error(await problemMessage(res));
       reset();
       setPhase("done");
-      window.plausible?.("lead_submitted");
+      if (window.nlTrack) window.nlTrack("lead_submitted");
+      else window.plausible?.("lead_submitted");
     } catch (e) {
       setPhase("idle");
       setLockedHeight(undefined);
@@ -204,8 +247,8 @@ export default function LeadForm({ apiUrl, turnstileSiteKey }: Props) {
 
   if (phase === "done") {
     return (
-      <div className="form-card" style={lockedHeight ? { minHeight: lockedHeight } : undefined}>
-        <div className="success" role="status" data-testid="lead-success">
+      <div className="form-card">
+        <div className="success" role="status" data-testid="lead-success" ref={successRef}>
           <h3>Got it. Your request is in.</h3>
           <p>
             I will run your free check and email the screenshots within 1 business day. If you do
@@ -242,14 +285,24 @@ export default function LeadForm({ apiUrl, turnstileSiteKey }: Props) {
             </ul>
           </div>
         )}
-        {field("business", "Pool business name", { required: true, autoComplete: "organization" })}
+        {field("business", "Business name", { required: true, autoComplete: "organization" })}
+        <div className="field">
+          <label htmlFor="f_trade">What kind of business is it?</label>
+          <select id="f_trade" {...register("trade")}>
+            {TRADE_KEYS.map((k) => (
+              <option key={k} value={k}>
+                {TRADES[k].label}
+              </option>
+            ))}
+          </select>
+        </div>
         {field("city", "City", { required: true, autoComplete: "address-level2" })}
         {field("email", "Email", { required: true, type: "email", autoComplete: "email" })}
         {field("contact", "Your name", { autoComplete: "name" })}
         {field("phone", "Phone", { type: "tel", autoComplete: "tel" })}
         {field("website", "Website, if you have one", {
           autoComplete: "url",
-          placeholder: "yourpoolcompany.com",
+          placeholder: "yourbusiness.com",
         })}
 
         <div className="hp" aria-hidden="true">

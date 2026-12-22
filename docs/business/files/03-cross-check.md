@@ -1,4 +1,4 @@
-# Part 3 — Cross-check log
+# Part 3, Cross-check log
 
 I ran the plan through a check pass. This is what I checked, what I fixed, and what I could not confirm.
 
@@ -27,7 +27,7 @@ I ran the plan through a check pass. This is what I checked, what I fixed, and w
 | Original niche was "all local businesses". Too wide to sell to. | Narrowed to pool companies. One trade makes the questions, the report, and the pitch sharper. Backups named. |
 | Could look like a "get rich with AI" pitch. | Added a plain-English explanation of the real work and an honest risk row: AI answers differ by user and day; run each question 3 times and report the share. |
 | No way to show a win in 30 days if AI answers lag. | Delivery includes day-14 and day-30 re-tests and reports the inputs fixed plus the before/after share. Honest either way. |
-| Name "Named Local" might be taken. | Flagged to check; two backups given. |
+| Name "WhenAIAsks" might be taken. | Flagged to check; two backups given. |
 | Risk of the free check eating all the time. | Time boxed: 5 questions, 3 tools, 10 minutes per check, screenshots only. |
 
 ## What I could not confirm (be honest with yourself about these)
@@ -41,7 +41,7 @@ I ran the plan through a check pass. This is what I checked, what I fixed, and w
 
 ---
 
-## Late-night update — 21 Dec 2026
+## Late-night update, 21 Dec 2026
 
 | Item | Result |
 |---|---|

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
@@ -16,42 +17,44 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-ring: var(--ring);
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --radius: 0.5rem;
+  --shadow-card: none;
+  --shadow-pop: none;
 }
 
 /* Contrast checked against WCAG AA (>= 4.5:1 for text) in both themes. */
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #f3f6f6;
+  --foreground: #11262d;
   --card: #ffffff;
-  --muted: #eef2f6;
-  --muted-foreground: #475569;
-  --border: #cbd5e1;
-  --primary: #0b5cad;
+  --muted: #e9eff0;
+  --muted-foreground: #46595f;
+  --border: #d3dcde;
+  --primary: #0a4d58;
   --primary-foreground: #ffffff;
-  --accent: #e0edf9;
+  --accent: #d9ecec;
   --destructive: #b42318;
   --destructive-foreground: #ffffff;
   --success: #166534;
   --warning: #92400e;
-  --ring: #0b5cad;
+  --ring: #1b7ea6;
 }
 .dark {
-  --background: #0b1220;
-  --foreground: #e5e7eb;
-  --card: #111a2e;
-  --muted: #1a2438;
-  --muted-foreground: #a3b0c4;
-  --border: #33415a;
-  --primary: #6db3f2;
-  --primary-foreground: #06121f;
-  --accent: #172a45;
+  --background: #091317;
+  --foreground: #e6eef0;
+  --card: #0f1d22;
+  --muted: #172a30;
+  --muted-foreground: #9fb4ba;
+  --border: #25393f;
+  --primary: #5cc2d6;
+  --primary-foreground: #04161a;
+  --accent: #123039;
   --destructive: #f8a5a0;
   --destructive-foreground: #1a0705;
   --success: #86d9a0;
   --warning: #f3c37a;
-  --ring: #6db3f2;
+  --ring: #5cc2d6;
 }
 
 html {
@@ -64,6 +67,24 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: color-mix(in srgb, var(--ring) 30%, transparent);
+}
+h1,
+h2 {
+  letter-spacing: -0.02em;
+}
+table {
+  font-variant-numeric: tabular-nums;
+}
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent);
 }
 :focus-visible {
   outline: 2px solid var(--ring);

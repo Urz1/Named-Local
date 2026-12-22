@@ -33,9 +33,9 @@ export function followUps(leads: readonly FollowUpLead[], nowMs: number): Follow
         daysSinceUpdate: days,
         reason:
           l.status === "new"
-            ? "New lead — no contact yet"
+            ? "New lead, no contact yet"
             : l.status === "checked"
-              ? "Checked — send the report"
+              ? "Checked, send the report"
               : `No update in ${days} days`,
       });
     }

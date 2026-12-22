@@ -144,6 +144,9 @@ export function publicRoutes(hook: ConstructorParameters<typeof OpenAPIHono<AppE
         });
       }
 
+      const a = input.attribution ?? {};
+      const leadSource =
+        a.utmSource ?? (a.clickIdKind ? "paid" : a.referrerHost ? `ref:${a.referrerHost}` : "web");
       const lead = await createLead(
         c.get("db"),
         {
@@ -153,14 +156,31 @@ export function publicRoutes(hook: ConstructorParameters<typeof OpenAPIHono<AppE
           phone: input.phone,
           website: input.website,
           city: input.city,
+          trade: input.trade,
           notes: input.note,
           rating: null,
           reviews: null,
-          source: "web",
+          source: leadSource.slice(0, 40),
+          utmSource: a.utmSource ?? null,
+          utmMedium: a.utmMedium ?? null,
+          utmCampaign: a.utmCampaign ?? null,
+          utmContent: a.utmContent ?? null,
+          utmTerm: a.utmTerm ?? null,
+          clickIdKind: a.clickIdKind ?? null,
+          landingPath: a.landingPath ?? null,
+          referrerHost: a.referrerHost ?? null,
+          marketingOptOut: input.marketingOptOut ?? false,
         },
         Date.now(),
       );
-      await record(c, "lead.create", "lead", lead.id, { source: "web" }, "public");
+      await record(
+        c,
+        "lead.create",
+        "lead",
+        lead.id,
+        { source: leadSource.slice(0, 40) },
+        "public",
+      );
 
       // Owner alert: never blocks or fails the 201 (retry + failure logging live in sendEmail).
       if (c.env.OWNER_ALERT_EMAIL) {
@@ -173,6 +193,7 @@ export function publicRoutes(hook: ConstructorParameters<typeof OpenAPIHono<AppE
           ["Email", lead.email],
           ["Phone", lead.phone],
           ["Website", lead.website],
+          ["Source", [lead.source, a.utmCampaign].filter(Boolean).join(" / ")],
           ["Note", lead.notes],
         ];
         const shown = rows.filter((x): x is [string, string] => Boolean(x[1]));
@@ -187,6 +208,32 @@ export function publicRoutes(hook: ConstructorParameters<typeof OpenAPIHono<AppE
             text,
             html,
           }).catch((e) => log("error", "lead alert crashed", errorFields(e))),
+        );
+      }
+      // Confirmation to the visitor, so they know it arrived. Same rules as the owner alert:
+      // never blocks the 201. Abuse is bounded by Turnstile, the honeypot and the per-IP limit.
+      if (lead.email) {
+        const hello = lead.contact ? `Hi ${lead.contact},` : "Hi,";
+        const where = lead.city ? ` in ${lead.city}` : "";
+        const lines = [
+          hello,
+          "",
+          `I received your request for a free AI check of ${lead.business}${where}.`,
+          "I will ask ChatGPT, Google AI and Gemini five real customer questions for your city and send you the screenshots within 1 business day.",
+          "",
+          "Nothing to pay and nothing for you to do now.",
+          "If you did not make this request, or you want your details deleted, just reply to this email.",
+          "",
+          PRODUCT_NAME,
+        ];
+        c.executionCtx.waitUntil(
+          sendEmail(c.env, {
+            to: lead.email,
+            subject: "I got your free AI check request",
+            text: `${lines.join("\n")}\n`,
+            html: lines.map((l) => (l ? `<p>${escapeHtml(l)}</p>` : "")).join(""),
+            replyTo: c.env.OWNER_ALERT_EMAIL || undefined,
+          }).catch((e) => log("error", "lead confirmation crashed", errorFields(e))),
         );
       }
       return c.json({ ok: true as const }, 201);

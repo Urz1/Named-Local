@@ -1,4 +1,4 @@
-# Content record — what each piece is meant to achieve
+# Content record, what each piece is meant to achieve
 
 Five content pieces were added under /guides/. None of them claim customers, awards, case studies or statistics I cannot back up. Each piece answers a real question from the customer research (CUSTOMER-RESEARCH.md). Each is plain language, fast (small CSS, no heavy scripts), structured for search (title, description, canonical, og tags, headings, internal links, schema) and readable by AI tools (clear headings, short paragraphs, lists, FAQ-style sections).
 
@@ -9,7 +9,7 @@ Primary keyword intent (natural, not stuffed): why pool company not showing up o
 
 ## 2. /guides/google-business-profile-pool-company
 Question it answers: "Should Google Business Profile get most of my effort early on?" (Pain 8, DidUrkDoThat's question.)
-What it is meant to achieve: Give a step-by-step, ordered checklist of the ten most important Google Business Profile fields for a pool company. Let the owner fix the highest-value item themselves for free. Position Named Local as the next step if they want it done for them.
+What it is meant to achieve: Give a step-by-step, ordered checklist of the ten most important Google Business Profile fields for a pool company. Let the owner fix the highest-value item themselves for free. Position WhenAIAsks as the next step if they want it done for them.
 Primary keyword intent: Google Business Profile pool company; how to set up Google Business Profile pool service.
 
 ## 3. /guides/get-google-reviews-pool-company

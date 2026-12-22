@@ -6,8 +6,8 @@ import {
   findPlaceholders,
   generateFixPack,
   planToText,
-  SERVICE_OPTIONS,
   type ServiceKey,
+  tradePack,
   validateJsonLd,
 } from "@named-local/core";
 import { useMemo } from "react";
@@ -112,8 +112,9 @@ export function FixPackTab({ lead }: { lead: Lead }) {
       generateFixPack({
         facts: state.facts as Partial<Record<FactKey, string>>,
         services: state.services as ServiceKey[],
+        trade: lead.trade,
       }),
-    [state],
+    [state, lead.trade],
   );
   const ld = validateJsonLd(pack.jsonLd);
 
@@ -148,7 +149,7 @@ export function FixPackTab({ lead }: { lead: Lead }) {
           <fieldset className="sm:col-span-2 lg:col-span-3">
             <legend className="text-sm font-medium">Services the client confirms they offer</legend>
             <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
-              {SERVICE_OPTIONS.map((s) => (
+              {tradePack(lead.trade).services.map((s) => (
                 <label key={s.key} className="flex items-center gap-2 text-sm">
                   <Checkbox
                     checked={state.services.includes(s.key)}

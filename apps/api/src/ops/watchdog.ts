@@ -74,7 +74,7 @@ export async function runWatchdog(
       if (to)
         await send(
           env,
-          mail(to, `[Named Local ${env.ENVIRONMENT}] recovered`, "Everything is answering again."),
+          mail(to, `[WhenAIAsks ${env.ENVIRONMENT}] recovered`, "Everything is answering again."),
         );
       return "recovered";
     }
@@ -84,7 +84,7 @@ export async function runWatchdog(
   log("error", "watchdog: unhealthy", { problems, env: env.ENVIRONMENT });
   const stillFailing = prev?.failing === true;
   if (!stillFailing || now - prev.lastAlertAt >= REMIND_EVERY_MS) {
-    Sentry.captureMessage(`Named Local unhealthy: ${problems.join("; ")}`, "error");
+    Sentry.captureMessage(`WhenAIAsks unhealthy: ${problems.join("; ")}`, "error");
     await writeState(
       env,
       { failing: true, since: stillFailing ? prev.since : now, lastAlertAt: now, problems },
@@ -95,7 +95,7 @@ export async function runWatchdog(
       env,
       mail(
         to,
-        `[Named Local ${env.ENVIRONMENT}] PROBLEM: ${problems[0]}`,
+        `[WhenAIAsks ${env.ENVIRONMENT}] PROBLEM: ${problems[0]}`,
         `Build ${env.BUILD_SHA}\n${problems.map((p) => `- ${p}`).join("\n")}\n\nSee docs/RUNBOOK.md, "When an alert fires".`,
       ),
     );

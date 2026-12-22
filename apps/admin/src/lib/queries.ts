@@ -8,11 +8,12 @@ import {
 } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { authFetch, client, errorMessage, ok } from "./api";
-import type { Dashboard, Lead, LeadFull, LeadPage, LeadQueryParams, Me } from "./types";
+import type { Dashboard, Lead, LeadFull, LeadPage, LeadQueryParams, Marketing, Me } from "./types";
 
 export const keys = {
   me: ["me"] as const,
   dashboard: ["dashboard"] as const,
+  marketing: (days: number) => ["marketing", days] as const,
   leads: ["leads"] as const,
   leadList: (p: LeadQueryParams) => ["leads", "list", p] as const,
   leadAll: ["leads", "all"] as const,
@@ -35,6 +36,14 @@ export const dashboardQuery = queryOptions({
   queryFn: (): Promise<Dashboard> => ok(client.GET("/api/admin/dashboard")),
   staleTime: 15_000,
 });
+
+export const marketingQuery = (days: number) =>
+  queryOptions({
+    queryKey: keys.marketing(days),
+    queryFn: (): Promise<Marketing> =>
+      ok(client.GET("/api/admin/marketing", { params: { query: { days } } })),
+    staleTime: 15_000,
+  });
 
 export const leadListQuery = (params: LeadQueryParams) =>
   queryOptions({

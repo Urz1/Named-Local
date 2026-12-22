@@ -385,6 +385,7 @@ function CheckEditor({
         leadId={lead.id}
         checkId={existing?.id ?? null}
         city={lead.city}
+        trade={lead.trade}
         cells={d.cells}
         onChange={(k, cell: GridCell) => setD((s) => ({ ...s, cells: { ...s.cells, [k]: cell } }))}
         suggestions={suggestions}

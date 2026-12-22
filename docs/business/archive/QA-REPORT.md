@@ -1,6 +1,6 @@
 > **ARCHIVE (Chunk 9).** Written for the old prototype. Claims here were not re-verified and may describe features that no longer exist. Do not rely on it; see ../START-HERE.md.
 
-# QA Report — Named Local
+# QA Report, Named Local
 
 Date: 22 December 2026. Tester role: red-team (attacker). Scope: website, forms, dashboard, API, code, claims.
 

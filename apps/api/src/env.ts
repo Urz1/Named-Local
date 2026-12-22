@@ -32,6 +32,8 @@ export interface Bindings {
   // secrets (wrangler secret put ...)
   BETTER_AUTH_SECRET?: string;
   TURNSTILE_SECRET?: string;
+  /** Shared with the website Worker so it can forward the visitor's IP for rate limiting (>= 16 chars). */
+  WEB_SHARED_SECRET?: string;
   RESEND_API_KEY?: string;
   EMAIL_FROM?: string;
   OWNER_ALERT_EMAIL?: string;

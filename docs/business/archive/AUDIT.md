@@ -82,19 +82,19 @@ Date: 22 December 2026. Method: every item checked by reading the file, running 
 - 9.4 Verified: files/02 §10 (30/60/90-day targets).
 - 9.5 Verified: app/smoke-test.py passes locally and on preview after every change.
 
-## Owner-only items (not started by owner — stay open)
+## Owner-only items (not started by owner, stay open)
 
-- 1.7 Live sample of real Phoenix AI answers — owner.
-- 2.16 New-lead alert email — owner (optional).
-- 2.17 Production site published — owner (NEEDS-ME #1).
-- 6.7 First 10 real free checks — owner.
-- 6.8 First 5 paid Fixes — owner.
-- 7.5 Owner legal name, address, email on privacy notice — owner.
-- 7.6 Business registered — owner.
-- 7.7 Payment link — owner.
-- 7.8 Name checked and free — owner.
-- 8.3 Owner's real email for replies — owner.
-- 9.6 Real client results measured — owner.
+- 1.7 Live sample of real Phoenix AI answers, owner.
+- 2.16 New-lead alert email, owner (optional).
+- 2.17 Production site published, owner (NEEDS-ME #1).
+- 6.7 First 10 real free checks, owner.
+- 6.8 First 5 paid Fixes, owner.
+- 7.5 Owner legal name, address, email on privacy notice, owner.
+- 7.6 Business registered, owner.
+- 7.7 Payment link, owner.
+- 7.8 Name checked and free, owner.
+- 8.3 Owner's real email for replies, owner.
+- 9.6 Real client results measured, owner.
 
 ## New deliverables beyond DONE-CRITERIA (added after 21 Dec)
 

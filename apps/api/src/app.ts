@@ -8,6 +8,7 @@ import type { AppEnv } from "./env";
 import { authConfigured, getAuth } from "./lib/auth";
 import { errorFields, log } from "./lib/log";
 import {
+  clientIp,
   csrf,
   database,
   noStore,
@@ -18,12 +19,18 @@ import {
   sizeLimit,
 } from "./lib/middleware";
 import { ApiProblem, problemResponse } from "./lib/problem";
-import { lockedForSeconds, recordFailure, recordSuccess, throttleKey } from "./lib/throttle";
+import {
+  lockedForSeconds,
+  recordFailure,
+  recordSuccess,
+  throttleKey,
+  totpThrottleKey,
+} from "./lib/throttle";
 import { adminRoutes, appOrigin } from "./routes/admin";
 import { publicRoutes } from "./routes/public";
 
 export const API_INFO = {
-  title: "Named Local API",
+  title: "WhenAIAsks API",
   version: "1.0.0",
   description:
     "Public lead form and client report endpoints, plus the owner-only admin API (session cookie). Errors are RFC 9457 problem+json.",
@@ -86,7 +93,7 @@ export function createApp() {
     }
     if (!email) return next();
     const db = c.get("db");
-    const key = await throttleKey(email);
+    const key = await throttleKey(email, clientIp(c));
     const wait = await lockedForSeconds(db, key, Date.now());
     if (wait > 0) {
       throw new ApiProblem(429, "Too many failed sign-ins", "Try again later.", {
@@ -101,6 +108,23 @@ export function createApp() {
       // be usable to lock the owner out, nor be able to hide behind them.
       await recordFailure(db, key, Date.now());
     }
+  });
+
+  // Second factor: one lock for the whole account (see `totpThrottleKey`). A wrong code is a 401.
+  app.use("/api/auth/two-factor/verify-*", async (c, next) => {
+    if (c.req.method !== "POST" || !authConfigured(c.env)) return next();
+    const db = c.get("db");
+    const key = await totpThrottleKey();
+    const wait = await lockedForSeconds(db, key, Date.now());
+    if (wait > 0) {
+      throw new ApiProblem(429, "Too many failed codes", "Try again later.", {
+        slug: "locked",
+        headers: { "retry-after": String(wait) },
+      });
+    }
+    await next();
+    if (c.res.status === 200) await recordSuccess(db, key);
+    else if (c.res.status === 401) await recordFailure(db, key, Date.now());
   });
 
   app.on(["GET", "POST"], "/api/auth/*", (c) => {

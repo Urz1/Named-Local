@@ -16,3 +16,4 @@ apps/web/e2e/.state
 apps/web/test-results
 apps/web/playwright-report
 apps/web/.lighthouseci
+.vercel/

@@ -78,6 +78,7 @@ const toLead = (r: LeadRow): Lead => ({
   phone: r.phone,
   website: r.website,
   city: r.city,
+  trade: r.trade,
   rating: r.rating,
   reviews: r.reviews,
   source: r.source,
@@ -127,6 +128,15 @@ export interface NewLead extends AdminLeadCreate {
   mgmtCents?: number;
   payDate?: string | null;
   isDemo?: boolean;
+  utmSource?: string | null;
+  utmMedium?: string | null;
+  utmCampaign?: string | null;
+  utmContent?: string | null;
+  utmTerm?: string | null;
+  clickIdKind?: string | null;
+  landingPath?: string | null;
+  referrerHost?: string | null;
+  marketingOptOut?: boolean;
 }
 
 export async function createLead(db: Db, input: NewLead, at: number): Promise<Lead> {
@@ -139,6 +149,7 @@ export async function createLead(db: Db, input: NewLead, at: number): Promise<Le
       phone: input.phone,
       website: input.website,
       city: input.city,
+      trade: input.trade ?? "general",
       rating: input.rating,
       reviews: input.reviews,
       notes: input.notes,
@@ -150,6 +161,15 @@ export async function createLead(db: Db, input: NewLead, at: number): Promise<Le
       mgmtCents: input.mgmtCents ?? 0,
       payDate: input.payDate ?? null,
       isDemo: input.isDemo ?? false,
+      utmSource: input.utmSource ?? null,
+      utmMedium: input.utmMedium ?? null,
+      utmCampaign: input.utmCampaign ?? null,
+      utmContent: input.utmContent ?? null,
+      utmTerm: input.utmTerm ?? null,
+      clickIdKind: input.clickIdKind ?? null,
+      landingPath: input.landingPath ?? null,
+      referrerHost: input.referrerHost ?? null,
+      marketingOptOut: input.marketingOptOut ?? false,
       createdAt: at,
       updatedAt: at,
     })

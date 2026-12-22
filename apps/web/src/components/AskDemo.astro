@@ -1,0 +1,90 @@
+---
+// Hero demo: the visitor asks the question a customer would ask, and sees an answer that leaves them out.
+// Nothing typed here leaves the browser. The answer is an illustration with placeholder competitors, not real AI output.
+---
+<div class="ask" data-ask>
+  <form class="ask__form" data-ask-form>
+    <p class="ask__lead">Try it with your own business. This runs in your browser only; nothing is sent.</p>
+    <div class="ask__fields">
+      <label>Your business<input name="business" maxlength="48" placeholder="Riverside Plumbing" autocomplete="off" /></label>
+      <label>What you do<input name="trade" maxlength="32" placeholder="plumber" autocomplete="off" /></label>
+      <label>City<input name="city" maxlength="40" placeholder="Phoenix" autocomplete="off" /></label>
+    </div>
+    <button class="btn" type="submit">Ask the AI</button>
+  </form>
+
+  <div class="transcript" data-ask-out aria-live="polite">
+    <p class="transcript__note">Illustration with placeholder competitors, not real AI output</p>
+    <p class="t-line t-line--you"><span class="t-who">Customer</span><span data-q>Who is the best plumber in my city?</span></p>
+    <div class="t-line t-line--ai">
+      <span class="t-who">AI</span>
+      <p data-intro>Here are a few well-rated options:</p>
+      <ul>
+        <li><strong>Competitor A</strong>, strong reviews, a full service page</li>
+        <li><strong>Competitor B</strong>, listed on four directories</li>
+        <li><strong>Competitor C</strong>, recent reviews, an active profile</li>
+      </ul>
+    </div>
+    <p class="t-miss" data-miss>Your business is not in the answer. The customer never knows you exist.</p>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-ask]");
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>("[data-ask-form]")!;
+    const out = root.querySelector<HTMLElement>("[data-ask-out]")!;
+    const q = out.querySelector<HTMLElement>("[data-q]")!;
+    const intro = out.querySelector<HTMLElement>("[data-intro]")!;
+    const miss = out.querySelector<HTMLElement>("[data-miss]")!;
+    const items = [...out.querySelectorAll<HTMLElement>("li")];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const clean = (v: FormDataEntryValue | null, fallback: string) => {
+      const t = String(v ?? "").replace(/\s+/g, " ").trim().slice(0, 48);
+      return t || fallback;
+    };
+    let timer: number | undefined;
+    const wait = (ms: number) => new Promise<void>((r) => (timer = window.setTimeout(r, ms)));
+    const type = async (el: HTMLElement, text: string) => {
+      if (reduce) {
+        el.textContent = text;
+        return;
+      }
+      el.textContent = "";
+      for (const ch of text) {
+        el.textContent += ch;
+        await wait(14);
+      }
+    };
+    let run = 0;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = ++run;
+      window.clearTimeout(timer);
+      const d = new FormData(form);
+      const business = clean(d.get("business"), "Your business");
+      const trade = clean(d.get("trade"), "plumber").toLowerCase();
+      const city = clean(d.get("city"), "my city");
+      const inCity = city === "my city" ? "my city" : city;
+      items.forEach((li) => (li.style.visibility = "hidden"));
+      miss.style.visibility = "hidden";
+      intro.textContent = "";
+      await type(q, `Who is the best ${trade} in ${inCity}?`);
+      if (id !== run) return;
+      await wait(reduce ? 0 : 450);
+      await type(intro, `Here are a few well-rated ${trade} options${city === "my city" ? "" : ` in ${city}`}:`);
+      for (const li of items) {
+        if (id !== run) return;
+        await wait(reduce ? 0 : 500);
+        li.style.visibility = "visible";
+      }
+      await wait(reduce ? 0 : 700);
+      if (id !== run) return;
+      const gap = document.createElement("span");
+      gap.className = "redact";
+      gap.textContent = business;
+      miss.replaceChildren(gap, " is not in the answer. The customer never knows it exists.");
+      miss.style.visibility = "visible";
+    });
+  }
+</script>

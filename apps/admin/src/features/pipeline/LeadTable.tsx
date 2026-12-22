@@ -67,7 +67,7 @@ export function LeadTable({
           </div>
         ),
       },
-      { id: "city", header: "City", cell: ({ row }) => row.original.city ?? "—" },
+      { id: "city", header: "City", cell: ({ row }) => row.original.city ?? "-" },
       {
         id: "status",
         header: "Stage",
@@ -78,7 +78,7 @@ export function LeadTable({
         header: "Plan",
         cell: ({ row }) => {
           const l = row.original;
-          if (!l.plan) return <span className="text-muted-foreground">—</span>;
+          if (!l.plan) return <span className="text-muted-foreground">-</span>;
           return (
             <span>
               {PLANS[l.plan].label.replace(" (launch price)", "")}

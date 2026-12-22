@@ -8,7 +8,7 @@ import {
   type GridCell,
   MAX_RUNS_PER_CELL,
   QUESTION_COUNT,
-  QUESTIONS,
+  questionsFor,
   RUNS_PER_CELL,
   removeWho,
   setRunCount,
@@ -43,6 +43,7 @@ export function CheckGrid({
   leadId,
   checkId,
   city,
+  trade,
   cells,
   onChange,
   suggestions,
@@ -50,6 +51,7 @@ export function CheckGrid({
   leadId: number;
   checkId: number | null;
   city: string | null;
+  trade: string;
   cells: Cells;
   onChange: (key: string, next: GridCell) => void;
   suggestions: string[];
@@ -152,7 +154,7 @@ export function CheckGrid({
             </tr>
           </thead>
           <tbody>
-            {QUESTIONS.map((text, i) => {
+            {questionsFor(trade).map((text, i) => {
               const q = i + 1;
               return (
                 <tr key={q} className="border-t border-border">
@@ -215,7 +217,7 @@ export function CheckGrid({
                           className="mt-1 text-xs tabular-nums text-muted-foreground"
                           aria-hidden="true"
                         >
-                          {runs === 0 ? "—" : `${named}/${runs}`}
+                          {runs === 0 ? "-" : `${named}/${runs}`}
                           {c.who.length > 0 ? ` · ${c.who.length} named` : ""}
                         </p>
                       </td>
@@ -297,7 +299,7 @@ function CellPanel({
       <h3 className="text-sm font-semibold">
         Question {q} · {TOOL_LABEL[tool]}{" "}
         <span className="font-normal text-muted-foreground">
-          — named in {named} of {runs} runs
+          , named in {named} of {runs} runs
         </span>
       </h3>
       <div className="mt-3 grid gap-4 md:grid-cols-2">

@@ -1,10 +1,10 @@
-# Part 6 — Client kit and Phoenix prospect worksheet
+# Part 6, Client kit and Phoenix prospect worksheet
 
 Everything here is ready to copy-paste. Nothing here has been sent to anyone.
 
 ---
 
-## A. Phoenix prospect worksheet (owner does this — no scraping, no bulk email)
+## A. Phoenix prospect worksheet (owner does this, no scraping, no bulk email)
 
 ### The map searches (do one at a time, note the results)
 
@@ -38,7 +38,7 @@ Fields to fill: business name, owner/contact (if shown), city, phone, website, G
 | 2 | Run the free check on the first 10 (Playbook tab → free check questions 1, 2, 3, 4, 6; ChatGPT, Google AI, Gemini; 10 minutes each) | 10 checks |
 | 3 | Send Script A one at a time to the 10 checked leads | 10 emails |
 | 4 | Run checks on 10 more; send | 10 more |
-| 5 | Follow up (Script B) with everyone from day 3 | — |
+| 5 | Follow up (Script B) with everyone from day 3 |, |
 | 6–7 | Call the ones who replied or opened; add notes and move the status in `/app` | 3 calls a day |
 
 **Rules:** one email at a time, only to businesses that fit, written in your own words where you can. Check your country's rules on marketing email before sending any. Never buy email lists. Never write "guaranteed", "number one", or a customer count you do not have.
@@ -46,7 +46,7 @@ Fields to fill: business name, owner/contact (if shown), city, phone, website, G
 ### The free check (10 minutes per company)
 
 1. Open a private browser window.
-2. Ask in ChatGPT, Google AI and Gemini: "Who is the best pool service company in Phoenix?" — and the other 4 free-check questions.
+2. Ask in ChatGPT, Google AI and Gemini: "Who is the best pool service company in Phoenix?", and the other 4 free-check questions.
 3. Screenshot each answer. Save as `company-q1-chatgpt.png` in a folder per company.
 4. Note: named (yes/no), who was named, sources linked.
 5. Send the screenshots with one line: "Here is what AI says today. You were named in X of 15 checks."
@@ -56,7 +56,7 @@ Fields to fill: business name, owner/contact (if shown), city, phone, website, G
 ## B. Sample invoice (copy, edit the bracketed parts)
 
 ```
-INVOICE  —  Named Local
+INVOICE ,  WhenAIAsks
 Invoice no: [0001]        Date: [date]        Due: on receipt
 
 To: [Client business name]
@@ -69,7 +69,7 @@ From: [Your name]
       [Tax / company number, if you have one]
 
 WHAT THIS COVERS
-AI Visibility Fix — one location
+AI Visibility Fix, one location
 - Full check: 10 customer questions × 4 AI tools × 3 runs each
 - Written report with a score out of 100
 - Fixes: Google Business Profile cleanup, matching listings on 6+ sites,
@@ -78,10 +78,10 @@ AI Visibility Fix — one location
 
 Amount:            $349.00
 Launch price:      $249.00   (first 5 clients)
-[Or: Fix + Watch  $549.00 — includes 3 monthly re-checks]
+[Or: Fix + Watch  $549.00, includes 3 monthly re-checks]
 Paid:              $______    Balance due: $______
 
-PAY BY: [payment link or bank detail — add this yourself]
+PAY BY: [payment link or bank detail, add this yourself]
 
 TERMS
 We improve the information AI tools read (Google Business Profile, listings,
@@ -92,10 +92,10 @@ are due before work starts.
 
 ---
 
-## C. Client agreement (short, plain words — copy-paste into an email; replace the parts in brackets)
+## C. Client agreement (short, plain words, copy-paste into an email; replace the parts in brackets)
 
 ```
-Subject: AI Visibility Fix — what I will do and what I need from you
+Subject: AI Visibility Fix, what I will do and what I need from you
 
 Hi [First name],
 
@@ -122,7 +122,7 @@ WHAT I NEED FROM YOU (about 10 minutes)
 
 PRICE
 $[349 / 249 launch] once. Work starts when payment arrives.
-[Optional: Fix + Watch $549 — includes 3 monthly re-checks. After that
+[Optional: Fix + Watch $549, includes 3 monthly re-checks. After that
 $149/month, cancel any time.]
 
 WHAT I CANNOT PROMISE
@@ -133,7 +133,7 @@ not guarantee any mention, ranking or number of customers.
 If this matches what we discussed, reply "Agreed" and I will send the invoice.
 
 [Your name]
-Named Local
+WhenAIAsks
 [phone] · [email]
 ```
 
@@ -142,7 +142,7 @@ Named Local
 ## D. Handoff one-pager (send at day 30)
 
 ```
-KEEP IT UP — [Business name]
+KEEP IT UP, [Business name]
 
 Every week (10 minutes)
 [ ] Reply to every new Google review within 1 business day
@@ -236,7 +236,7 @@ companies pay $249. No monthly contract needed.
 
 ---
 
-## G. Weekly scorecard (fill in every Sunday — 5 minutes)
+## G. Weekly scorecard (fill in every Sunday, 5 minutes)
 
 | Week of | Free checks sent | Replies | Calls booked | Fixes sold | Fixes delivered | Reviews asked for | Collected ($) | Watch clients | Notes |
 |---|---|---|---|---|---|---|---|---|---|
@@ -252,7 +252,7 @@ Targets: 30/60/90 days are in `02-business-plan.md` section 10.
 
 ---
 
-## H. Phone-first gate test (3 weeks, $0) — added 21 Dec 2026 after the investor attack
+## H. Phone-first gate test (3 weeks, $0), added 21 Dec 2026 after the investor attack
 
 Everything here goes in `/app`. No bulk email.
 
@@ -262,16 +262,16 @@ Everything here goes in `/app`. No bulk email.
 |---|---|---|
 | Qualify 3 Phoenix suburbs on Google Maps | 30+ firms with 50+ reviews, website, phone | Under 15 → wider area or change niche |
 | Dial public business numbers | 50 dialed → 15 conversations → 8 agree to a free check | 50 dialed, under 5 conversations → re-check list and calling time, re-test once |
-| Deliver free checks | 8 sent with screenshots | — |
+| Deliver free checks | 8 sent with screenshots |, |
 | Sell the Fix at $249 (launch price) | **2 paid** | 0 paid → stop, pick a fallback from files/10-investor-attack.md |
-| Offer Fix + Watch after delivery | 1 takes it | — |
+| Offer Fix + Watch after delivery | 1 takes it |, |
 
 ### Partner intro script (pool supply stores, pool builders, real-estate agents)
 
 ```
-Hi [name], I'm [your name] with Named Local here in [city].
+Hi [name], I'm [your name] with WhenAIAsks here in [city].
 
-Quick question — do you ever get asked for a pool company you'd recommend?
+Quick question, do you ever get asked for a pool company you'd recommend?
 
 I help pool service companies show up when homeowners ask ChatGPT or Google AI
 who to hire. I'm not asking you to sell anything. If you ever hear a homeowner

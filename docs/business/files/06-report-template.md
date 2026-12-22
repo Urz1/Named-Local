@@ -1,6 +1,6 @@
-# AI Visibility Report — [Business name]
+# AI Visibility Report, [Business name]
 
-Prepared by Named Local · [date] · [website] · [email]
+Prepared by WhenAIAsks · [date] · [website] · [email]
 
 ## 1. The short answer
 
@@ -40,7 +40,7 @@ When we asked ChatGPT, Google AI, Gemini and Perplexity 10 questions a pool cust
 
 ## 5. The 5 fixes, in order
 
-1. **[Fix]** — why it matters: [one line]. What we changed: [one line].
+1. **[Fix]**, why it matters: [one line]. What we changed: [one line].
 2. ...
 3. ...
 4. ...
@@ -58,11 +58,11 @@ When we asked ChatGPT, Google AI, Gemini and Perplexity 10 questions a pool cust
 
 - Day 14: same 10 questions, same tools. Before/after table sent.
 - Day 30: second re-check + "Keep it up" list.
-- Optional: Watch plan, $149/month — monthly re-check + one small fix.
+- Optional: Watch plan, $149/month, monthly re-check + one small fix.
 
 **No guarantee:** We fix the inputs AI tools read. We do not control AI answers and do not guarantee any mention, ranking or number of customers.
 
-## Appendix — raw answers
+## Appendix, raw answers
 
 | Question | Tool | Run 1 | Run 2 | Run 3 |
 |---|---|---|---|---|

@@ -1,6 +1,6 @@
 > **ARCHIVE (Chunk 9).** Written for the old prototype. Claims here were not re-verified and may describe features that no longer exist. Do not rely on it; see ../START-HERE.md.
 
-# Weakest parts — ranked, after two fix rounds
+# Weakest parts, ranked, after two fix rounds
 
 Date: 22 December 2026. Two rounds of fixes completed. All items I can control are fixed. What remains needs the owner.
 
@@ -16,9 +16,9 @@ Date: 22 December 2026. Two rounds of fixes completed. All items I can control a
 
 ## Fixed in round 2 (controllable, lower impact)
 9. No backup reminder in the dashboard → added "Back up weekly" note.
-10. (Skipped: app is one large HTML file and there are no UI tests — these are maintainability items, not launch blockers, and the user asked not to add tests for routine work.)
+10. (Skipped: app is one large HTML file and there are no UI tests, these are maintainability items, not launch blockers, and the user asked not to add tests for routine work.)
 
-## Remaining — only things that need the owner
+## Remaining, only things that need the owner
 1. Production site not published. (NEEDS-ME #1)
 2. No payment link to collect money. (NEEDS-ME #7)
 3. No real customers, testimonials or proof the fixes move AI answers. (NEEDS-ME #9, #1, #6.7, #6.8)

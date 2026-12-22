@@ -1,4 +1,4 @@
-# Start here — Named Local
+# Start here, WhenAIAsks
 
 Read this first, then `LAUNCH.md` (what to do before the first client), then `../HANDOVER.md` (how to run it day to day).
 

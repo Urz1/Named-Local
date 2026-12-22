@@ -5,6 +5,9 @@ import {
   PLAN_KEYS,
   PLANS,
   type PlanKey,
+  TRADE_KEYS,
+  TRADES,
+  type TradeKey,
 } from "@named-local/core";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
@@ -25,6 +28,7 @@ interface Values {
   phone: string;
   website: string;
   city: string;
+  trade: TradeKey;
   rating: string;
   reviews: string;
   notes: string;
@@ -46,6 +50,7 @@ function toValues(l: Lead): Values {
     phone: text(l.phone),
     website: text(l.website),
     city: text(l.city),
+    trade: l.trade,
     rating: l.rating === null ? "" : String(l.rating),
     reviews: l.reviews === null ? "" : String(l.reviews),
     notes: text(l.notes),
@@ -68,6 +73,7 @@ export function toPatchInput(v: Values) {
     phone: v.phone,
     website: v.website,
     city: v.city,
+    trade: v.trade,
     notes: v.notes,
     rating: num(v.rating),
     reviews: num(v.reviews),
@@ -170,6 +176,15 @@ export function OverviewTab({ lead }: { lead: Lead }) {
           </Field>
           <Field id="ov-city" label="City" error={err("city")}>
             <Input id="ov-city" {...reg("city")} />
+          </Field>
+          <Field id="ov-trade" label="Kind of business" error={err("trade")}>
+            <Select id="ov-trade" {...reg("trade")}>
+              {TRADE_KEYS.map((k) => (
+                <option key={k} value={k}>
+                  {TRADES[k].label}
+                </option>
+              ))}
+            </Select>
           </Field>
           <Field id="ov-email" label="Email" error={err("email")}>
             <Input id="ov-email" type="email" {...inv("email")} {...reg("email")} />

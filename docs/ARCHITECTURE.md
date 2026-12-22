@@ -2,20 +2,20 @@
 
 ```mermaid
 flowchart LR
-  Visitor((Visitor)) --> Web[apps/web — Astro]
-  Owner((Owner)) --> Admin[apps/admin — React SPA]
-  Client((Client)) --> Report[Report page — apps/web]
+  Visitor((Visitor)) --> Web[apps/web, Astro]
+  Owner((Owner)) --> Admin[apps/admin, React SPA]
+  Client((Client)) --> Report[Report page, apps/web]
   Web -->|POST /api/leads| API
   Admin -->|session cookie| API
   Report -->|GET /api/report/:token| API
-  API[apps/api — Hono Worker] --> DB[(D1 via Drizzle)]
+  API[apps/api, Hono Worker] --> DB[(D1 via Drizzle)]
   API --> R2[(R2 evidence)]
   API --> Email[Resend]
-  Core[[packages/core — scoring, schemas, constants]] --- API
+  Core[[packages/core, scoring, schemas, constants]] --- API
   Core --- Admin
   Core --- Web
-  DBpkg[[packages/db — schema + migrations]] --- API
-  UI[[packages/ui — shared components]] --- Admin
+  DBpkg[[packages/db, schema + migrations]] --- API
+  UI[[packages/ui, shared components]] --- Admin
   UI --- Web
 ```
 
@@ -24,7 +24,7 @@ Status after Chunk 3: the API is complete and documented (`apps/api/openapi.json
 ## Data model (Chunk 2)
 
 `leads` 1─* `checks` 1─* `results` (unique `check_id, q, tool`); `leads` 1─* `tasks` (PK `lead_id, key`); `leads` 1─1 `reports` 1─* `report_versions` 1─* `report_gaps`; `leads` 1─* `evidence` (R2 keys); `audit_log` (no FKs, append-only); Better Auth: `user`, `session`, `account`, `verification`, `two_factor`.
-All child FKs are `ON DELETE CASCADE`. Scores are derived by `scoreCheck` in `packages/core` when a check is written; the client-facing report is built by `buildPublicReport`, which only receives business name, city, report text, check scores/results and task labels — contact details, notes and money cannot reach it.
+All child FKs are `ON DELETE CASCADE`. Scores are derived by `scoreCheck` in `packages/core` when a check is written; the client-facing report is built by `buildPublicReport`, which only receives business name, city, report text, check scores/results and task labels, contact details, notes and money cannot reach it.
 
 Local database workflow (from the repo root):
 `pnpm db:migrate:local` · `pnpm db:seed` · `pnpm db:wipe-demo` · `pnpm db:purge [days]` · `pnpm db:import-legacy backup.json [--keep-tokens] [--allow-existing]` · `pnpm db:generate` (after editing `packages/db/src/schema.ts`).

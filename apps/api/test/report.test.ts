@@ -184,6 +184,38 @@ describe("public report", () => {
     ).toBe(429);
   });
 
+  it("the website can forward the visitor's IP, but only with the shared secret", async () => {
+    const SECRET_VALUE = "web-shared-secret-0123456789";
+    const { token } = await leadWithReport();
+    const forwarded = (secret: string | null, env: Record<string, unknown>) => {
+      const lim = countingLimiter(100);
+      return call(`/api/report/${token}`, {
+        ip: "198.51.100.1", // the website Worker's own address
+        headers: {
+          "x-nl-client-ip": "203.0.113.50",
+          ...(secret ? { "x-nl-web-secret": secret } : {}),
+        },
+        env: { REPORT_LIMITER: lim, ...env },
+      }).then(() => lim.keys);
+    };
+    // With the right secret the visitor's own address is the bucket.
+    expect(await forwarded(SECRET_VALUE, { WEB_SHARED_SECRET: SECRET_VALUE })).toEqual([
+      "report:203.0.113.50",
+    ]);
+    // Wrong secret, missing secret, or no secret configured: the header is ignored.
+    expect(
+      await forwarded("nope-nope-nope-nope-nope", { WEB_SHARED_SECRET: SECRET_VALUE }),
+    ).toEqual(["report:198.51.100.1"]);
+    expect(await forwarded(null, { WEB_SHARED_SECRET: SECRET_VALUE })).toEqual([
+      "report:198.51.100.1",
+    ]);
+    expect(await forwarded(SECRET_VALUE, {})).toEqual(["report:198.51.100.1"]);
+    // A short configured secret is not accepted at all.
+    expect(await forwarded("short", { WEB_SHARED_SECRET: "short" })).toEqual([
+      "report:198.51.100.1",
+    ]);
+  });
+
   it("a soft-deleted lead's report disappears; restoring brings it back", async () => {
     const { token, id } = await leadWithReport();
     await call(`/api/admin/leads/${id}`, { method: "DELETE", cookie });

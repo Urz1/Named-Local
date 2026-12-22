@@ -1,6 +1,8 @@
 ---
 import { REPORT_FOOTER_NOTE } from "@named-local/core";
+import { ga4Id, googleAdsId, metaPixelId } from "../config/site";
 import { SITE_NAME } from "../lib/seo";
+const tags = Boolean(ga4Id || googleAdsId || metaPixelId);
 ---
 <footer class="site-footer">
   <div class="wrap">
@@ -11,6 +13,7 @@ import { SITE_NAME } from "../lib/seo";
       <li><a href="/terms/">Terms</a></li>
       <li><a href="/refund/">Refunds</a></li>
       <li><a href="/cookies/">Cookies</a></li>
+      {tags && <li><a href="#" data-consent-reset>Cookie choices</a></li>}
       <li><a href="/rss.xml">RSS</a></li>
     </ul>
     <p class="disclaimer">{REPORT_FOOTER_NOTE}</p>

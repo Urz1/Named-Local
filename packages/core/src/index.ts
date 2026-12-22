@@ -17,4 +17,5 @@ export * from "./report-view";
 export * from "./schemas";
 export * from "./scoring";
 export * from "./token";
+export * from "./trades";
 export * from "./who";

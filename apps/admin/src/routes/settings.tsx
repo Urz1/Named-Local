@@ -371,10 +371,10 @@ function PricingCard() {
                   {PLANS[k].label}
                 </th>
                 <td className="py-1.5 tabular-nums">
-                  {PLANS[k].priceCents ? formatMoney(PLANS[k].priceCents) : "—"}
+                  {PLANS[k].priceCents ? formatMoney(PLANS[k].priceCents) : "-"}
                 </td>
                 <td className="py-1.5 tabular-nums">
-                  {PLANS[k].monthlyCents ? `${formatMoney(PLANS[k].monthlyCents)}/mo` : "—"}
+                  {PLANS[k].monthlyCents ? `${formatMoney(PLANS[k].monthlyCents)}/mo` : "-"}
                 </td>
               </tr>
             ))}

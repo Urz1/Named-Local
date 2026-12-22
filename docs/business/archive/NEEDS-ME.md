@@ -121,7 +121,7 @@ To change the key, send me: `New admin key: ____`. I will set it. Do not send ot
 
 ---
 
-## 11. Privacy notice — your legal details (optional)
+## 11. Privacy notice, your legal details (optional)
 
 The privacy page (`/privacy`) is live and linked from the site, report and footer. It now gives a working contact route (the home-page form and replies to our emails), so it is publishable as-is. You do not need to add legal details to go live.
 
@@ -129,20 +129,20 @@ If you want your legal name, business address and email shown (recommended once 
 
 ## 12. Optional: email alert when a new lead arrives
 
-Right now new website leads appear in `/app` (Pipeline) but no email is sent to you. The site cannot send email without an email service account, which needs your sign-up — so I did not set one up.
+Right now new website leads appear in `/app` (Pipeline) but no email is sent to you. The site cannot send email without an email service account, which needs your sign-up, so I did not set one up.
 
-Until then: open `/app` every morning (or twice a day) and look at the "New — need a free check" number.
+Until then: open `/app` every morning (or twice a day) and look at the "New, need a free check" number.
 
 If you want alerts later, the easiest free option is to connect a form-to-email service (for example a Cloudflare email or a form relay). Send me: `Set up lead email alerts` and I will do the wiring once you have the account.
 
-## 16. Sales process (new — you run the calls)
+## 16. Sales process (new, you run the calls)
 
 Files in files/sales/:
-- 01-discovery-call.md — 10-15 minute call script, 7 steps.
-- 02-objections.md — top 10 objections with honest answers.
-- 03-proposal-template.md — email to send after the call.
-- 04-follow-up-sequence.md — 5 touches over 2 weeks.
-- 05-role-play-notes.md — 3 difficult-customer rounds and what changed.
+- 01-discovery-call.md, 10-15 minute call script, 7 steps.
+- 02-objections.md, top 10 objections with honest answers.
+- 03-proposal-template.md, email to send after the call.
+- 04-follow-up-sequence.md, 5 touches over 2 weeks.
+- 05-role-play-notes.md, 3 difficult-customer rounds and what changed.
 
 What only you can do:
 1. Run the calls yourself. I will not call anyone.
@@ -155,21 +155,21 @@ What only you can do:
 
 The new guide pages, sitemap, robots.txt and llms.txt use the preview address (named-local-fy38ci-preview.freebuff.site). If you buy a real domain (item 5), send me the domain and I will update every URL in the sitemap, canonical tags and llms.txt, then redeploy. Until then they work on the preview address.
 
-## 14. Customer acquisition (new — you send everything)
+## 14. Customer acquisition (new, you send everything)
 
 I prepared three zero-cost channels, a lead list of 31 real Phoenix pool companies, message templates, a 14-day daily checklist and an anti-spam rule sheet. They are in files/acquisition/.
 
-- files/acquisition/01-channels.md — the three channels, steps, weekly targets, proof of success.
-- files/acquisition/02-lead-list.md — 31 real Phoenix pool companies with ratings, reviews, websites and Google Maps links. No phone numbers or emails invented; fill them in from the listing.
-- files/acquisition/03-templates.md — phone, voicemail, SMS, email, partner visit, price reply, opt-out.
-- files/acquisition/04-two-week-plan.md — day-by-day checklist for 14 days.
-- files/acquisition/05-compliance.md — anti-spam and honesty rules.
-- files/outreach/01-messages.md — first ten outreach messages, each tailored to a real prospect, with the reason I picked them, two follow-ups each, and a "claims to verify" note on every message.
-- files/outreach/02-tracking-sheet.md — tracking sheet for the ten prospects.
+- files/acquisition/01-channels.md, the three channels, steps, weekly targets, proof of success.
+- files/acquisition/02-lead-list.md, 31 real Phoenix pool companies with ratings, reviews, websites and Google Maps links. No phone numbers or emails invented; fill them in from the listing.
+- files/acquisition/03-templates.md, phone, voicemail, SMS, email, partner visit, price reply, opt-out.
+- files/acquisition/04-two-week-plan.md, day-by-day checklist for 14 days.
+- files/acquisition/05-compliance.md, anti-spam and honesty rules.
+- files/outreach/01-messages.md, first ten outreach messages, each tailored to a real prospect, with the reason I picked them, two follow-ups each, and a "claims to verify" note on every message.
+- files/outreach/02-tracking-sheet.md, tracking sheet for the ten prospects.
 
 What only you can do:
 1. Read 05-compliance.md before you send anything.
-2. Verify any statistic before you use it (the "45% of people ask AI" line in ops/templates/scripts.md is unverified — delete it or check it first).
+2. Verify any statistic before you use it (the "45% of people ask AI" line in ops/templates/scripts.md is unverified, delete it or check it first).
 3. Send the messages yourself. I will not send email or make calls.
 4. Log each result in /app. Fill the weekly scorecard in files/08-client-kit.md section G every Friday.
 5. If a lead asks you to stop, delete their details the same day.

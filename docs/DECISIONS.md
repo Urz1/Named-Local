@@ -2,31 +2,31 @@
 
 Format: date, decision, why, consequence. Add a new entry before changing the stack.
 
-## 2026-12-22 — Monorepo with pnpm + Turborepo
+## 2026-12-22, Monorepo with pnpm + Turborepo
 One repo, packages `core`, `db`, `ui`, apps `api`, `admin`, `web`. Shared domain logic lives in `packages/core` so API, admin and public site use identical scoring and schemas.
 
-## 2026-12-22 — Stay on Cloudflare (Workers, D1, R2)
+## 2026-12-22, Stay on Cloudflare (Workers, D1, R2)
 Already free-tier friendly and already used by the prototype. Wrangler config is `wrangler.jsonc` with separate dev / preview / production environments and databases.
 
-## 2026-12-22 — Hono for the API
+## 2026-12-22, Hono for the API
 Small, typed, runs natively on Workers. `@hono/zod-openapi` arrives in Chunk 3.
 
-## 2026-12-22 — Workers tests use `@cloudflare/vitest-plugin`
+## 2026-12-22, Workers tests use `@cloudflare/vitest-plugin`
 `@cloudflare/vitest-pool-workers` is deprecated and renamed. The plugin supports Vitest 4.1 and 5; we use Vitest 5. API tests run inside the real Workers runtime (`SELF.fetch`).
 
-## 2026-12-22 — TypeScript 7 (native `tsc`) at the root
+## 2026-12-22, TypeScript 7 (native `tsc`) at the root
 Fast and what `pnpm add typescript` installs today. **Known gap:** `astro check` does not support TS 7, and the experimental `@astrojs/ts-content-mapper` failed to initialise (`ipc: connection closed`). Until that is fixed, `apps/web` typecheck runs `astro sync && tsc --noEmit` on `.ts` files only; `.astro` component frontmatter is **not** type-checked. Revisit in Chunk 4 (options: pin `typescript@6` + `@astrojs/check` inside `apps/web`, or retry the mapper once upstream fixes it).
 
-## 2026-12-22 — Biome for lint and format; `.astro` files excluded
+## 2026-12-22, Biome for lint and format; `.astro` files excluded
 Biome does not understand Astro frontmatter imports (false "unused import" warnings), so `*.astro` is excluded from Biome.
 
-## 2026-12-22 — Lefthook and commitlint configured, but not installed here
+## 2026-12-22, Lefthook and commitlint configured, but not installed here
 `lefthook install` needs a working git repo. This checkout's `.git` points to a missing worktree (`/workspace/repo.git/worktrees/...`). Configuration is committed; `pnpm install` runs `lefthook install || true` so it activates automatically once git works.
 
 ## Deferred (decided in later chunks)
 Admin SPA, public site, CI deploy (Chunks 4+).
 
-## 2026-12-22 — Chunk 2: domain core and database
+## 2026-12-22, Chunk 2: domain core and database
 - **Money is integer cents** (`amount_cents`, `mgmt_cents`); legacy dollars are converted once, in the importer. Caps: 100,000,000 cents one-time, 10,000,000 monthly (same 1,000,000-dollar cap as the prototype).
 - **Timestamps are integer epoch ms (UTC)**; calendar facts (`checks.date`, `leads.pay_date`) stay `YYYY-MM-DD` text with a `GLOB` CHECK, because they are dates, not instants.
 - **Report model:** `reports` (one per lead, holds the 128-bit `token`) → `report_versions` → `report_gaps`. The token is created once and never changes, so a link already sent to a client keeps working when the report is re-published. Token = 16 random bytes as 32 hex chars. Lookup also accepts 24–64 `[a-z0-9]` so legacy tokens survive only if imported with `--keep-tokens`.
@@ -34,11 +34,11 @@ Admin SPA, public site, CI deploy (Chunks 4+).
 - **Competitor tally** counts result *cells*, not mentions; a name repeated in one cell counts once. Names are compared after lower-casing, removing apostrophes, `&`→`and`, and collapsing punctuation. Known limit: a name that contains a comma ("Smith, Jones & Sons") is split, as in the prototype.
 - **Domain functions are the only writers** (`packages/db/src/repo.ts`). Seed, wipe-demo, purge and the legacy importer all call them; there is no hand-written SQL anywhere. Demo rows carry `is_demo = 1`; `wipe-demo` matches only on that column.
 - **D1 limits handled in code:** no interactive transactions (use `batch`; `addCheck`/`publishReport` compensate by deleting the parent row if a child write fails) and 100 bound parameters per statement (`chunk()`).
-- **CLI scripts use the local D1** (wrangler `getPlatformProxy`, same SQLite-in-workerd as `wrangler dev`) with the same Drizzle D1 driver as the Worker. They cannot reach remote D1. Production imports/purges will go through an authenticated API route (Chunk 3). Rejected: a second SQLite driver (libsql) — it would test different code than production runs.
+- **CLI scripts use the local D1** (wrangler `getPlatformProxy`, same SQLite-in-workerd as `wrangler dev`) with the same Drizzle D1 driver as the Worker. They cannot reach remote D1. Production imports/purges will go through an authenticated API route (Chunk 3). Rejected: a second SQLite driver (libsql), it would test different code than production runs.
 - **Soft delete + purge:** `leads.deleted_at`. `db:purge [days]` hard-deletes leads soft-deleted longer ago (default 30), cascades, and prints R2 keys that must then be deleted from the bucket (R2 deletion is wired up with the evidence upload in a later chunk).
 - **Tests:** `packages/core` uses Vitest + fast-check with a 95% coverage gate. `packages/db` tests run the committed migration SQL against a real local D1 (SQLite in workerd), not a mock.
 
-## 2026-12-22 — Chunk 3: API and security
+## 2026-12-22, Chunk 3: API and security
 - **Layout:** public routes `/api/health`, `/api/leads`, `/api/report/:token`; owner routes under `/api/admin/*`; Better Auth under `/api/auth/*`. Admin and API are **same-origin** (cookie `SameSite=Strict`, no CORS on admin); only the public routes can be opened to `PUBLIC_ORIGINS`.
 - **Auth: Better Auth** with sign-up disabled, min password 12, optional TOTP (two-factor plugin), 7-day sliding session. Its built-in rate limiter is off (in-memory per isolate is useless on Workers). IP limits use the **Workers Rate Limiting binding**; per-account escalating lockout is our own small table (`login_throttle`) because the binding cannot do escalation. Only HTTP 401 counts as a failure.
 - **Password hashing stays Better Auth's scrypt.** Workers' WebCrypto limits PBKDF2 to 100 000 iterations, which is weaker than scrypt, so we did not swap. Consequence: production needs the Workers Paid plan (see SECURITY.md residual risk 3).
@@ -52,7 +52,7 @@ Admin SPA, public site, CI deploy (Chunks 4+).
 - **Test strategy:** `@cloudflare/vitest-plugin` runs the real Worker code against real D1 (committed migrations applied via `applyD1Migrations`) and real R2/binding emulation. Secrets in tests are random per run. Rate limiters, Turnstile and Resend are replaced by explicit fakes/`fetch` stubs so each path is deterministic; `queryHooks` is the one test seam in production code (counts statements). 191 API tests.
 - **Known gap:** four moderate `pnpm audit` advisories (esbuild via drizzle-kit; css-what via astro→svgo), all build-time. Revisit when upstreams patch.
 
-## 2026-12-22 — Chunk 4: public website (Astro)
+## 2026-12-22, Chunk 4: public website (Astro)
 - **Static output, one React island.** Every page is prerendered HTML; the only JavaScript is the lead form (`client:idle`, React Hook Form + the `publicLeadFormSchema` from `packages/core`). Lighthouse (mobile, 3 runs each, localhost): home and a guide score 100/100/100/100, CLS 0.000. `client:visible` was tried first and rejected: the E2E test typed into the server-rendered form before hydration, so the spam check never started and typed input is at risk of being reset when React takes over.
 - **Form schema lives in core.** `publicLeadFormSchema` (plain strings, city and email required) is stricter than the API's `publicLeadInputSchema`; a test asserts everything it accepts the API also accepts, so the two cannot drift.
 - **Turnstile loads on first interaction with the form, not on page load** (performance, and no third-party script for visitors who never use the form). Widget `appearance: interaction-only`; a fixed 65px row is reserved so nothing shifts. Server verification is unchanged (fails closed).
@@ -65,7 +65,7 @@ Admin SPA, public site, CI deploy (Chunks 4+).
 - **Static server for tests.** `astro preview` detaches from its parent in this environment, so Playwright thought the server had exited. `scripts/serve-dist.mjs` (about 60 lines) serves `dist/` in the foreground, with the generated `_headers`, so tests see the real CSP. E2E uses API port 8788 (`E2E_API_PORT`) because 8787 is commonly taken by other local tools.
 - **Prototype behaviour changed on purpose:** (1) `legacy` footer link "Owner sign in → /app" is gone from the public site. (2) The legacy privacy/cookie pages claimed "no analytics" and an admin key in local storage; both rewritten for the new stack (Cloudflare, Resend, optional Plausible). (3) `llms.txt` and the guide text said "6 questions"; the home page and offer say the free check is 5 questions on 3 tools, so llms.txt says 5 and 3 and the guide no longer states a count. (4) The legacy guide claimed "I am running free checks for pool companies in Phoenix"; that is not something this repo can show, so it is now "I have not published any results of my own checks". (5) The `Phoenix, Arizona` `areaServed` in the old JSON-LD is dropped (the offer is not limited to one city).
 
-## 2026-12-22 — Chunk 5: admin app (React)
+## 2026-12-22, Chunk 5: admin app (React)
 - **Typed client = generated OpenAPI types + `openapi-fetch`.** `apps/admin/src/api/schema.d.ts` is generated from the committed `apps/api/openapi.json` (`pnpm --filter @named-local/admin gen:api`), so a route change that is not reflected in the spec is a type error in the admin app. Rejected: Hono RPC (would import the Worker's types and bindings into the browser build). Better Auth's routes are not in the OpenAPI document, so five small calls (`sign-in`, `verify-totp`, `change-password`, sessions, `two-factor`) use plain `fetch` in `lib/api.ts`; the Better Auth browser client was rejected for bundle size (it is not a dependency).
 - **TypeScript 6 inside `apps/admin` only** (as in `apps/web`): `openapi-typescript` needs the JS compiler API, which TS 7 does not have yet. The root stays on TS 7. Revisit when the generator supports it.
 - **Backend gap closed: call log.** The brief asks for a call log (outcome + next follow-up date) and "today's calls", but nothing stored that. Added migration `0002` (`calls` table, FK cascade, CHECKs on outcome and date), `GET/POST /leads/{id}/calls`, `DELETE /calls/{id}`, and `dueCalls` in `GET /dashboard` (still one D1 batch, now 6 fixed statements; the statement-count test still passes). "Due" = the **latest** call per open lead has a follow-up date on or before today (UTC date); logging a newer call without a date therefore clears it.
@@ -83,7 +83,7 @@ Admin SPA, public site, CI deploy (Chunks 4+).
 - **Bundle budget** (`scripts/check-bundle.mjs`, gzip): entry <= 185 KB (now ~160), any lazy chunk <= 60 KB (largest ~29), CSS <= 12 KB, first screen (entry + CSS + largest lazy chunk) <= 260 KB (now ~195). React DOM alone is ~65 KB of the entry. Raise a limit only with a note here.
 - **Not done / handed to later chunks:** (1) the public `/report` page does not exist yet, so the link the admin app produces (`<site>/report?t=…`) opens a 404 on the website until Chunk 6; the E2E test proves what that page will receive by reading `GET /api/report/:token` and checking no contact, note or money data is in it. (2) How the admin app is deployed (Worker static assets vs Pages) is not wired; `public/_headers` is written for Pages-style hosting and the Worker would need the same headers. (3) Screenshot upload to R2 (presigned PUT from the browser) is implemented but could not be exercised end to end here: it needs the R2 S3 credentials and a bucket CORS rule (see RUNBOOK); without them the API answers 503 and the UI says storage is not configured. (4) Drag and drop on the board uses dnd-kit's pointer sensor; every card also has a "Move to stage" select, which is the keyboard and screen-reader path and is what the E2E test drives. (5) Nothing was committed: this checkout's `.git` points to a missing worktree (see Chunk 1), so `git` fails.
 
-## 2026-12-22 — Chunk 6: client report page and PDF
+## 2026-12-22, Chunk 6: client report page and PDF
 - **Report page = Astro on-demand route in `apps/web`** (`src/pages/report/[token].astro`), via `@astrojs/cloudflare` v15. The rest of the site stays prerendered. `prerenderEnvironment: "node"` is required: the default (workerd) cannot load `@resvg/resvg-js` for the OG image endpoint. `session: false` and `imageService: "compile"` so deploy provisions no KV or Images binding. **Build output moved** from `dist/` to `.cloudflare/output/v1/workers/default/assets` (+ `bundle/`); `write-headers.mjs` writes `_headers` there, and `scripts/serve-dist.mjs` is replaced by `scripts/serve-preview.mjs` (wraps `astro preview`, which detaches here). The page makes zero JavaScript requests: CSP `script-src 'none'`.
 - **Headers** come from `src/middleware.ts` for every `/report*` response (200, 404 and 503): `Cache-Control: private, no-store`, `X-Robots-Tag: noindex…`, `Referrer-Policy: no-referrer`, CSP with images only from self and the API origin. `/report/` is Disallowed in robots.txt and excluded from the sitemap. Links are `/report/<token>/`; old `/report/?t=<token>` links get a 302 to the path form.
 - **"No longer available" is one page for unknown, malformed, unpublished and rotated tokens** (byte-identical HTML, tested), status 404. An API outage or bad response is a different page (503, `Retry-After`), so a client is never told a live report is gone.
@@ -94,7 +94,7 @@ Admin SPA, public site, CI deploy (Chunks 4+).
 - **Gate evidence:** Playwright snapshots at 390/768/1280 plus an A4 print snapshot and the "gone" page; PDF text is extracted with `pdfjs-dist` and compared with the page DOM; the privacy test looks for the seeded private values and for any email/phone-shaped string in HTML, visible text, API JSON, PDF text and raw PDF bytes. Snapshots are Linux/Chromium only.
 - **Not done / open:** (1) the PDF is checked by text, not by pixels (I looked at rendered pages by eye only). (2) Deploying the web Worker (`wrangler deploy` of the generated output, and `PUBLIC_API_URL` at build time) is not exercised here. (3) Screenshot upload to real R2 still unverified (Chunk 5 note); the e2e uses local R2. (4) The owner must eyeball a screenshot for private details before ticking it; there is no automatic redaction. (5) Nothing is committed: `.git` is still broken.
 
-## 2026-12-22 — Chunk 7: assisted check (optional) and morning reminders
+## 2026-12-22, Chunk 7: assisted check (optional) and morning reminders
 - **Manual stays the source of truth; the assist stages, you verify, you apply.** Runs live in their own tables (`assist_jobs`, `assist_runs`), never in `results`. Only `applyVerified` writes to a check, through the existing `addCheck` / `upsertResults`, so scoring, history and the client report are untouched. `assist_runs.source` is a CHECK-constrained constant `'api'`. Rejected: a `source` column on `results` (the existing grid would drop it on the next autosave and silently relabel API data as manual).
 - **Google AI is excluded.** No API exists, and Gemini + Search grounding is a different product. Assist tools are `chatgpt`, `gemini`, `perplexity` (90 runs, not 120).
 - **Which API per tool:** OpenAI Responses API with `web_search`; Gemini `generateContent` with `google_search`; Perplexity `chat/completions`. The parser is an OpenAI Responses call with strict `json_schema`, re-validated with Zod. Rejected: parsing with a regex/NER (names in prose are too varied), and parsing with the same provider that answered (a second opinion is cheaper than a wrong score).
@@ -111,7 +111,7 @@ Admin SPA, public site, CI deploy (Chunks 4+).
 - **Also fixed:** `apps/admin/e2e/golden-path.spec.ts` still expected the pre-Chunk-6 public-report key list (missing `evidence`); updated.
 
 
-## 2026-12-22 — Chunk 8: reliability, observability, operations
+## 2026-12-22, Chunk 8: reliability, observability, operations
 - **Backups are a logical dump written by the Worker, not the D1 export API.** The export REST API needs an account-scoped token inside the Worker (a wide credential in the most exposed place). The dump reads through the existing D1 binding, is data-only (schema stays owned by migrations), one statement per line so `D1.exec` and `wrangler d1 execute --file` both replay it, and ends with a manifest line the restore script verifies. Control characters are emitted as `CAST(X'..' AS TEXT)` so newlines never break the one-line rule. Cost: reads every row nightly (fine at this size; revisit past ~100 MB, where the Worker's memory is the limit) and the dump builds table names as quoted identifiers from `sqlite_master`, the one place SQL is string-built besides the owner bootstrap (never from request input).
 - **Separate `BACKUPS` R2 bucket** (own binding, own env name) rather than a prefix in the evidence bucket, so a CORS/public-access change made for evidence uploads can never expose backups. Retention is in code (30 days by key date), not an R2 lifecycle rule, so it is tested and identical in every environment; it runs only after a verified write.
 - **Time Travel for minutes, nightly dump for days.** D1 Time Travel (30 days, in place) is the first-line undo; the dump exists for "wrong database", "older than Time Travel" and "I want a file". Neither is a substitute for the other.
@@ -120,3 +120,16 @@ Admin SPA, public site, CI deploy (Chunks 4+).
 - **Staging = its own Worker, D1, R2 x2, queue; promotion = same commit + same migrations.** Production deploys from a tag, only if `staging /api/health build == tag sha` and the tag is on `main`, behind a GitHub Environment reviewer. Rollback is `wrangler rollback` (automatic on failed smoke) plus the expand/contract migration rule; D1 is never auto-rolled-back.
 - **SBOM and license check are ~40-line scripts over `pnpm licenses list`** instead of cdxgen/license-checker: no new dependency to audit, and they run offline. Trade-off: no dependency graph or file hashes in the SBOM. pnpm 10.32 has no `sbom` command.
 - **Not done (needs your accounts or tools):** any real Cloudflare/GitHub/Sentry/Resend run (so the restore drill timing is local, staging promotion and the alert email delivery are untested end to end), the k6 run (k6 not installed), Sentry in the admin SPA and Astro site, installing the Renovate app. Each is listed in docs/RUNBOOK.md.
+
+## 2026-12-22, Review fixes (code review at "high" on `apps/api`, `packages/db`, `packages/core`)
+- **Sign-in lock is per (account, IP)**, not per account: an account-wide lock let anyone who knew the owner's email lock the owner out indefinitely. The second factor gets its own account-wide lock instead (only reachable after the password was accepted). Trade-offs are in `docs/SECURITY.md` (residual risk 1).
+- **Report rate limit per visitor.** The website Worker forwards the visitor's address in `x-nl-client-ip` together with `x-nl-web-secret` (`WEB_SHARED_SECRET` on both Workers); the API honours the forwarded address only when the secret matches. Without it the old behaviour (one bucket for the website) applies, which is why the secret is documented as required for production.
+- **Assist queue recovers crashed runs:** a run left `running` by an unexpected exception is released (retry) or failed and its job settled (last attempt), so nothing stays reserved.
+- **Backups exclude `session`, `verification`, `two_factor`; the owner's 2FA flag is written as 0.** Paging is keyset-on-rowid; the dump fails loudly above 48 MB. The password hash stays (restoring a database whose owner cannot sign in is worse).
+- **Orphan sweep** (daily, with the backup cron) deletes R2 `leads/` objects older than 24 h that no evidence row references; evidence delete now removes the file before the row.
+- **Evidence URL signing key** is derived (SHA-256 over a label and the session secret) instead of reusing the secret directly. **`queryHooks`** is ignored when `ENVIRONMENT === "production"`.
+- **Not changed:** presigned PUT still cannot cap size (S3 presign limitation without signing `content-length`); mitigated by the confirm-time check and the sweep.
+
+## Trade packs (22 Dec 2026)
+
+The check questions and the fix pack's confirmable services depend on the lead's `trade` (`packages/core/src/trades.ts`). Packs: pool, plumbing, roofing, hvac, dental, general. Every pack has exactly 10 questions in the same slots, so the grid, scoring and database constraints do not change. Existing leads were migrated to `pool` (migration 0007); new leads default to `general`. `QUESTIONS` still exports the pool pack for older code and tests. To add a trade: add a pack with 10 questions that all contain `{city}`; `trades.test.ts` checks the shape.

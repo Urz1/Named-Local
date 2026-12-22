@@ -35,7 +35,7 @@ interface DemoLead {
   payDate?: string;
 }
 
-const NOTE = "DEMO DATA — invented. Remove with `pnpm db:wipe-demo`.";
+const NOTE = "DEMO DATA, invented. Remove with `pnpm db:wipe-demo`.";
 
 const DEMO: DemoLead[] = [
   {
@@ -239,7 +239,7 @@ export async function seedDemo(db: Db, at: number): Promise<SeedResult> {
         reportInputSchema.parse({
           summary: `DEMO REPORT (invented data). We asked ChatGPT, Google AI, Gemini and Perplexity 10 pool-customer questions about ${d.city}. ${d.business} was named in some of the 120 runs.`,
           gaps: [
-            "Google profile lists only 2 services — list all of them one by one",
+            "Google profile lists only 2 services, list all of them one by one",
             "No FAQ on the website answering the real customer questions",
             `The business is named in few AI answers for ${d.city}`,
           ],

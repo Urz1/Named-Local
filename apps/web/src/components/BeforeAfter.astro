@@ -1,0 +1,54 @@
+---
+import type { ProofCase } from "../data/proof";
+interface Props {
+  item: ProofCase;
+  demo?: boolean;
+}
+const { item, demo = false } = Astro.props;
+const fmt = (d: string) =>
+  new Date(`${d}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const sides = [
+  { key: "before", title: "Before", data: item.before },
+  { key: "after", title: "After", data: item.after },
+] as const;
+---
+<figure class="ba" data-ba aria-label={`Before and after: ${item.label}`}>
+  <div class="ba-stage">
+    {sides.map(({ key, title, data }) => (
+      <div class={`ba-pane ba-pane--${key}`}>
+        <p class="ba-tag">{title} <span>· {fmt(data.date)} · {item.tool}</span></p>
+        <p class="ba-q">“{item.question}”</p>
+        <ol class="ba-list">
+          {data.named.map((n) => (
+            <li class:list={[{ "is-client": n === item.client }]}>
+              {n}
+              {n === item.client && <b>You</b>}
+            </li>
+          ))}
+          {!data.named.includes(item.client) && <li class="ba-miss">{item.client}: not named</li>}
+        </ol>
+        {data.score !== undefined && <p class="ba-score">Report score <strong>{data.score}</strong>/100</p>}
+      </div>
+    ))}
+  </div>
+  <label class="ba-range">
+    <span>Slide from before to after</span>
+    <input type="range" min="0" max="100" value="50" data-ba-range />
+  </label>
+  <figcaption class="small">
+    {demo
+      ? "Dev-only demo of the layout. Nothing here is real data."
+      : `${item.label}. Same question, same tool, shown with the client's permission. Results vary; I do not guarantee any mention.`}
+  </figcaption>
+</figure>
+
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-ba]").forEach((fig) => {
+    const input = fig.querySelector<HTMLInputElement>("[data-ba-range]");
+    if (!input) return;
+    const set = () => fig.style.setProperty("--x-n", String(Number(input.value) / 100));
+    input.addEventListener("input", set);
+    set();
+  });
+</script>

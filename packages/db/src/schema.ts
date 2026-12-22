@@ -11,6 +11,7 @@ import {
   STATUSES,
   TASK_KEYS,
   TOOLS,
+  TRADE_KEYS,
 } from "@named-local/core";
 import { sql } from "drizzle-orm";
 import {
@@ -41,9 +42,23 @@ export const leads = sqliteTable(
     phone: text("phone"),
     website: text("website"),
     city: text("city"),
+    /** Which trade pack the check questions and fix pack use. See packages/core/src/trades.ts. */
+    trade: text("trade", { enum: TRADE_KEYS }).notNull().default("pool"),
     rating: real("rating"),
     reviews: integer("reviews"),
     source: text("source").notNull().default("manual"),
+    /** First-touch attribution captured by the public site (ads, email, referrals). All optional. */
+    utmSource: text("utm_source"),
+    utmMedium: text("utm_medium"),
+    utmCampaign: text("utm_campaign"),
+    utmContent: text("utm_content"),
+    utmTerm: text("utm_term"),
+    /** Which ad click id was present (gclid, fbclid, msclkid, ttclid). The id itself is not stored. */
+    clickIdKind: text("click_id_kind"),
+    landingPath: text("landing_path"),
+    referrerHost: text("referrer_host"),
+    /** Marketing email opt-out for retention/nurture messages (never affects service emails). */
+    marketingOptOut: integer("marketing_opt_out", { mode: "boolean" }).notNull().default(false),
     status: text("status", { enum: STATUSES }).notNull().default("new"),
     notes: text("notes"),
     plan: text("plan", { enum: PLAN_KEYS }),
@@ -71,6 +86,26 @@ export const leads = sqliteTable(
     index("leads_deleted_idx").on(t.deletedAt),
     index("leads_demo_idx").on(t.isDemo),
     index("leads_created_idx").on(t.createdAt),
+  ],
+);
+
+/** Money spent on ads or promotion, entered by the owner, so the admin can show cost per lead and per customer. */
+export const adSpend = sqliteTable(
+  "ad_spend",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    /** Calendar date YYYY-MM-DD the spend applies to. */
+    date: text("date").notNull(),
+    channel: text("channel").notNull(),
+    campaign: text("campaign"),
+    cents: integer("cents").notNull(),
+    note: text("note"),
+    createdAt: integer("created_at").notNull(),
+  },
+  (t) => [
+    check("ad_spend_date", sql`${t.date} glob ${DATE_GLOB}`),
+    check("ad_spend_cents", sql`${t.cents} between 0 and 100000000`),
+    index("ad_spend_date_idx").on(t.date),
   ],
 );
 

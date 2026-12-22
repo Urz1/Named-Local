@@ -1,6 +1,6 @@
 # Template: client agreement email
 
-Subject: `AI Visibility Fix — what I will do and what I need from you`
+Subject: `AI Visibility Fix, what I will do and what I need from you`
 
 Hi [First name],
 
@@ -27,7 +27,7 @@ WHAT I NEED FROM YOU (about 10 minutes)
 
 PRICE
 $[349 / 249 launch] once. Work starts when payment arrives.
-[Optional: Fix + Watch $549 — includes 3 monthly re-checks. After that
+[Optional: Fix + Watch $549, includes 3 monthly re-checks. After that
 $149/month, cancel any time.]
 
 WHAT I CANNOT PROMISE
@@ -38,5 +38,5 @@ not guarantee any mention, ranking or number of customers.
 If this matches what we discussed, reply "Agreed" and I will send the invoice.
 
 [Your name]
-Named Local
+WhenAIAsks
 [phone] · [email]

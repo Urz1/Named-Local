@@ -108,10 +108,17 @@ const settings = createRoute({
   pendingComponent: () => <Skeleton className="h-64" />,
 });
 
+const marketing = createRoute({
+  getParentRoute: () => app,
+  path: "/marketing",
+  component: lazyRouteComponent(() => import("@/routes/marketing"), "MarketingPage"),
+  pendingComponent: () => <Skeleton className="h-64" />,
+});
+
 const routeTree = root.addChildren([
   login,
   index,
-  app.addChildren([dashboard, pipeline, lead, settings]),
+  app.addChildren([dashboard, pipeline, lead, marketing, settings]),
 ]);
 
 export function createAppRouter(queryClient: QueryClient) {

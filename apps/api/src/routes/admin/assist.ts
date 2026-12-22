@@ -365,6 +365,7 @@ export function assistRoutes(hook: ConstructorParameters<typeof OpenAPIHono<AppE
       const planTools = tools.length > 0 ? tools : [...ASSIST_TOOLS];
       const plan = planAssist({
         city: lead.city?.trim() || "your city",
+        trade: lead.trade,
         tools: planTools,
         pricing: resolvePricing(c.env.ASSIST_PRICING_JSON).pricing,
         caps: caps(settings),

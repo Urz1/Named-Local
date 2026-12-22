@@ -1,0 +1,48 @@
+---
+// A street of four shops. The AI points at three; the fourth is yours. After the fix, the pin lands on it too.
+interface Props {
+  you?: boolean;
+  label: string;
+}
+const { you = false, label } = Astro.props;
+const shops = [0, 1, 2, 3];
+---
+<figure class="street" data-street>
+  <svg viewBox="0 0 640 210" role="img" aria-label={label} focusable="false">
+    <line x1="0" y1="186" x2="640" y2="186" stroke="var(--nl-ink-900)" stroke-width="3" />
+    {shops.map((i) => {
+      const x = 20 + i * 154;
+      const isYou = i === 3;
+      const lit = !isYou || you;
+      return (
+        <g>
+          <rect x={x} y="86" width="130" height="100" fill={lit ? "var(--nl-sand-50)" : "var(--nl-ink-900)"} stroke="var(--nl-ink-900)" stroke-width="3" />
+          <path d={`M${x - 6} 86 L${x + 136} 86 L${x + 124} 58 L${x + 6} 58 Z`} fill={lit ? "var(--nl-ink-900)" : "var(--nl-ink-700)"} />
+          <rect x={x + 14} y="108" width="40" height="40" fill={lit ? "var(--nl-sun-100)" : "var(--nl-ink-700)"} stroke="var(--nl-ink-900)" stroke-width="2" />
+          <rect x={x + 76} y="116" width="38" height="70" fill="none" stroke="var(--nl-ink-900)" stroke-width="2" />
+          {(!isYou || you) && (
+            <g class:list={["pin", { "pin--you": isYou }]}>
+              <path d={`M${x + 65} 50 C${x + 40} 24 ${x + 48} 4 ${x + 65} 4 C${x + 82} 4 ${x + 90} 24 ${x + 65} 50 Z`} fill="var(--nl-sun-400)" stroke="var(--nl-ink-900)" stroke-width="3" />
+              <circle cx={x + 65} cy="22" r="6" fill="var(--nl-ink-900)" />
+            </g>
+          )}
+        </g>
+      );
+    })}
+  </svg>
+  <figcaption class="small">{you ? "After the fix: the answer points at you too." : "Today: the answer points at three shops. The fourth is yours."}</figcaption>
+</figure>
+
+<script>
+  const els = document.querySelectorAll<HTMLElement>("[data-street]");
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("is-seen"), io.unobserve(e.target))),
+      { threshold: 0.6 },
+    );
+    els.forEach((el) => {
+      el.classList.add("is-armed");
+      io.observe(el);
+    });
+  }
+</script>

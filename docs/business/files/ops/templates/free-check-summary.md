@@ -1,6 +1,6 @@
 # Template: free check summary email
 
-Subject: `Here is your free AI check — [Business name]`
+Subject: `Here is your free AI check, [Business name]`
 
 Hi [First name],
 
@@ -19,5 +19,5 @@ If you want me to fix these for you, it is $349 once (first 5 pool companies pay
 No pressure either way. Reply if you want to talk.
 
 [Your name]
-Named Local
+WhenAIAsks
 [phone] · [website]

@@ -7,6 +7,7 @@ import type { AssistMessage, Bindings } from "./env";
 import { errorFields, log } from "./lib/log";
 import { reportBackupFailure, runBackup } from "./ops/backup";
 import { jobsFor } from "./ops/cron";
+import { sweepOrphanEvidence } from "./ops/sweep";
 import { runWatchdog } from "./ops/watchdog";
 
 export { app } from "./app";
@@ -58,7 +59,8 @@ export default {
     };
     for (const job of jobsFor(event.cron)) {
       if (job === "morning") ctx.waitUntil(runMorningJob(env).catch(fail("morning")));
-      if (job === "backup")
+      if (job === "backup") {
+        ctx.waitUntil(sweepOrphanEvidence(env).catch(fail("sweep")));
         ctx.waitUntil(
           runBackup(env).catch(async (e) => {
             reportBackupFailure(e);
@@ -66,6 +68,7 @@ export default {
             await runWatchdog(env).catch(fail("watchdog"));
           }),
         );
+      }
       if (job === "watchdog") ctx.waitUntil(runWatchdog(env).catch(fail("watchdog")));
     }
   },

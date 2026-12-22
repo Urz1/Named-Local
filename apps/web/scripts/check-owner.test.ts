@@ -1,11 +1,22 @@
 import { spawnSync } from "node:child_process";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const script = fileURLToPath(new URL("./check-owner.mjs", import.meta.url));
+const fixture = join(mkdtempSync(join(tmpdir(), "nl-cfg-")), "site.config.json");
+writeFileSync(
+  fixture,
+  JSON.stringify({
+    siteUrl: "https://example.com",
+    owner: { name: "[OWNER LEGAL NAME]", address: "[BUSINESS ADDRESS]", email: "[CONTACT EMAIL]" },
+  }),
+);
 const run = (env: Record<string, string>) =>
   spawnSync(process.execPath, [script], {
-    env: { PATH: process.env.PATH ?? "", ...env },
+    env: { PATH: process.env.PATH ?? "", SITE_CONFIG_PATH: fixture, ...env },
     encoding: "utf8",
   });
 

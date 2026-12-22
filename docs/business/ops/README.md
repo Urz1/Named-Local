@@ -1,4 +1,4 @@
-# Operations runbooks — Named Local
+# Operations runbooks, WhenAIAsks
 
 These runbooks describe how a customer moves from the first message to the final report. They are written for one person. No team is needed.
 
@@ -19,11 +19,11 @@ These runbooks describe how a customer moves from the first message to the final
 
 ## Runbook order
 
-1. [Intake](01-intake.md) — a request comes in.
-2. [Delivery](02-delivery.md) — the 13 tasks, in order.
-3. [Quality checks](03-quality-checks.md) — before anything is sent.
-4. [Deliver](04-deliver.md) — how the result reaches the client.
-5. [Problems](05-problems.md) — when something breaks or a client is unhappy.
+1. [Intake](01-intake.md), a request comes in.
+2. [Delivery](02-delivery.md), the 13 tasks, in order.
+3. [Quality checks](03-quality-checks.md), before anything is sent.
+4. [Deliver](04-deliver.md), how the result reaches the client.
+5. [Problems](05-problems.md), when something breaks or a client is unhappy.
 
 ## Templates
 

@@ -81,6 +81,7 @@ export async function processRun(
   const profile = await getProfile(db, run.leadId);
   if (!profile) {
     await failRun(db, runId, "Lead no longer exists", deps.now());
+    await settleJob(db, run.jobId, deps.now());
     return { status: "done" };
   }
 

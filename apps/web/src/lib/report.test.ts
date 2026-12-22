@@ -37,6 +37,30 @@ const respond = (status: number, body?: unknown) =>
   );
 
 describe("fetchReport", () => {
+  it("forwards the visitor's address with the shared secret, and sends neither when unset", async () => {
+    const f = respond(200, okBody);
+    await fetchReport(TOKEN, {
+      apiUrl: "https://api.test",
+      countView: false,
+      fetcher: f,
+      client: { ip: "203.0.113.9", secret: "web-shared-secret-0123456789" },
+    });
+    const sent = new Headers(f.mock.calls[0]?.[1]?.headers);
+    expect(sent.get("x-nl-client-ip")).toBe("203.0.113.9");
+    expect(sent.get("x-nl-web-secret")).toBe("web-shared-secret-0123456789");
+
+    const g = respond(200, okBody);
+    await fetchReport(TOKEN, {
+      apiUrl: "https://api.test",
+      countView: false,
+      fetcher: g,
+      client: { ip: "203.0.113.9", secret: "" },
+    });
+    const bare = new Headers(g.mock.calls[0]?.[1]?.headers);
+    expect(bare.has("x-nl-client-ip")).toBe(false);
+    expect(bare.has("x-nl-web-secret")).toBe(false);
+  });
+
   it("returns the parsed report and asks for a receipt only when told to", async () => {
     const f = respond(200, okBody);
     const r = await fetchReport(TOKEN, {

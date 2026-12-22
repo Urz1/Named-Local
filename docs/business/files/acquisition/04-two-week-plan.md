@@ -1,4 +1,4 @@
-# Two-week plan — first 14 days
+# Two-week plan, first 14 days
 
 City: Phoenix, Arizona (change if you picked another city).
 Leads: files/acquisition/02-lead-list.md (25 Tier A, 6 Tier B).
@@ -12,7 +12,7 @@ Rules for the 14 days:
 
 ---
 
-## Week 1 — targets
+## Week 1, targets
 
 - 25 calls (Tier A, in order).
 - 8 conversations.
@@ -20,7 +20,7 @@ Rules for the 14 days:
 - 5 partner visits or calls.
 - 10 personalised emails (only where a public email exists).
 
-## Week 2 — targets
+## Week 2, targets
 
 - 25 more calls (Tier B plus any new leads).
 - 8 conversations.
@@ -34,7 +34,7 @@ Rules for the 14 days:
 ## Daily checklist (repeat each business day)
 
 Morning (30 minutes):
-1. Open /app. Check the "New — need a free check" number.
+1. Open /app. Check the "New, need a free check" number.
 2. Reply to any lead who replied overnight. Move them to "checked" or "contacted".
 3. Pick the next 5 Tier A leads you have not called.
 4. Write down each owner's first name and one real fact (rating, review count, or a service they mention).
@@ -87,7 +87,7 @@ Day 10 (Fri): Close the first paid Fix. Fill weekly scorecard. Review: which cha
 
 - Fewer than 3 conversations from 25 calls: check your opening line. Are you leading with their name and one real fact?
 - Zero free checks from 8 conversations: the free check is not clear. Say "10 minutes, no cost, you see the screenshots" earlier.
-- Zero partner referrals from 5 visits: ask a sharper question — "which pool company do you send people to, and why?"
+- Zero partner referrals from 5 visits: ask a sharper question, "which pool company do you send people to, and why?"
 - Email reply rate below 2%: stop emailing. Put the time into calls.
 
 ---

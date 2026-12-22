@@ -25,7 +25,7 @@ export function createAuth(env: Bindings, origin: string) {
   const db = drizzle(env.DB, { schema });
   const secure = origin.startsWith("https://");
   return betterAuth({
-    appName: "Named Local",
+    appName: "WhenAIAsks",
     baseURL: origin,
     basePath: AUTH_BASE_PATH,
     secret: env.BETTER_AUTH_SECRET,
@@ -51,7 +51,7 @@ export function createAuth(env: Bindings, origin: string) {
       defaultCookieAttributes: { httpOnly: true, sameSite: "strict", secure },
       ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },
     },
-    plugins: [twoFactor({ issuer: "Named Local" })],
+    plugins: [twoFactor({ issuer: "WhenAIAsks" })],
   });
 }
 

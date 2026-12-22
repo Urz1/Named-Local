@@ -1,4 +1,4 @@
-# 04 — Deliver: how the result reaches the client
+# 04, Deliver: how the result reaches the client
 
 ## What to send, in order
 

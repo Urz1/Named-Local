@@ -10,6 +10,7 @@ import { callRoutes } from "./calls";
 import { checkRoutes } from "./checks";
 import { evidenceRoutes } from "./evidence";
 import { leadRoutes } from "./leads";
+import { marketingRoutes } from "./marketing";
 import { opsRoutes } from "./ops";
 import { reportRoutes } from "./reports";
 
@@ -54,6 +55,7 @@ export function adminRoutes(hook: ConstructorParameters<typeof OpenAPIHono<AppEn
   r.route("/", assistRoutes(hook));
   r.route("/", reportRoutes(hook));
   r.route("/", evidenceRoutes(hook));
+  r.route("/", marketingRoutes(hook));
   r.route("/", opsRoutes(hook));
   return r;
 }

@@ -119,7 +119,7 @@ test.describe("content rules", () => {
       expect(text).toContain(s);
     }
     await expect(page.locator("footer")).toContainText(
-      "Named Local improves the information AI tools read. It does not control AI answers and does not guarantee any mention, ranking or number of customers.",
+      "WhenAIAsks improves the information AI tools read. It does not control AI answers and does not guarantee any mention, ranking or number of customers.",
     );
     expect(text.toLowerCase()).not.toContain("testimonial");
   });

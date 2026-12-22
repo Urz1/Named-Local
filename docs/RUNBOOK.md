@@ -13,7 +13,7 @@ If port 8787 is taken, run `pnpm --filter @named-local/api exec wrangler dev --p
 ## Deploy (preview, then production)
 1. Create D1 databases and R2 buckets; put the real ids in `apps/api/wrangler.jsonc` (`REPLACE_WITH_*_D1_ID`) and replace the `*.example.com` origins in `vars`.
 2. Migrate: `pnpm --filter @named-local/api exec wrangler d1 migrations apply DB --remote --env production`.
-3. Secrets, per environment (`--env production`): `BETTER_AUTH_SECRET`, `TURNSTILE_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM`, `OWNER_ALERT_EMAIL`, `SENTRY_DSN`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME` (`wrangler secret put NAME --env production`). Without `BETTER_AUTH_SECRET` the admin is 503; without `TURNSTILE_SECRET` the lead form is 503; the rest degrade quietly.
+3. Secrets, per environment (`--env production`): `BETTER_AUTH_SECRET`, `TURNSTILE_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM`, `OWNER_ALERT_EMAIL`, `SENTRY_DSN`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `WEB_SHARED_SECRET` (`wrangler secret put NAME --env production`). `WEB_SHARED_SECRET` (16+ random characters) must be set to the **same value** on the API Worker and on the website Worker; it lets the report page pass the visitor's IP so the report rate limit is per visitor instead of one shared bucket. Unset on either side: the limit falls back to one bucket for the website. Without `BETTER_AUTH_SECRET` the admin is 503; without `TURNSTILE_SECRET` the lead form is 503; the rest degrade quietly.
 4. Create the owner (once): `pnpm --filter @named-local/api owner:create --email … --name … --remote --env production`.
 5. `pnpm --filter @named-local/api exec wrangler deploy --env production`.
 6. **Verify sign-in on the deployed Worker** (scrypt CPU; needs Workers Paid): sign in, `GET /api/admin/me`, submit a test lead, publish a test report and open its link.
@@ -118,7 +118,7 @@ Status key used below: **ran** = executed here with the output seen; **local onl
 3. Apply the schema: `wrangler d1 migrations apply DB --remote --env <env>` (against the new database). The backup header names the last migration it was taken at (`schema=`); apply at least that many.
 4. Load and verify: `pnpm --filter @named-local/api exec tsx scripts/restore-backup.ts backup.sql.gz --remote --env <env>` (local: `--local --persist-to DIR`). It refuses a target that already has data, loads the file, then counts every table against the manifest and fails loudly on any difference.
 5. Sign in on a staging Worker bound to the restored database, open a lead and a published report link, then swap the production binding (edit `database_id`, `wrangler deploy`) or `wrangler d1 export` the restored DB and import into the original.
-6. Report links keep working (tokens are in the data). Sessions are restored too; if you restored because of a compromise, rotate `BETTER_AUTH_SECRET` afterwards.
+6. Report links keep working (tokens are in the data). Backups deliberately leave out sessions, one-time verification values and TOTP secrets, and the restored owner has the 2FA flag cleared: everyone signs in again, and you re-enrol TOTP (Admin → Account). If you restored because of a compromise, rotate `BETTER_AUTH_SECRET` too. The dump is built in memory and fails (alerting you) above ~48 MB of SQL; that is the signal to move to streamed exports.
 - JSON alternative (small, portable, merges): `/api/admin/export` and `POST /api/admin/import` (see Incidents).
 
 ### Restore drill (record)
@@ -180,3 +180,18 @@ Personal data held per lead: contact name, email, phone, website, notes, call lo
 
 ## Reading logs
 Logs are one JSON object per line (`level`, `msg`, `ts`, `requestId`, route pattern, status, ms). Live: `wrangler tail --env production --format json`. Retained: Workers Logs (enabled in `wrangler.jsonc`, `observability`); add Logpush to R2 if you need more than the dashboard retention. Never log bodies, emails or tokens; the code does not.
+
+## Deploying the website and admin on Vercel
+
+The **API stays a Cloudflare Worker** (D1, R2, Queues, Cron cannot run on Vercel). The two front ends deploy to Vercel as two projects from this repo:
+
+| Project | Root Directory | Notes |
+|---|---|---|
+| Website | `apps/web` | `vercel.json` sets install/build. Astro uses `@astrojs/vercel` automatically when `VERCEL=1`. |
+| Admin | `apps/admin` | Static Vite SPA. `vercel.json` proxies `/api/*` to the Worker so cookies stay same-origin. |
+
+1. Deploy the Worker first (`wrangler deploy --env staging|production`) and note its URL.
+2. **Website env vars:** `PUBLIC_SITE_URL` (the Vercel/custom URL; the build fails while it is `example.com`), `PUBLIC_API_URL` (Worker URL), optional `PUBLIC_TURNSTILE_SITE_KEY`, `PUBLIC_PLAUSIBLE_DOMAIN`, `WEB_SHARED_SECRET` (same value as on the Worker).
+3. **Admin:** edit `apps/admin/vercel.json` and replace `REPLACE_WITH_API_ORIGIN` with the Worker host (e.g. `named-local-api.<acct>.workers.dev`).
+4. On the Worker set `APP_ORIGIN` = admin Vercel URL, `PUBLIC_SITE_URL` / `PUBLIC_ORIGINS` = website URL (`apps/api/wrangler.jsonc`, replacing the `example.com` values) and the R2 CORS rule for the admin origin.
+5. The GitHub `Deploy` workflow's "staging" failure means Worker deploy lacks `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` secrets and the `REPLACE_WITH_*_D1_ID` placeholders in `wrangler.jsonc`. Fix those, or disable the workflow if you do not deploy the Worker from CI.

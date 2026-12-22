@@ -1,4 +1,4 @@
-# Part 4 — Delivery kit and sales scripts
+# Part 4, Delivery kit and sales scripts
 
 ## A. The 10 test questions (same every time)
 
@@ -13,7 +13,7 @@ Replace the bracketed parts. Ask each in a **private/incognito window**.
 7. Who can replace a pool heater in [CITY]?
 8. Affordable pool maintenance in [CITY] for a family home?
 9. Who repairs pool tiles and plaster in [CITY]?
-10. Green pool cleanup in [CITY] — who can help fast?
+10. Green pool cleanup in [CITY], who can help fast?
 
 For the free check, use questions 1, 2, 3, 4 and 6, and only ChatGPT, Google AI and Gemini.
 
@@ -35,7 +35,7 @@ Available tools: ChatGPT (chatgpt.com), Google AI Mode (google.com/ai) or the AI
 - Consistent listings on 5+ sites: 10 points
 - Website: plain facts, service pages, FAQ, crawler access, schema: 15 points
 
-## C. Free check email — Script A (first contact)
+## C. Free check email, Script A (first contact)
 
 Subject: `ChatGPT named 3 pool companies in [CITY]. Yours wasn't one.`
 
@@ -45,19 +45,19 @@ I asked ChatGPT, Google's AI and Gemini: "Who is the best pool company in [CITY]
 
 It named [3 names, or "three companies"]. [Business name] did not come up, even though you are on Google Maps at [X] stars.
 
-I attached a screenshot of the answer. People now ask AI for local businesses as often as they ask friends — 45% of people did last year, up from 6% the year before.
+I attached a screenshot of the answer. People now ask AI for local businesses as often as they ask friends, 45% of people did last year, up from 6% the year before.
 
 I do a free 10-minute check for [BUSINESS NAME] and send you the screenshots, so you can see it yourself. No cost, no sign-up.
 
 Want me to send it?
 
 [Your name]
-Named Local
+WhenAIAsks
 [phone] · [website]
 
 **Rules:** keep it short. One fact about them. No jargon. If they reply "yes", run the free check, send the screenshots and one line on what fixing it would cost ("$349 once, done for you").
 
-## D. Follow-up — Script B (2 days later)
+## D. Follow-up, Script B (2 days later)
 
 Subject: `Re: ChatGPT named 3 pool companies in [CITY]`
 
@@ -65,20 +65,20 @@ Hi [First name],
 
 Just floating this back up. Here is the screenshot again: [link or attach].
 
-If it is not a priority right now, no problem. If you want, I can still send the free check — it takes me 10 minutes and costs you nothing.
+If it is not a priority right now, no problem. If you want, I can still send the free check, it takes me 10 minutes and costs you nothing.
 
 [Your name]
 
-## E. Phone script — Script C (after a reply or after 2 emails)
+## E. Phone script, Script C (after a reply or after 2 emails)
 
-You: "Hi [name], it's [your name] from Named Local. I sent you a note because I asked ChatGPT who the best pool company in [CITY] is, and it did not name you. Did that note reach you?"
-→ If no: "No problem, it's a short one. Can I ask — do you get much work from Google Maps or mostly word of mouth?"
-→ Listen. Then: "Right. So here is what I do: I check whether AI tools name you, fix the things they read — your Google profile, your listings, the words on your site — and then check again in two weeks to see what changed. It's $349 once. The first check is free. If the free check shows nothing to fix, I'll tell you."
+You: "Hi [name], it's [your name] from WhenAIAsks. I sent you a note because I asked ChatGPT who the best pool company in [CITY] is, and it did not name you. Did that note reach you?"
+→ If no: "No problem, it's a short one. Can I ask, do you get much work from Google Maps or mostly word of mouth?"
+→ Listen. Then: "Right. So here is what I do: I check whether AI tools name you, fix the things they read, your Google profile, your listings, the words on your site, and then check again in two weeks to see what changed. It's $349 once. The first check is free. If the free check shows nothing to fix, I'll tell you."
 → Close: "Shall I send the free check today?"
 
 **Objections:**
 - *"Too expensive."* → "It's less than one pool job. If one job comes from it, it's paid for. If now is not the time, the free check stays open."
-- *"I don't believe AI matters."* → "Fair. That's why the free check exists — I'll send you the screenshot of who it names instead of you. Then you decide."
+- *"I don't believe AI matters."* → "Fair. That's why the free check exists, I'll send you the screenshot of who it names instead of you. Then you decide."
 - *"I don't have time."* → "You don't need time. I need access to your Google profile and about 10 minutes of your approval. That's it."
 - *"Can you guarantee I'll be named?"* → "No, and nobody honest can. I fix the things AI reads and show you a before and after check. That's the deal."
 
@@ -89,7 +89,7 @@ You: "Hi [name], it's [your name] from Named Local. I sent you a note because I 
 3. Top 5 services you want more of.
 4. Typical price range (so we can say "from $X").
 5. Licence or insurance number to show (optional).
-6. 3 recent happy customers (name + phone) for review requests — you ask them, we give a ready text.
+6. 3 recent happy customers (name + phone) for review requests, you ask them, we give a ready text.
 7. Google Business Profile: invite me as a manager ([your email]).
 8. Website: login or CMS access, or tell me who runs it.
 9. Your competitors: 2 names you hate losing to.
@@ -116,12 +116,12 @@ You: "Hi [name], it's [your name] from Named Local. I sent you a note because I 
 
 ## I. Things to say and things never to say
 
-**Say:** "I check, I fix, I re-check." "AI answers vary — here is the share across 3 runs." "I can't promise a mention." "Here is exactly what I changed."
+**Say:** "I check, I fix, I re-check." "AI answers vary, here is the share across 3 runs." "I can't promise a mention." "Here is exactly what I changed."
 
 **Never say:** "I guarantee you will be #1 in ChatGPT." "AI will double your business." "One weird trick." Any price that is not on the offer list.
 
 ## J. Additions after customer research (21 Dec 2026)
 
 - **ChatGPT Business Hub (free, official, launched 10 Nov 2026):** in delivery, help the client claim their business at `chatgpt.com/business-hub` (verify by phone, business email or website), then look at the mentions and clicks shown there. Say plainly: claiming does not guarantee higher placement (OpenAI's own words). It is now a delivery checklist item and step 8 of the Fix pack 30-day plan.
-- **Pitch order:** open with the pain owners already say — "phone not ringing", "agencies burned me", "ads cost too much" — then show the free check screenshots. Do not open with "AI visibility". Evidence: CUSTOMER-RESEARCH.md §3–4.
+- **Pitch order:** open with the pain owners already say, "phone not ringing", "agencies burned me", "ads cost too much", then show the free check screenshots. Do not open with "AI visibility". Evidence: CUSTOMER-RESEARCH.md §3–4.
 - **Never advise paying for reviews** (Google bans it).

@@ -208,8 +208,12 @@ export function evidenceRoutes(hook: ConstructorParameters<typeof OpenAPIHono<Ap
     }),
     async (c) => {
       const { id } = c.req.valid("param");
+      // File first, row second: if the file delete fails the row is still there to retry, and a
+      // failure after it leaves only a row whose file is gone (never an unreferenced file).
+      const existing = await getEvidence(c.get("db"), id);
+      if (!existing) notFound("Evidence");
+      await c.env.EVIDENCE.delete(existing.r2Key);
       const row = await orNotFound(deleteEvidence(c.get("db"), id));
-      await c.env.EVIDENCE.delete(row.r2Key);
       await record(c, "evidence.delete", "lead", row.leadId, { evidenceId: id });
       return c.json({ ok: true as const }, 200);
     },

@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { QUESTIONS, RUNS_PER_CELL, type Tool } from "./constants";
+import { RUNS_PER_CELL, type Tool } from "./constants";
+import { questionsFor } from "./trades";
 
 /**
  * Assisted check: which tools can be asked through an official API, what a call may cost, and the
@@ -198,8 +199,8 @@ export interface AssistPlan {
   limitedBy: "per_check" | "per_day" | null;
 }
 
-export function renderQuestion(q: number, city: string): string {
-  const template = QUESTIONS[q - 1];
+export function renderQuestion(q: number, city: string, trade?: string | null): string {
+  const template = questionsFor(trade)[q - 1];
   if (!template) throw new RangeError(`No question ${q}`);
   return template.replace("{city}", city.trim());
 }
@@ -211,6 +212,8 @@ export function renderQuestion(q: number, city: string): string {
  */
 export function planAssist(opts: {
   city: string;
+  /** Trade pack key. Defaults to pool. */
+  trade?: string | null;
   tools?: readonly AssistTool[];
   runsPerCell?: number;
   pricing: Pricing;
@@ -221,13 +224,13 @@ export function planAssist(opts: {
   const perCell = opts.runsPerCell ?? RUNS_PER_CELL;
   const runs: PlannedRun[] = [];
   for (let run = 1; run <= perCell; run++) {
-    for (let q = 1; q <= QUESTIONS.length; q++) {
+    for (let q = 1; q <= questionsFor(opts.trade).length; q++) {
       for (const tool of tools) {
         runs.push({
           q,
           tool,
           run,
-          question: renderQuestion(q, opts.city),
+          question: renderQuestion(q, opts.city, opts.trade),
           estimateMicros: estimateRunMicros(tool, opts.pricing),
         });
       }

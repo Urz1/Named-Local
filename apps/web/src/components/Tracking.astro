@@ -1,0 +1,108 @@
+---
+// First-party attribution capture + consent-gated ad/analytics tags.
+// Nothing third-party loads until the visitor accepts. Tags are only wired when their id is configured.
+import { adsLeadLabel, ga4Id, googleAdsId, metaPixelId } from "../config/site";
+
+const ids = { ga4: ga4Id, gads: googleAdsId, meta: metaPixelId, leadLabel: adsLeadLabel };
+const enabled = Boolean(ga4Id || googleAdsId || metaPixelId);
+---
+<script is:inline define:vars={{ ids }}>
+  (function () {
+    var w = window;
+    // ---- first-touch attribution (stored locally, 30 days, no personal data, no click id value)
+    try {
+      var KEY = "nl_attr", TTL = 30 * 864e5;
+      var cur = JSON.parse(localStorage.getItem(KEY) || "null");
+      var p = new URLSearchParams(location.search);
+      var hasUtm = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].some(function (k) { return p.get(k); });
+      var click = ["gclid", "fbclid", "msclkid", "ttclid"].filter(function (k) { return p.get(k); })[0] || null;
+      var fresh = !cur || Date.now() - cur.t > TTL;
+      if (fresh || hasUtm || click) {
+        var ref = "";
+        try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+        if (ref === location.hostname) ref = "";
+        if (fresh || ((hasUtm || click) && !(cur && (cur.utmSource || cur.clickIdKind)))) {
+          localStorage.setItem(KEY, JSON.stringify({
+            t: Date.now(),
+            utmSource: p.get("utm_source"), utmMedium: p.get("utm_medium"), utmCampaign: p.get("utm_campaign"),
+            utmContent: p.get("utm_content"), utmTerm: p.get("utm_term"),
+            clickIdKind: click, landingPath: location.pathname.slice(0, 200), referrerHost: ref || null
+          }));
+        }
+      }
+    } catch (e) {}
+
+    // ---- consent-gated tags
+    w.nlTrack = function (name, params) {
+      try { if (w.plausible) w.plausible(name, params ? { props: params } : undefined); } catch (e) {}
+      if (localStorage.getItem("nl_consent") !== "yes") return;
+      try {
+        if (name === "lead_submitted") {
+          if (w.gtag) { w.gtag("event", "generate_lead"); if (ids.gads && ids.leadLabel) w.gtag("event", "conversion", { send_to: ids.gads + "/" + ids.leadLabel }); }
+          if (w.fbq) w.fbq("track", "Lead");
+        } else {
+          if (w.gtag) w.gtag("event", name, params || {});
+          if (w.fbq) w.fbq("trackCustom", name, params || {});
+        }
+      } catch (e) {}
+    };
+    function load(src, cb) { var s = document.createElement("script"); s.async = true; s.src = src; if (cb) s.onload = cb; document.head.appendChild(s); }
+    function loadTags() {
+      var first = ids.ga4 || ids.gads;
+      if (first) {
+        w.dataLayer = w.dataLayer || [];
+        w.gtag = function () { w.dataLayer.push(arguments); };
+        w.gtag("js", new Date());
+        if (ids.ga4) w.gtag("config", ids.ga4, { anonymize_ip: true });
+        if (ids.gads) w.gtag("config", ids.gads);
+        load("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(first));
+      }
+      if (ids.meta && !w.fbq) {
+        var n = (w.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); });
+        if (!w._fbq) w._fbq = n; n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
+        load("https://connect.facebook.net/en_US/fbevents.js");
+        w.fbq("init", ids.meta); w.fbq("track", "PageView");
+      }
+    }
+    w.nlConsent = function (yes) {
+      localStorage.setItem("nl_consent", yes ? "yes" : "no");
+      var bar = document.getElementById("nl-consent"); if (bar) bar.hidden = true;
+      if (yes) loadTags();
+    };
+    w.nlConsentReset = function () { localStorage.removeItem("nl_consent"); var b = document.getElementById("nl-consent"); if (b) b.hidden = false; };
+    document.addEventListener("DOMContentLoaded", function () {
+      var c = localStorage.getItem("nl_consent");
+      if (c === "yes") loadTags();
+      else if (c === null) { var b = document.getElementById("nl-consent"); if (b) b.hidden = false; }
+      var y = document.getElementById("nl-consent-yes"), n2 = document.getElementById("nl-consent-no");
+      if (y) y.addEventListener("click", function () { w.nlConsent(true); });
+      if (n2) n2.addEventListener("click", function () { w.nlConsent(false); });
+      document.querySelectorAll("[data-consent-reset]").forEach(function (el) { el.addEventListener("click", function (e) { e.preventDefault(); w.nlConsentReset(); }); });
+    });
+  })();
+</script>
+{
+  enabled && (
+    <div id="nl-consent" class="consent" role="region" aria-label="Cookie choices" hidden>
+      <p>
+        I would like to use advertising and analytics cookies to learn which ads bring useful visitors. Nothing loads
+        unless you accept, and the site works the same if you decline. <a href="/cookies/">Details</a>
+      </p>
+      <div class="consent-actions">
+        <button type="button" id="nl-consent-no" class="btn btn--ghost">Decline</button>
+        <button type="button" id="nl-consent-yes" class="btn">Accept</button>
+      </div>
+    </div>
+  )
+}
+<style>
+  .consent {
+    position: fixed; inset: auto 1rem 1rem 1rem; z-index: 50; max-width: 40rem; margin-inline: auto;
+    display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; justify-content: space-between;
+    padding: 1rem 1.1rem; background: #fff; color: #1b2b2e; border: 1px solid rgba(0,0,0,.15);
+    border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.18); font-size: 0.9rem;
+  }
+  .consent[hidden] { display: none; }
+  .consent p { margin: 0; flex: 1 1 18rem; }
+  .consent-actions { display: flex; gap: 0.5rem; }
+</style>

@@ -74,7 +74,23 @@ export function LoginPage() {
     <main className="flex min-h-screen items-center justify-center p-4">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle className="text-xl">Named Local</CardTitle>
+          <svg
+            viewBox="0 0 32 32"
+            className="mb-2 h-10 w-10"
+            fill="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect width="32" height="32" rx="8" fill="#0a4d58" />
+            <path
+              d="M6 18c2.5-3.2 5-3.2 7.5 0s5 3.2 7.5 0 3.2-2.7 5-1.8"
+              stroke="#f6f1e7"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+            <circle cx="22.5" cy="9.5" r="2.6" fill="#f0b44c" />
+          </svg>
+          <CardTitle className="text-2xl">WhenAIAsks</CardTitle>
           <p className="text-sm text-muted-foreground">Owner sign in</p>
         </CardHeader>
         <CardContent>

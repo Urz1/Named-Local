@@ -11,7 +11,7 @@ Order matters. Steps marked **Owner** need your accounts or your decision; they 
 6. Create the Sentry projects and set `SENTRY_DSN`.
 
 ## B. Business (Owner)
-1. Check the name "Named Local" in your company register and a web search before buying a domain.
+1. Check the name "WhenAIAsks" in your company register and a web search before buying a domain.
 2. Register the business as your country requires; separate bank account.
 3. Create a payment link for $349 and $249 at your payment provider. Never put payment credentials in this repo or give them to Claude.
 4. Fill `apps/web/site.config.json` (`siteUrl`, owner name, address, email). The production build refuses to run while placeholders remain.

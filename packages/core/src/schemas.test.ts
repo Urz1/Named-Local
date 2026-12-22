@@ -185,6 +185,7 @@ describe("output schemas", () => {
       phone: null,
       website: null,
       city: null,
+      trade: "pool",
       rating: null,
       reviews: null,
       source: "web",
@@ -231,6 +232,7 @@ describe("publicLeadFormSchema", () => {
     business: "Blue Ridge Pools",
     contact: "",
     city: "Phoenix",
+    trade: "pool",
     email: "a@b.co",
     phone: "",
     website: "",
@@ -256,5 +258,36 @@ describe("publicLeadFormSchema", () => {
     expect(msgs({ business: "" })).toEqual(["Business name is required."]);
     expect(msgs({ phone: "12" })).toEqual(["That phone number looks too short."]);
     expect(msgs({ website: "my site.com" })).toEqual(["Website must not contain spaces."]);
+  });
+});
+
+describe("public lead attribution", () => {
+  const lead = { business: "Blue Pools", email: "a@b.co" };
+  it("is optional and lowercases campaign text", () => {
+    expect(publicLeadInputSchema.safeParse(lead).success).toBe(true);
+    const r = publicLeadInputSchema.parse({
+      ...lead,
+      attribution: {
+        utmSource: " Google ",
+        utmCampaign: "",
+        clickIdKind: "gclid",
+        referrerHost: "L.facebook.com",
+      },
+    });
+    expect(r.attribution).toMatchObject({
+      utmSource: "google",
+      utmCampaign: null,
+      clickIdKind: "gclid",
+      referrerHost: "l.facebook.com",
+    });
+  });
+  it("rejects an unknown click id kind and oversize values", () => {
+    expect(
+      publicLeadInputSchema.safeParse({ ...lead, attribution: { clickIdKind: "x" } }).success,
+    ).toBe(false);
+    expect(
+      publicLeadInputSchema.safeParse({ ...lead, attribution: { utmSource: "a".repeat(61) } })
+        .success,
+    ).toBe(false);
   });
 });

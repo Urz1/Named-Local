@@ -29,7 +29,7 @@ export const SOURCES: Record<string, Source> = {
     title: "The State of Local AI Search Report",
     date: "November 2026",
     supports:
-      "63.9% of businesses in the Google Maps top 20 are not named by any AI tool; pool services 75.3% not named, the highest share of the trades studied.",
+      "63.9% of businesses in the Google Maps top 20 are not named by any AI tool; pool services were highest among the trades studied at 75.3%.",
     url: null,
   },
   "openai-businesses": {
@@ -62,7 +62,7 @@ export const SOURCES: Record<string, Source> = {
   "competitor-prices": {
     id: "competitor-prices",
     publisher: "Each seller's own pricing page",
-    title: "Competitor price comparison, collected by Named Local",
+    title: "Competitor price comparison, collected by WhenAIAsks",
     date: "21 December 2026",
     supports:
       "The costs in the comparison table. Prices change; check the seller before you decide.",

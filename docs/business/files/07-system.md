@@ -1,4 +1,4 @@
-# Part 5 — The full system: implementation plan, build log and test results
+# Part 5, The full system: implementation plan, build log and test results
 
 Date: 21 December 2026
 
@@ -31,7 +31,7 @@ Not a starter kit. A running web application with a database, a private back off
    - Deployed preview: the same test script against the live preview URL, then real browser steps: submit the public form, log in (wrong key, then right key), open the lead, log a check, tick the checklist, write the report, open the client report link.
 8. **Fix what tests found** (next section) and deploy again.
 
-## 3. Build log — problems found and fixed
+## 3. Build log, problems found and fixed
 
 | # | Problem | How it was found | Fix |
 |---|---|---|---|
@@ -58,7 +58,7 @@ Two test-script expectations were also wrong (my arithmetic, not the app). I cor
   - Saved the report, got the private link, opened it: title, score, gap list, competitor list without the client's own name, disclaimer all showed.
   - Scripts tab: choosing a lead filled its name and city into all 4 scripts; the email button opened a mailto link; the Copy button showed "Copied".
   - Final report check with two rounds (baseline + day 14): score 65/100, "Before and after" table shown, "was N" values shown only because two checks exist, competitor list shows only Blue Water Pools (not the client).
-- **Not tested:** printing to PDF (uses the browser's own print function) and production (not deployed yet — needs the owner's go-ahead to publish).
+- **Not tested:** printing to PDF (uses the browser's own print function) and production (not deployed yet, needs the owner's go-ahead to publish).
 
 ## 5. What is live now
 
@@ -68,10 +68,10 @@ Two test-script expectations were also wrong (my arithmetic, not the app). I cor
 
 ## 6. What only the owner can do
 
-1. Give the go-ahead to publish production (one command) — then the same app runs at your real address.
+1. Give the go-ahead to publish production (one command), then the same app runs at your real address.
 2. Change the admin key to something only you know (I can do it on request).
 3. Replace `hello@namedlocal.example` on the public site with your real email.
-4. Register the business and connect a payment link (bank/Stripe/PayPal) — the system records "Paid" but does not charge cards.
+4. Register the business and connect a payment link (bank/Stripe/PayPal), the system records "Paid" but does not charge cards.
 5. Run the checks on real pool companies and bring in the first leads.
 
 ---
@@ -81,4 +81,4 @@ Two test-script expectations were also wrong (my arithmetic, not the app). I cor
 - **Fix pack generator** in the back office (lead detail, section 5): Google Business Profile description, 12 services, 10-question website FAQ, LocalBusiness JSON-LD schema, review request text, 30-day action list. Copy button per block. Bracketed facts stay for the client to confirm. Tested in the browser on the preview: 6 blocks, 10 questions, schema parses with 12 services, copy works.
 - **Public site:** placeholder email removed; the form is the only contact route.
 - **Competitor finding:** pool-specific AI visibility services exist (see files/01 section 5). Default launch city changed to Phoenix, Arizona.
-- **Demo lead on preview:** "Desert Sun Pool Service" (Phoenix) — invented data, labelled SAMPLE. Report link: `/report?t=f131c262c9254c99af188982`.
+- **Demo lead on preview:** "Desert Sun Pool Service" (Phoenix), invented data, labelled SAMPLE. Report link: `/report?t=f131c262c9254c99af188982`.

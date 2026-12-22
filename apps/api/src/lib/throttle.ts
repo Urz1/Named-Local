@@ -19,7 +19,21 @@ export function lockDurationMs(failures: number): number {
   return Math.min(MAX_LOCK_MS, BASE_LOCK_MS * 2 ** (failures - FREE_ATTEMPTS - 1));
 }
 
-export const throttleKey = (email: string) => sha256Hex(email.trim().toLowerCase());
+/**
+ * Sign-in lock key: the account AND the caller's address. Keying on the account alone would let a
+ * stranger who knows the owner's email lock the owner out forever with five bad guesses every 15
+ * minutes. Guessing from many addresses is bounded by the per-IP rate limiter and a 12+ character
+ * password, which is the better trade for a one-owner service.
+ */
+export const throttleKey = (email: string, ip: string) =>
+  sha256Hex(`signin|${email.trim().toLowerCase()}|${ip}`);
+
+/**
+ * Second-factor lock key: one fixed key. The second factor is only reachable after the PASSWORD was
+ * accepted, so a stranger cannot trigger this lock, and an attacker who has the password cannot dodge
+ * it by changing address (which is what makes 6-digit codes brute-forceable otherwise).
+ */
+export const totpThrottleKey = () => sha256Hex("totp|owner");
 
 const t = schema.loginThrottle;
 

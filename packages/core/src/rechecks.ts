@@ -82,7 +82,7 @@ export function buildDigest(
   const count = rechecks.length + followUps.length;
   if (count === 0) return null;
   const link = (id: number) => (appUrl ? ` ${appUrl.replace(/\/$/, "")}/leads/${id}` : "");
-  const lines: string[] = [`Named Local — ${today}`, ""];
+  const lines: string[] = [`WhenAIAsks, ${today}`, ""];
   if (rechecks.length > 0) {
     lines.push("Re-checks due");
     for (const r of rechecks) {

@@ -5,7 +5,7 @@ Cost: $0. You send everything. I prepare it.
 
 ---
 
-## Channel 1 — Phone calls to owners (primary)
+## Channel 1, Phone calls to owners (primary)
 
 Why it fits: pool owners answer their own phones. A 30-second call beats any email.
 
@@ -23,7 +23,7 @@ Proof it works: 1 paid Fix ($249 or $349) within 3 weeks. If 0 paid after 8 free
 
 ---
 
-## Channel 2 — Partner referrals (supply stores, builders, realtors, property managers)
+## Channel 2, Partner referrals (supply stores, builders, realtors, property managers)
 
 Why it fits: these people are asked "know a good pool guy?" every week. They are not competitors.
 
@@ -40,7 +40,7 @@ Proof it works: 1 paid Fix from a referral within 6 weeks, or 2 referral leads p
 
 ---
 
-## Channel 3 — Email, only to publicly listed addresses
+## Channel 3, Email, only to publicly listed addresses
 
 Why it fits: some owners have an email on their Google profile or website. Email is a follow-up, not a first move.
 

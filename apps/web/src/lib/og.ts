@@ -14,9 +14,9 @@ let fonts:
 function loadFonts() {
   fonts ??= [
     {
-      name: "Fraunces",
-      data: fontFile("fraunces", "fraunces-latin-600-normal.woff"),
-      weight: 600,
+      name: "Archivo",
+      data: fontFile("archivo", "archivo-latin-700-normal.woff"),
+      weight: 700,
       style: "normal",
     },
     {
@@ -71,7 +71,7 @@ export async function renderOg(title: string, kicker: string): Promise<Uint8Arra
         "div",
         {
           display: "flex",
-          fontFamily: "Fraunces",
+          fontFamily: "Archivo",
           fontWeight: 600,
           fontSize: size,
           lineHeight: 1.1,
@@ -83,7 +83,7 @@ export async function renderOg(title: string, kicker: string): Promise<Uint8Arra
       el(
         "div",
         { display: "flex", fontFamily: "Inter", fontSize: 28, color: colors.ink600 },
-        "AI visibility checks for pool service companies",
+        "AI visibility checks for local service businesses",
       ),
     ],
   );

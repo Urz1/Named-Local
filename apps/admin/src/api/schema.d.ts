@@ -112,7 +112,24 @@ export interface paths {
                         phone?: string | null;
                         website?: string | null;
                         city?: string | null;
+                        /**
+                         * @default general
+                         * @enum {string}
+                         */
+                        trade?: "pool" | "plumbing" | "roofing" | "hvac" | "dental" | "general";
                         note?: string | null;
+                        attribution?: {
+                            utmSource?: string | null;
+                            utmMedium?: string | null;
+                            utmCampaign?: string | null;
+                            utmContent?: string | null;
+                            utmTerm?: string | null;
+                            /** @enum {string|null} */
+                            clickIdKind?: "gclid" | "fbclid" | "msclkid" | "ttclid" | null;
+                            landingPath?: string | null;
+                            referrerHost?: string | null;
+                        };
+                        marketingOptOut?: boolean;
                         _hp?: string;
                         turnstileToken?: string;
                     };
@@ -567,6 +584,8 @@ export interface paths {
                                 phone: string | null;
                                 website: string | null;
                                 city: string | null;
+                                /** @enum {string} */
+                                trade: "pool" | "plumbing" | "roofing" | "hvac" | "dental" | "general";
                                 rating: number | null;
                                 reviews: number | null;
                                 source: string;
@@ -673,6 +692,8 @@ export interface paths {
                         phone?: string | null;
                         website?: string | null;
                         city?: string | null;
+                        /** @enum {string} */
+                        trade?: "pool" | "plumbing" | "roofing" | "hvac" | "dental" | "general";
                         rating?: number | null;
                         reviews?: number | null;
                         notes?: string | null;
@@ -696,6 +717,8 @@ export interface paths {
                             phone: string | null;
                             website: string | null;
                             city: string | null;
+                            /** @enum {string} */
+                            trade: "pool" | "plumbing" | "roofing" | "hvac" | "dental" | "general";
                             rating: number | null;
                             reviews: number | null;
                             source: string;
@@ -820,6 +843,8 @@ export interface paths {
                                 phone: string | null;
                                 website: string | null;
                                 city: string | null;
+                                /** @enum {string} */
+                                trade: "pool" | "plumbing" | "roofing" | "hvac" | "dental" | "general";
                                 rating: number | null;
                                 reviews: number | null;
                                 source: string;
@@ -1062,6 +1087,8 @@ export interface paths {
                         phone?: string | null;
                         website?: string | null;
                         city?: string | null;
+                        /** @enum {string} */
+                        trade?: "pool" | "plumbing" | "roofing" | "hvac" | "dental" | "general";
                         notes?: string | null;
                         rating?: number | null;
                         reviews?: number | null;
@@ -1091,6 +1118,8 @@ export interface paths {
                             phone: string | null;
                             website: string | null;
                             city: string | null;
+                            /** @enum {string} */
+                            trade: "pool" | "plumbing" | "roofing" | "hvac" | "dental" | "general";
                             rating: number | null;
                             reviews: number | null;
                             source: string;
@@ -4793,6 +4822,374 @@ export interface paths {
         };
         trace?: never;
     };
+    "/api/admin/marketing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Acquisition by channel and campaign, ad spend, cost per lead/customer, retention to-dos */
+        get: {
+            parameters: {
+                query?: {
+                    days?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            windowDays: number;
+                            totals: {
+                                leads: number;
+                                won: number;
+                                revenueCents: number;
+                                spendCents: number;
+                                cplCents: number | null;
+                                cacCents: number | null;
+                                conversionPct: number | null;
+                                mrrCents: number;
+                            };
+                            channels: {
+                                channel: string;
+                                leads: number;
+                                checked: number;
+                                won: number;
+                                revenueCents: number;
+                                spendCents: number;
+                                cplCents: number | null;
+                                cacCents: number | null;
+                            }[];
+                            campaigns: {
+                                campaign: string;
+                                source: string;
+                                leads: number;
+                                won: number;
+                                revenueCents: number;
+                            }[];
+                            spend: {
+                                id: number;
+                                date: string;
+                                channel: string;
+                                campaign: string | null;
+                                cents: number;
+                                note: string | null;
+                            }[];
+                            retention: {
+                                leadId: number;
+                                business: string;
+                                city: string | null;
+                                email: string | null;
+                                /** @enum {string} */
+                                kind: "stale_check" | "upsell_watch" | "referral_ask" | "review_ask" | "win_back";
+                                detail: string;
+                                optedOut: boolean;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Invalid request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Cross-site request rejected */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Request too large */
+                413: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/marketing/spend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Record ad spend */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        date: string;
+                        channel: string;
+                        campaign?: string | null;
+                        cents: number;
+                        note?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: number;
+                            date: string;
+                            channel: string;
+                            campaign: string | null;
+                            cents: number;
+                            note: string | null;
+                        };
+                    };
+                };
+                /** @description Invalid request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Cross-site request rejected */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Request too large */
+                413: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/marketing/spend/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete an ad spend entry */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            ok: true;
+                        };
+                    };
+                };
+                /** @description Invalid request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Cross-site request rejected */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Request too large */
+                413: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/me": {
         parameters: {
             query?: never;
@@ -5269,6 +5666,8 @@ export interface paths {
                                     phone: string | null;
                                     website: string | null;
                                     city: string | null;
+                                    /** @enum {string} */
+                                    trade: "pool" | "plumbing" | "roofing" | "hvac" | "dental" | "general";
                                     rating: number | null;
                                     reviews: number | null;
                                     source: string;
@@ -6199,6 +6598,8 @@ export interface components {
                     phone: string | null;
                     website: string | null;
                     city: string | null;
+                    /** @enum {string} */
+                    trade: "pool" | "plumbing" | "roofing" | "hvac" | "dental" | "general";
                     rating: number | null;
                     reviews: number | null;
                     source: string;

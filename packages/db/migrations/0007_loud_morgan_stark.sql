@@ -1,0 +1,1 @@
+ALTER TABLE `leads` ADD `trade` text DEFAULT 'pool' NOT NULL;

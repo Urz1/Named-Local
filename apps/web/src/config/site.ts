@@ -13,4 +13,10 @@ export const apiUrl: string = (import.meta.env.PUBLIC_API_URL ?? "").replace(/\/
 export const turnstileSiteKey: string = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 export const plausibleDomain: string = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN ?? "";
 
+/** Ad and analytics tags. Each loads only when its id is set AND the visitor accepted cookies. */
+export const ga4Id: string = import.meta.env.PUBLIC_GA4_ID ?? "";
+export const googleAdsId: string = import.meta.env.PUBLIC_GOOGLE_ADS_ID ?? "";
+export const adsLeadLabel: string = import.meta.env.PUBLIC_GOOGLE_ADS_LEAD_LABEL ?? "";
+export const metaPixelId: string = import.meta.env.PUBLIC_META_PIXEL_ID ?? "";
+
 export const LAST_UPDATED = "22 December 2026";

@@ -50,7 +50,7 @@ function Card({ lead, onMove }: { lead: Lead; onMove: (id: number, s: Status) =>
           >
             {lead.business}
           </Link>
-          <p className="truncate text-xs text-muted-foreground">{lead.city ?? "—"}</p>
+          <p className="truncate text-xs text-muted-foreground">{lead.city ?? "-"}</p>
         </div>
       </div>
       <label className="mt-2 block">

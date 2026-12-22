@@ -95,6 +95,7 @@ export function AssistTab({ full }: { full: LeadFull }) {
             runs={o.runs}
             jobId={o.job.id}
             leadId={lead.id}
+            trade={lead.trade}
             checks={full.checks}
             onChanged={refresh}
           />

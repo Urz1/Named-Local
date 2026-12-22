@@ -1,6 +1,6 @@
 # Template: handoff one-pager
 
-KEEP IT UP — [Business name]
+KEEP IT UP, [Business name]
 
 Every week (10 minutes)
 [ ] Reply to every new Google review within 1 business day

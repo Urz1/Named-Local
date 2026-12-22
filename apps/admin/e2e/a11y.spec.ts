@@ -41,7 +41,7 @@ for (const theme of ["light", "dark"] as const) {
     test("login page", async ({ page }) => {
       await page.addInitScript((t) => localStorage.setItem("nl.theme", t), theme);
       await page.goto("/login");
-      await expect(page.getByRole("heading", { name: "Named Local" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "WhenAIAsks" })).toBeVisible();
       await expectNoSeriousViolations(page, `login (${theme})`);
     });
 

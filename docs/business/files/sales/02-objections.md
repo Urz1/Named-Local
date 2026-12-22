@@ -4,7 +4,7 @@ Use the answer that matches what they said. Do not argue. If an answer does not 
 
 ## 1. "I've been burned by marketing companies."
 
-Answer: "I hear that a lot. Owners tell me the same thing — big promises, fees, reports full of clicks, no calls. I am not an agency. There is no monthly contract. One price, $349 once. You see the screenshots before you pay. You keep everything I do. If I do not deliver the work as described, I refund in full."
+Answer: "I hear that a lot. Owners tell me the same thing, big promises, fees, reports full of clicks, no calls. I am not an agency. There is no monthly contract. One price, $349 once. You see the screenshots before you pay. You keep everything I do. If I do not deliver the work as described, I refund in full."
 
 ## 2. "AI doesn't matter. My customers come from word of mouth."
 

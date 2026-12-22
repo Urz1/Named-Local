@@ -12,8 +12,9 @@ import {
 } from "../src/ops/backup";
 import { jobsFor } from "../src/ops/cron";
 import { dumpToString, literal, tableNames } from "../src/ops/dump";
+import { ORPHAN_GRACE_MS, sweepOrphanEvidence } from "../src/ops/sweep";
 import { runWatchdog } from "../src/ops/watchdog";
-import { baseEnv } from "./helpers";
+import { baseEnv, freshSession } from "./helpers";
 
 const DAY = 86_400_000;
 const NOW = Date.parse("2026-12-22T03:17:00Z");
@@ -86,6 +87,54 @@ describe("backup and restore", () => {
       notes: string;
     }>();
     expect(note?.notes).toBe("it's a\nmulti-line note, café 🏊 ; -- drop");
+  });
+
+  it("keeps credentials out of the file: no sessions, no TOTP secrets, 2FA flag reset", async () => {
+    const cookie = await freshSession(); // creates the owner and a live session
+    const uid = (await baseEnv.DB.prepare("select id from user").first<{ id: string }>())?.id;
+    await baseEnv.DB.prepare(
+      "insert into two_factor (id, secret, backup_codes, user_id) values ('tf1', 'TOP-SECRET-TOTP', 'BACKUP-CODES', ?)",
+    )
+      .bind(uid)
+      .run();
+    await baseEnv.DB.prepare("update user set two_factor_enabled = 1").run();
+    const token = cookie.split("=")[1]?.split(".")[0] ?? "";
+    expect(token.length).toBeGreaterThan(10);
+    const sessions = await baseEnv.DB.prepare("select count(*) as n from session").first<{
+      n: number;
+    }>();
+    expect(sessions?.n).toBeGreaterThan(0);
+
+    const { sql, manifest } = await dumpToString(baseEnv.DB, NOW);
+    expect(Object.keys(manifest.tables)).not.toContain("session");
+    expect(Object.keys(manifest.tables)).not.toContain("two_factor");
+    expect(Object.keys(manifest.tables)).not.toContain("verification");
+    expect(sql).not.toContain("TOP-SECRET-TOTP");
+    expect(sql).not.toContain(token);
+    expect(manifest.tables.account).toBe(1); // the password hash is kept on purpose
+    // a restored owner must not be left demanding a TOTP code whose secret was never saved
+    const userInsert = sql.split("\n").find((l) => l.startsWith('INSERT INTO "user"')) ?? "";
+    expect(userInsert).toMatch(/"two_factor_enabled"/);
+    const cols = /\(([^)]*)\) VALUES \((.*)\);$/.exec(userInsert);
+    const names = (cols?.[1] ?? "").split(", ").map((c) => c.replaceAll('"', ""));
+    const vals = (cols?.[2] ?? "").split(", ");
+    expect(vals[names.indexOf("two_factor_enabled")]).toBe("0");
+  });
+
+  it("pages by rowid: more rows than one page, none repeated or skipped", async () => {
+    const stmts = [];
+    for (let i = 0; i < 1203; i++)
+      stmts.push(
+        baseEnv.DB.prepare(
+          "insert into audit_log (at, actor, action, entity, entity_id, meta) values (?, 'test', 'x', 'lead', ?, null)",
+        ).bind(NOW + i, String(i)),
+      );
+    await baseEnv.DB.batch(stmts);
+    const before = await counts(baseEnv.DB);
+    const { sql, manifest } = await dumpToString(baseEnv.DB, NOW);
+    expect(manifest.tables.audit_log).toBe(before.audit_log);
+    const ids = sql.split("\n").filter((l) => l.startsWith('INSERT INTO "audit_log"'));
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it("writes a verified, gzip'd object, records it, and applies 30-day retention", async () => {
@@ -205,5 +254,34 @@ describe("cron dispatch", () => {
     expect(jobsFor("17 3 * * *")).toEqual(["backup"]);
     expect(jobsFor("*/10 * * * *")).toEqual(["watchdog"]);
     expect(jobsFor("* * * * *")).toEqual([]);
+  });
+});
+
+describe("orphan evidence sweep", () => {
+  it("removes unreferenced uploads older than the grace period and nothing else", async () => {
+    const db = drizzle(baseEnv.DB, { schema });
+    await seedDemo(db, NOW);
+    const lead = await baseEnv.DB.prepare("select id from leads order by id limit 1").first<{
+      id: number;
+    }>();
+    const bucket = baseEnv.EVIDENCE;
+    const kept = `leads/${lead?.id}/11111111-1111-1111-1111-111111111111.png`;
+    const orphan = `leads/${lead?.id}/22222222-2222-2222-2222-222222222222.png`;
+    await bucket.put(kept, "k");
+    await bucket.put(orphan, "o");
+    await baseEnv.DB.prepare(
+      "insert into evidence (lead_id, r2_key, content_type, size_bytes, in_report, created_at) values (?, ?, 'image/png', 1, 0, ?)",
+    )
+      .bind(lead?.id, kept, NOW)
+      .run();
+
+    // Fresh uploads are inside the grace period: nothing is touched.
+    expect(await sweepOrphanEvidence(baseEnv, Date.now())).toBe(0);
+    expect(await bucket.head(orphan)).not.toBeNull();
+
+    // A day later the unconfirmed one is garbage; the referenced one stays.
+    expect(await sweepOrphanEvidence(baseEnv, Date.now() + ORPHAN_GRACE_MS + 60_000)).toBe(1);
+    expect(await bucket.head(orphan)).toBeNull();
+    expect(await bucket.head(kept)).not.toBeNull();
   });
 });

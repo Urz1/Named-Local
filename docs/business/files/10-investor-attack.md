@@ -1,10 +1,10 @@
-# Part 8 — Investor attack: the ten most likely reasons Named Local fails
+# Part 8, Investor attack: the ten most likely reasons WhenAIAsks fails
 
 Date: 21 December 2026. Written as a skeptical investor would write it, not as a fan.
 
 ## Verdict first
 
-**The idea survives — for now — with two serious changes.** None of the ten reasons is proven fatal. Two are severe: owners may not pay $349, and the service may not move AI answers in 30 days. Both can be tested in about two weeks for $0. What the attack does prove:
+**The idea survives, for now, with two serious changes.** None of the ten reasons is proven fatal. Two are severe: owners may not pay $349, and the service may not move AI answers in 30 days. Both can be tested in about two weeks for $0. What the attack does prove:
 
 1. **Cold email as the main channel is broken.** Public 2026 data says a realistic positive-reply rate to small local businesses is about **0.15%–0.5% per email** (Sales.co: 1,334,614 emails; Reachdome: 0.16% real replies from local businesses). The plan's old assumption ("100 free checks → 25–35 replies") was too optimistic by roughly 10×. **Fix: phone calls and partner referrals first, email as a support channel only.**
 2. **Sell only to firms that can move.** 47% of businesses with 1,000+ reviews are still never named, but profiles with a website link, 10+ reviews, photos, schema and city-named pages are named far more often. **Fix: qualify leads (50+ reviews, a website, a real Google profile). Do not sell to a 12-review firm with no site.**
@@ -28,7 +28,7 @@ Date: 21 December 2026. Written as a skeptical investor would write it, not as a
 - **Cheapest test:** In the first 20 calls, write down how many ask "how do I know this is real?" and how many agree to a call. Cost: part of the same 4 hours.
 
 ### 3. Cold email cannot produce enough conversations to make $349 worth it
-**Risk: serious — and the old plan is wrong here.**
+**Risk: serious, and the old plan is wrong here.**
 - **Evidence for the risk:** Instantly 2026 average: 3.43% reply (any kind). Sales.co (1.33M emails): 0.435% human reply, 0.147% interested reply, 1 call per 871 contacts. Reachdome local-business campaigns: 0.8% any reply, 0.16% real replies. Woodpecker median: 1.5% reply. For 1–10 employee firms the best bracket is still only ~1.36% human reply / 0.48% positive. At 0.3% positive, 100 emails = 0.3 positive replies, not the 25–35 the old plan assumed.
 - **Evidence against:** Email is not the only channel. A phone call to a pool company's public business number is normal, cheap, and does not depend on deliverability. Referrals from pool supply stores, builders and satisfied clients carry trust.
 - **What would prove it wrong:** 50 dialed numbers produce ≥15 conversations and ≥2 paid Fixes in 3 weeks, with no bulk email at all.
@@ -41,7 +41,7 @@ Date: 21 December 2026. Written as a skeptical investor would write it, not as a
 - **What would prove it wrong:** Failure = in the first 3 paid Fixes, 2 or more show no improvement in either the named share or the Google profile/website scores at day 30.
 - **Cheapest test:** Make the report honest about inputs too. Offer the first 3 Fixes at $249 in exchange for permission to publish a real before/after (no names if they prefer). Track the same 10 questions × 3 runs × 4 tools at baseline, day 14 and day 30. Cost: 3 × ~7 hours, $0 cash. Time: 5 weeks.
 
-### 5. Reviews and other structural factors dominate — small firms simply cannot get named
+### 5. Reviews and other structural factors dominate, small firms simply cannot get named
 **Risk: moderate.**
 - **Evidence for the risk:** Named share climbs with review count: 8.3% with none → 57.2% with 1,000+ (Local Falcon). Cited Lens: median named business had 322 reviews. A one-truck firm with 20 reviews may be invisible no matter what we fix.
 - **Evidence against:** 72 businesses with fewer than 50 reviews were named in the Cited Lens study; Whiteski found 87% of firms with a profile + 10+ reviews were named at least once; 47% of 1,000+ review firms were still never named, so reviews are not the whole story. Fixable inputs (website linked to the profile, photos, schema, FAQ, city pages, consistent listings) show up repeatedly.
@@ -79,7 +79,7 @@ Date: 21 December 2026. Written as a skeptical investor would write it, not as a
 ### 10. It is a job, not a business: one-time $349 and owner-dependent sales
 **Risk: serious for an investor; acceptable for a solo operator.**
 - **Evidence for the risk:** The money comes from one-off sales the owner makes by hand. At $349 with ~6 hours of outreach and ~6 hours of delivery per sale, the effective rate can fall below a normal wage. The recurring plan is $149/month only after results are proven. There is no hiring plan and no software moat.
-- **Evidence against:** After the first 3 deliveries, delivery drops to ~4–5 hours. Watch fees ($149/month, 10 clients = $1,490/month) stack on top. The same app and Fix pack serve any US city with no new build. The realistic ceiling of a solo productized service — about $4,000–$7,000/month — may be exactly what the owner wants; it does not need to be a venture-scale company.
+- **Evidence against:** After the first 3 deliveries, delivery drops to ~4–5 hours. Watch fees ($149/month, 10 clients = $1,490/month) stack on top. The same app and Fix pack serve any US city with no new build. The realistic ceiling of a solo productized service, about $4,000–$7,000/month, may be exactly what the owner wants; it does not need to be a venture-scale company.
 - **What would prove it wrong:** After the first 3 Fixes, measured time per sale + delivery is under 8 hours (≥ $43/hour at $349) and at least 1 client takes the Watch plan.
 - **Cheapest test:** Time-log every call and every delivery hour in weeks 1–3. Review at the first 3 sales. If hours stay above 15 per sale and nobody takes Watch, raise the price for new clients (Fix + Watch $549 as the default) or pause.
 
@@ -93,15 +93,15 @@ Three weeks, one city, $0 cash. Log everything in `/app`.
 |---|---|---|
 | Qualify from Google Maps (3 Phoenix suburbs) | 30+ firms with 50+ reviews, a website, a phone | Under 15 → widen area or change niche |
 | Phone calls (using the phone script; no bulk email) | 50 dialed → 15 conversations → 8 agree to a free check | 50 dialed, under 5 conversations → check the list and the calling time, then re-test once |
-| Free checks delivered (screenshots + one line) | 8 sent | — |
+| Free checks delivered (screenshots + one line) | 8 sent |, |
 | Paid Fixes at $249 | **2 paid** | 0 paid after 8 free checks and 15 conversations → stop and choose a fallback |
-| Watch plan offered after delivery | 1 client takes Fix + Watch or accepts $149/mo | — |
+| Watch plan offered after delivery | 1 client takes Fix + Watch or accepts $149/mo |, |
 
 **If the gate fails (0 paid after the full pass), do not spend more time on this offer.** Fallbacks in order:
-1. **Sell to the firms already spending on marketing** — multi-truck pool companies and pool builders (the customers the $1,000+/month agencies target), same service at $549–$749.
-2. **Sell to pool-adjacent trades in Phoenix** — garage door repair, pest control and roofing show higher AI mention rates (River North benchmark, Dec 2026); pick one and re-run the gate test with 30 calls.
+1. **Sell to the firms already spending on marketing**, multi-truck pool companies and pool builders (the customers the $1,000+/month agencies target), same service at $549–$749.
+2. **Sell to pool-adjacent trades in Phoenix**, garage door repair, pest control and roofing show higher AI mention rates (River North benchmark, Dec 2026); pick one and re-run the gate test with 30 calls.
 3. **Sell the system to small marketing agencies** as a white-label tool (the back office, checks, reports and fix packs are already built). Test with 10 agency calls before changing anything.
 
 ## Why it survives (short paragraph)
 
-The demand is real and measured by independent 2026 studies, and paid pool-specific competitors show some owners already buy this. The product, price and delivery are built and cost nothing to run. The two things that could kill it — owners not paying and the fixes not moving AI answers — are honest, testable unknowns, not proven failures, and they can both be answered by one three-week, $0 test of 50 calls and 8 free checks. What the attack kills is the old plan's optimism: cold email is out as the main channel, qualification is in, and there is now a written kill rule.
+The demand is real and measured by independent 2026 studies, and paid pool-specific competitors show some owners already buy this. The product, price and delivery are built and cost nothing to run. The two things that could kill it, owners not paying and the fixes not moving AI answers, are honest, testable unknowns, not proven failures, and they can both be answered by one three-week, $0 test of 50 calls and 8 free checks. What the attack kills is the old plan's optimism: cold email is out as the main channel, qualification is in, and there is now a written kill rule.

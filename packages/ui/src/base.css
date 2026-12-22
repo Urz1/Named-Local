@@ -18,15 +18,22 @@ body {
   background: var(--nl-bg);
   color: var(--nl-text);
   font: var(--nl-text-base) / 1.65 var(--nl-font-body);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
+}
+::selection {
+  background: var(--nl-sun-400);
+  color: var(--nl-ink-900);
 }
 h1,
 h2,
 h3 {
   font-family: var(--nl-font-display);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   margin: 0 0 var(--nl-space-4);
   text-wrap: balance;
 }
@@ -80,12 +87,12 @@ svg {
   align-items: center;
   justify-content: center;
   gap: var(--nl-space-2);
-  min-height: 48px;
+  min-height: 50px;
   padding: 0.7rem 1.4rem;
   border-radius: var(--nl-radius);
   background: var(--nl-teal-800);
   color: #fff;
-  font: 600 1rem / 1.2 var(--nl-font-body);
+  font: 700 1rem / 1.2 var(--nl-font-body);
   border: 2px solid var(--nl-teal-800);
   text-decoration: none;
   cursor: pointer;

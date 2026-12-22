@@ -199,9 +199,9 @@
       "vars": {
         "ENVIRONMENT": "production",
         "BUILD_SHA": "unknown",
-        "APP_ORIGIN": "https://app.example.com",
-        "PUBLIC_SITE_URL": "https://www.example.com",
-        "PUBLIC_ORIGINS": "https://www.example.com"
+        "APP_ORIGIN": "https://app.whenaiasks.com",
+        "PUBLIC_SITE_URL": "https://whenaiasks.com",
+        "PUBLIC_ORIGINS": "https://whenaiasks.com"
       },
       "d1_databases": [
         {

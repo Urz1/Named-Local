@@ -1,4 +1,4 @@
-# Part 1 — Market research and the pick
+# Part 1, Market research and the pick
 
 Date: 21 December 2026
 
@@ -27,9 +27,9 @@ A business that meets all of these:
 **Business:** a one-person service that helps local trade businesses get named when customers ask AI tools (ChatGPT, Google AI, Gemini, Perplexity) for a recommendation.
 
 **Why this area:**
-- **People now ask AI for local businesses.** 45%–52% of US consumers used AI to find or research a local business in the past month (BrightLocal, Yext, SOCi — three separate 2026 surveys). It was about 6% one year earlier.
+- **People now ask AI for local businesses.** 45%–52% of US consumers used AI to find or research a local business in the past month (BrightLocal, Yext, SOCi, three separate 2026 surveys). It was about 6% one year earlier.
 - **Most small businesses are missing.** 63.9% of businesses in the Google Maps top 20 are not named by any AI tool. For small businesses the gap is worse: 65.9% vs 48.0% for chains (Local Falcon, Nov 2026).
-- **The most invisible trades are clear.** Pool services 75.3%, mortgage lenders 74.4%, therapists 72.7% (Local Falcon). Plumbers are named in only 17% of checks (Mandalytics). Garage door repair, plumbers and pest control get the most AI mentions in their Maps top 10 (River North SEO, Dec 2026) — so the ones that do it right win.
+- **The most invisible trades are clear.** Pool services 75.3%, mortgage lenders 74.4%, therapists 72.7% (Local Falcon). Plumbers are named in only 17% of checks (Mandalytics). Garage door repair, plumbers and pest control get the most AI mentions in their Maps top 10 (River North SEO, Dec 2026), so the ones that do it right win.
 - **Buyers already pay for this.** Published one-time audit prices run $150–$3,950, median about $497–$499 (Seeably, Elcara, Dec 2026). Monthly plans run from $160 to $999+ per month. Big agencies charge $1,300–$5,000 a month.
 - **The bottom of the market is open.** Most cheap offers are automated PDF reports. Most good work is sold as a monthly retainer. A fixed-price, done-for-you **fix** at $349 sits in the gap: more than an auto report, far less than a retainer, and it is a real fix, not a PDF.
 - **It is a real fix, not a trick.** The work is: complete the Google Business Profile, fix listings, add plain-answer pages and FAQ text to the site, get real reviews, make sure AI crawlers can read the site, then re-test. This is known, checkable work (BrightLocal AEO checklist, Nov 2026; Appear Everywhere, Dec 2026; Benchmark, Dec 2026).
@@ -43,31 +43,31 @@ Reason: highest invisibility of all trades (75.3%), recurring high-value custome
 
 ## 4. Sources
 
-- Local Falcon, The State of Local AI Search Report, Nov 2026 — 63.9% invisible; 75.3% pool services; reviews matter (57.2% named with 1,000+ reviews vs 8.3% with none).
-- BrightLocal, Local Consumer Review Survey 2026, Mar 2026 — 45% use AI for local recommendations, up from 6%.
-- BrightLocal, SMB report, Oct 2026 — 65% of businesses are working on AI visibility.
-- Yext, 2026 Consumer Search Behaviors Report — 47% of US adults used AI for local search in the past month.
-- SOCi, 2026 Local Discovery Index — 52% of consumers used AI to research a local business in 30 days.
-- Mandalytics, AI visibility study, Nov 2026 — only 20% of 2,862 small businesses were named; plumbers 17%, dentists 26%.
-- River North SEO benchmark, 12 Dec 2026 — AI mentions by trade and Maps position.
-- Seeably (21 Nov 2026) and Elcara (17 Dec 2026) — published audit prices, median about $497–$499.
-- HighrLabs (15 Dec 2026) and FirstFound (15 Dec 2026) — low-cost plans $160–$199/mo; Google Business Profile management $149–$299/mo.
-- BrightLocal local AEO checklist (12 Nov 2026); Appear Everywhere checklist (10 Dec 2026); Benchmark guide (17 Dec 2026) — what to fix and in what order.
-- Rising Trends, Oct 2026 — fastest-growing business searches (AI answering service, no-code studio, AI consulting).
+- Local Falcon, The State of Local AI Search Report, Nov 2026, 63.9% invisible; 75.3% pool services; reviews matter (57.2% named with 1,000+ reviews vs 8.3% with none).
+- BrightLocal, Local Consumer Review Survey 2026, Mar 2026, 45% use AI for local recommendations, up from 6%.
+- BrightLocal, SMB report, Oct 2026, 65% of businesses are working on AI visibility.
+- Yext, 2026 Consumer Search Behaviors Report, 47% of US adults used AI for local search in the past month.
+- SOCi, 2026 Local Discovery Index, 52% of consumers used AI to research a local business in 30 days.
+- Mandalytics, AI visibility study, Nov 2026, only 20% of 2,862 small businesses were named; plumbers 17%, dentists 26%.
+- River North SEO benchmark, 12 Dec 2026, AI mentions by trade and Maps position.
+- Seeably (21 Nov 2026) and Elcara (17 Dec 2026), published audit prices, median about $497–$499.
+- HighrLabs (15 Dec 2026) and FirstFound (15 Dec 2026), low-cost plans $160–$199/mo; Google Business Profile management $149–$299/mo.
+- BrightLocal local AEO checklist (12 Nov 2026); Appear Everywhere checklist (10 Dec 2026); Benchmark guide (17 Dec 2026), what to fix and in what order.
+- Rising Trends, Oct 2026, fastest-growing business searches (AI answering service, no-code studio, AI consulting).
 
 Note: most figures above are from US surveys. Treat them as direction, not exact numbers for your country. Check demand locally before you spend money.
 
 ---
 
-## 5. Competitor update — 21 Dec 2026 (late night check)
+## 5. Competitor update, 21 Dec 2026 (late night check)
 
 A direct competitor search changed one claim in section 3 ("almost no one sells this to them yet"). That claim is **wrong**. Pool-specific AI visibility offers already exist:
 
 | Competitor | Offer | Published price | Where |
 |---|---|---|---|
 | Pool Pros Marketing (poolpros.io) | AI visibility for pool companies, one company per specialty per city | From **$3,000/month** | Based in Tampa, Florida |
-| Come Through Media | ChatGPT/AI search setup for pool builders and pool service | **$297 setup**; $297/mo "Get Found"; $997 + $346/mo; $1,997 + $1,044/mo | — |
-| oGoing.ai | Automated AI checks for pool cleaning businesses | **$159/mo** (annual) or $199/mo | — |
+| Come Through Media | ChatGPT/AI search setup for pool builders and pool service | **$297 setup**; $297/mo "Get Found"; $997 + $346/mo; $1,997 + $1,044/mo |, |
+| oGoing.ai | Automated AI checks for pool cleaning businesses | **$159/mo** (annual) or $199/mo |, |
 | Actual Visibility | Free audit + AI visibility for pool companies | Free audit, price on call | Long Island, NY |
 | Spearleaf | SEO + site build case study for a pool company | Case study only | Long Beach, CA |
 

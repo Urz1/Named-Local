@@ -23,7 +23,19 @@ const { token = "" } = Astro.params;
 const h = Astro.request.headers;
 // Only a real person's page view records the first-opened receipt (not scanners or previews).
 const countView = !isLikelyBot(h.get("user-agent"), h.get("sec-purpose") ?? h.get("purpose"));
-const result = await fetchReport(token, { apiUrl, countView });
+// Lets the API rate-limit per real visitor instead of per this Worker (secret unset = old behaviour).
+let webSecret = process.env.WEB_SHARED_SECRET ?? ""; // Vercel / Node
+try {
+  const { env } = await import("cloudflare:workers");
+  webSecret = String((env as Record<string, unknown>).WEB_SHARED_SECRET ?? webSecret);
+} catch {
+  // not running inside workerd (local preview): no secret, no forwarded address
+}
+const result = await fetchReport(token, {
+  apiUrl,
+  countView,
+  client: { ip: Astro.clientAddress, secret: webSecret },
+});
 
 if (result.kind === "gone") Astro.response.status = 404;
 if (result.kind === "unavailable") {
@@ -47,7 +59,7 @@ const pct = (n: number | null) => (n === null ? "-" : `${n}%`);
     <main id="main" class="rp-wrap">
       <header class="rp-head">
         <div>
-          <p class="rp-brand">Named Local</p>
+          <p class="rp-brand">WhenAIAsks</p>
           <h1>AI Visibility Report</h1>
           <p class="rp-sub">
             <strong>{r.business}</strong>
@@ -189,7 +201,7 @@ const pct = (n: number | null) => (n === null ? "-" : `${n}%`);
         <p>{REPORT_HONESTY_NOTE}</p>
       </section>
       <footer class="rp-foot">
-        <p>Prepared by Named Local. {REPORT_FOOTER_NOTE}</p>
+        <p>Prepared by WhenAIAsks. {REPORT_FOOTER_NOTE}</p>
       </footer>
     </main>
   )}

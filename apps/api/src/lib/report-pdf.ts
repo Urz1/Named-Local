@@ -80,10 +80,10 @@ export async function renderReportPdf(
 
   const pageDate = Date.parse(`${report.date || "2000-01-01"}T00:00:00Z`);
   pdf.setTitle(`AI visibility report: ${safe(report.business)}`);
-  pdf.setAuthor("Named Local");
+  pdf.setAuthor("WhenAIAsks");
   pdf.setSubject("AI visibility report");
-  pdf.setProducer("Named Local");
-  pdf.setCreator("Named Local");
+  pdf.setProducer("WhenAIAsks");
+  pdf.setCreator("WhenAIAsks");
   pdf.setCreationDate(new Date(pageDate));
   pdf.setModificationDate(new Date(pageDate));
 
@@ -494,12 +494,12 @@ export async function renderReportPdf(
     draw(line, M + 10, hy, reg, 10, INK);
   }
   y -= boxH + 8;
-  para(`Prepared by Named Local. ${REPORT_FOOTER_NOTE}`, { size: 8.5, color: MUTED });
+  para(`Prepared by WhenAIAsks. ${REPORT_FOOTER_NOTE}`, { size: 8.5, color: MUTED });
 
   // ---------------------------------------------------------------- page footers
   const pages = pdf.getPages();
   pages.forEach((p, i) => {
-    const label = `Named Local  \u00b7  AI visibility report  \u00b7  page ${i + 1} of ${pages.length}`;
+    const label = `WhenAIAsks  \u00b7  AI visibility report  \u00b7  page ${i + 1} of ${pages.length}`;
     const t = safe(label);
     runs.push(t);
     p.drawText(t, { x: M, y: 28, font: reg, size: 8, color: MUTED });

@@ -11,7 +11,7 @@ TURNSTILE_SECRET=1x0000000000000000000000000000000AA
 
 # Optional: new-lead alert + report-ready email. Without them nothing is sent (and nothing breaks).
 RESEND_API_KEY=
-EMAIL_FROM=Named Local <alerts@your-verified-domain.example>
+EMAIL_FROM=WhenAIAsks <alerts@your-verified-domain.example>
 OWNER_ALERT_EMAIL=
 
 # Optional: error reporting.

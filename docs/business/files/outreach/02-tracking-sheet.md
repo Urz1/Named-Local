@@ -2,7 +2,7 @@
 
 One row per message sent. Update the Status column as you go. Keep this file in sync with /app (add each lead there with status "new" when you decide to contact them).
 
-Status key: Not sent / Sent / Replied / Call booked / Free check sent / Paid / Lost — no reply / Lost — opted out / Lost — not a fit.
+Status key: Not sent / Sent / Replied / Call booked / Free check sent / Paid / Lost, no reply / Lost, opted out / Lost, not a fit.
 
 ## Ten prospects
 
@@ -43,7 +43,7 @@ Status key: Not sent / Sent / Replied / Call booked / Free check sent / Paid / L
 
 ## Rules
 
-- Move a lead to "Lost — opted out" the same day they ask to stop, and delete their contact details.
+- Move a lead to "Lost, opted out" the same day they ask to stop, and delete their contact details.
 - Do not send Follow-up 2 if they replied or opted out.
 - If a lead pays, mark "Paid" and start delivery (ops/02-delivery.md).
 - If 0 paid after 8 free checks and 15 conversations, stop and pick a fallback from files/10-investor-attack.md.

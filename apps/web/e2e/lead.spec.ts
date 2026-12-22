@@ -39,7 +39,7 @@ test("free-check form: submit end to end and the lead appears in the database", 
   const email = `e2e-${Date.now()}@namedlocal.test`;
   await openHome(page);
 
-  await page.getByLabel(/Pool business name/).fill("Blue Ridge Pool Care");
+  await page.getByLabel(/Business name/).fill("Blue Ridge Pool Care");
   await page.getByLabel(/^City/).fill("Phoenix");
   await page.getByLabel(/^Email/).fill(email);
   await page.getByLabel("Your name").fill("Dana Reyes");
@@ -115,7 +115,7 @@ test("free-check form: bad input shows accessible errors and sends nothing", asy
 test("free-check form: a filled honeypot is dropped without a trace", async ({ page }) => {
   const email = `bot-${Date.now()}@namedlocal.test`;
   await openHome(page);
-  await page.getByLabel(/Pool business name/).fill("Bot Pools");
+  await page.getByLabel(/Business name/).fill("Bot Pools");
   await page.getByLabel(/^City/).fill("Phoenix");
   await page.getByLabel(/^Email/).fill(email);
   // A bot fills every input it finds, including the one humans never see.

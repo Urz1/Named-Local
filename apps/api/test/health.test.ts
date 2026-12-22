@@ -7,7 +7,7 @@ it("GET /api/health returns ok", async () => {
   expect(res.headers.get("cache-control")).toBe("no-store");
   const body = (await res.json()) as { ok: boolean; product: string };
   expect(body.ok).toBe(true);
-  expect(body.product).toBe("Named Local");
+  expect(body.product).toBe("WhenAIAsks");
 });
 
 it("unknown route returns 404 json", async () => {

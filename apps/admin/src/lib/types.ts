@@ -5,6 +5,7 @@ type Ok<Op> = Op extends { responses: { 200: infer R } } ? Json<R> : never;
 type Created<Op> = Op extends { responses: { 201: infer R } } ? Json<R> : never;
 
 export type Dashboard = Ok<paths["/api/admin/dashboard"]["get"]>;
+export type Marketing = Ok<paths["/api/admin/marketing"]["get"]>;
 export type LeadPage = Ok<paths["/api/admin/leads"]["get"]>;
 export type Lead = LeadPage["items"][number];
 export type LeadFull = Ok<paths["/api/admin/leads/{id}"]["get"]>;

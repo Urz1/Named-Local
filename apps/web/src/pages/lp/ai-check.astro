@@ -1,0 +1,52 @@
+---
+// Paid-ads landing page: one message, one form, no navigation to wander off. Not indexed (ads only),
+// not in the sitemap. Same claims as the home page: nothing here may promise results (see docs/business/CLAIMS.md).
+import { RUNS_PER_CELL, QUESTION_COUNT, TOOLS } from "@named-local/core";
+import Cite from "../../components/Cite.astro";
+import Footnotes from "../../components/Footnotes.astro";
+import LeadForm from "../../components/LeadForm";
+import { apiUrl, turnstileSiteKey } from "../../config/site";
+import Base from "../../layouts/Base.astro";
+
+const stats = ["soci", "localfalcon"];
+---
+<Base
+  title="Free check: does ChatGPT name your business?"
+  description="Send your business name and city. I ask ChatGPT, Google AI and Gemini 5 real customer questions and send you the screenshots in 1 business day. Free."
+  path="/lp/ai-check/"
+  og="/og/home.png"
+  noindex
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Free check for local service businesses</span>
+        <h1>When a customer asks AI who to call, <em>are you named?</em></h1>
+        <p class="lede">
+          Send your business name and city. I ask ChatGPT, Google AI and Gemini five real customer questions about
+          your area, and email you screenshots of every answer in 1 business day.
+        </p>
+        <ul class="ticks">
+          <li>Free. No card, no sign-up, no call required.</li>
+          <li>You see exactly who the AI named instead of you.</li>
+          <li>One line on what to fix first. You decide what happens next.</li>
+        </ul>
+        <p class="small">
+          The free check is 5 questions. The paid Fix runs {QUESTION_COUNT} questions across {TOOLS.length} tools,
+          {RUNS_PER_CELL} runs each. I do not control AI answers and do not guarantee any mention, ranking or number of customers.
+        </p>
+      </div>
+      <div id="start">
+        <LeadForm client:load apiUrl={apiUrl} turnstileSiteKey={turnstileSiteKey} />
+      </div>
+    </div>
+  </section>
+  <section class="section section--tint" aria-labelledby="why-h">
+    <div class="wrap">
+      <h2 id="why-h">Why check?</h2>
+      <p class="sub">52% of US consumers used an AI tool to research a local business in the past 30 days.<Cite id="soci" n={1} /> Among businesses in the Google Maps top 20, 64% are not named by any AI tool.<Cite id="localfalcon" n={2} /></p>
+      <Footnotes ids={stats} />
+      <p><a href="/">How it works and the price</a></p>
+    </div>
+  </section>
+</Base>

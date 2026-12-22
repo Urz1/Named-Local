@@ -17,7 +17,7 @@ export default defineConfig(async () => {
             BETTER_AUTH_SECRET: `${crypto.randomUUID()}${crypto.randomUUID()}`,
             TURNSTILE_SECRET: `test-${crypto.randomUUID()}`,
             RESEND_API_KEY: `test-${crypto.randomUUID()}`,
-            EMAIL_FROM: "Named Local <alerts@mail.test>",
+            EMAIL_FROM: "WhenAIAsks <alerts@mail.test>",
             OWNER_ALERT_EMAIL: "owner@mail.test",
             APP_ORIGIN: "https://app.test",
             PUBLIC_ORIGINS: "https://site.test",

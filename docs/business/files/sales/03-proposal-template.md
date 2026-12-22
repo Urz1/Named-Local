@@ -4,7 +4,7 @@ Send this by email within one hour of the call. Keep it short. Do not add claims
 
 ---
 
-Subject: Your free AI check — [business name]
+Subject: Your free AI check, [business name]
 
 Hi [first name],
 
@@ -36,7 +36,7 @@ If you want to think about it, no problem. The free check report stays with you.
 If you'd rather I not contact you again, reply "stop" and I won't.
 
 [your name]
-Named Local
+WhenAIAsks
 [phone] · [website]
 
 ---

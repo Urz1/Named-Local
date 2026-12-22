@@ -1,4 +1,4 @@
-# Part 7 — Phoenix demand check (default launch city)
+# Part 7, Phoenix demand check (default launch city)
 
 Date: 21 December 2026. All numbers below come from the named public sources. None are our own measurements.
 
@@ -14,9 +14,9 @@ Date: 21 December 2026. All numbers below come from the named public sources. No
 
 **Read:** Phoenix is one of the largest and densest pool markets in the US, with about 1,000 licensed pool businesses. Most are small. That is a deep pool of possible buyers for a $349 fix, and enough competition among pool companies that owners care about being found.
 
-**Competition check:** no pool-specific AI visibility agency was found based in Phoenix in our 21 Dec 2026 search. The known pool-specific players are in Tampa (Pool Pros Marketing), Long Island (Actual Visibility), Long Beach (Spearleaf case study) and national/online (Come Through Media, oGoing.ai). General SEO agencies in Phoenix may sell AI search too — the owner will see them during the map searches.
+**Competition check:** no pool-specific AI visibility agency was found based in Phoenix in our 21 Dec 2026 search. The known pool-specific players are in Tampa (Pool Pros Marketing), Long Island (Actual Visibility), Long Beach (Spearleaf case study) and national/online (Come Through Media, oGoing.ai). General SEO agencies in Phoenix may sell AI search too, the owner will see them during the map searches.
 
-**What is NOT proven yet:** how many Phoenix pool companies are actually invisible to AI today. That needs a live check of Phoenix questions in ChatGPT / Google AI / Gemini (the owner does this as outreach, or gives the go-ahead to document a small public sample of real answers — not invented).
+**What is NOT proven yet:** how many Phoenix pool companies are actually invisible to AI today. That needs a live check of Phoenix questions in ChatGPT / Google AI / Gemini (the owner does this as outreach, or gives the go-ahead to document a small public sample of real answers, not invented).
 
 ## Sources
 

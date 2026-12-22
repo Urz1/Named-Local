@@ -1,4 +1,4 @@
-import { QUESTIONS, TOOL_LABEL } from "@named-local/core";
+import { questionsFor, TOOL_LABEL } from "@named-local/core";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ExternalLink, Trash2, Upload } from "lucide-react";
 import { useState } from "react";
@@ -125,7 +125,7 @@ export function EvidenceTab({ full }: { full: LeadFull }) {
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge>{e.contentType === "application/pdf" ? "PDF" : "Image"}</Badge>
                     {e.q !== null && e.tool !== null ? (
-                      <Badge tone="primary" title={QUESTIONS[e.q - 1]}>
+                      <Badge tone="primary" title={questionsFor(full.lead.trade)[e.q - 1]}>
                         Q{e.q} · {TOOL_LABEL[e.tool]}
                       </Badge>
                     ) : null}

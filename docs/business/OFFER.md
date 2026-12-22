@@ -1,4 +1,4 @@
-# OFFER — Named Local
+# OFFER, WhenAIAsks
 
 This is the one offer. It is the whole service, not a starter version. Every word here is also on the website.
 
@@ -6,7 +6,7 @@ This is the one offer. It is the whole service, not a starter version. Every wor
 
 ## 1. Who it is for
 
-Pool service or pool repair companies that:
+Local service businesses where one new customer is worth hundreds of dollars or more (plumbers, roofers, HVAC, pool service, dentists and similar) that:
 
 - have 50 or more Google reviews (100 or more is better),
 - have a real website,
@@ -18,13 +18,13 @@ If a business does not meet these, I say so in the free check and tell them what
 
 ## 2. Who it is not for
 
-- Pool builders and installers (different buyers, different price).
+- Large builders and installers with long sales cycles (different buyers, different price).
 - Firms with no Google Business Profile yet.
 - Firms that want a new website built from scratch (I fix what exists).
 - Firms that want a monthly marketing retainer with ad spend managed.
 - Firms that want a guarantee they will be named by AI (I cannot promise that, and I will not sell it).
 
-## 3. The free AI check — $0
+## 3. The free AI check, $0
 
 What you get:
 
@@ -36,7 +36,7 @@ What you get:
 
 No payment. No sign-up. If the check shows nothing to fix, I say so and you pay nothing.
 
-## 4. The AI Visibility Fix — $349 once per location
+## 4. The AI Visibility Fix, $349 once per location
 
 What you get:
 
@@ -53,7 +53,7 @@ What you get:
 
 Time: the baseline report is delivered with the Fix. The fixes are done in 7 to 10 business days after payment and access. Day 14 re-check and day 30 re-check follow on those dates.
 
-## 5. Fix + Watch — $549 one time
+## 5. Fix + Watch, $549 one time
 
 Everything in the AI Visibility Fix, plus:
 
@@ -64,7 +64,7 @@ Everything in the AI Visibility Fix, plus:
 
 ## 6. Launch offer
 
-The first 5 pool companies pay $249 for the full Fix. In return, I ask for a short review and permission to share the before/after result. The business name can stay private.
+The first 5 clients pay $249 for the full Fix. In return, I ask for a short review and permission to share the before/after result. The business name can stay private.
 
 ## 7. What is not included
 
@@ -88,7 +88,7 @@ I guarantee the work, not the AI.
 
 ## 9. Why the price
 
-$349 is about 10 to 15 hours of work per client, priced as one pool job or less. It is below one month of any agency retainer, and below 2 to 3 paid leads on Angi, Thumbtack or Google Local Services Ads. I have no office and no staff, so there is no overhead to pass on. The price covers my time and the tools I already use.
+$349 is about 10 to 15 hours of work per client, priced as one typical job or less. It is below one month of any agency retainer, and below 2 to 3 paid leads on Angi, Thumbtack or Google Local Services Ads. I have no office and no staff, so there is no overhead to pass on. The price covers my time and the tools I already use.
 
 ## 10. Compared to your other options
 
@@ -96,9 +96,9 @@ Costs are from each seller's own page on 21 Dec 2026. Costs change; check before
 
 | Option | Cost | Who does the work | Before/after proof |
 |---|---|---|---|
-| Free AI Check (Named Local) | $0 | Me | Screenshots of who is named |
-| AI Visibility Fix (Named Local) | $349 once | Me | Day 14 and day 30 re-check |
-| Fix + Watch (Named Local) | $549 once, then $149/month | Me | Monthly |
+| Free AI Check (WhenAIAsks) | $0 | Me | Screenshots of who is named |
+| AI Visibility Fix (WhenAIAsks) | $349 once | Me | Day 14 and day 30 re-check |
+| Fix + Watch (WhenAIAsks) | $549 once, then $149/month | Me | Monthly |
 | Come Through Media setup | $297 once | Them (with a website) | Monthly re-check in the $346/month plan |
 | Come Through Media Get Found | $997 + $346/month | Them | Monthly |
 | oGoing.ai | $14.95 to $199/month | You (from their list) | Monthly score |

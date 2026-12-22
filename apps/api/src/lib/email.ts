@@ -7,6 +7,8 @@ export interface Email {
   subject: string;
   text: string;
   html: string;
+  /** Where replies should go (the owner), when From is a no-reply style sender. */
+  replyTo?: string;
 }
 
 export const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -54,6 +56,7 @@ export async function sendEmail(
           subject: oneLine(mail.subject),
           text: mail.text,
           html: mail.html,
+          ...(mail.replyTo ? { reply_to: mail.replyTo } : {}),
         }),
         signal: AbortSignal.timeout(8000),
       });

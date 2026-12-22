@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Named Local API",
+    "title": "WhenAIAsks API",
     "version": "1.0.0",
     "description": "Public lead form and client report endpoints, plus the owner-only admin API (session cookie). Errors are RFC 9457 problem+json."
   },
@@ -1257,6 +1257,17 @@
                             "null"
                           ]
                         },
+                        "trade": {
+                          "type": "string",
+                          "enum": [
+                            "pool",
+                            "plumbing",
+                            "roofing",
+                            "hvac",
+                            "dental",
+                            "general"
+                          ]
+                        },
                         "rating": {
                           "type": [
                             "number",
@@ -1345,6 +1356,7 @@
                         "phone",
                         "website",
                         "city",
+                        "trade",
                         "rating",
                         "reviews",
                         "source",
@@ -1805,12 +1817,94 @@
                     ],
                     "maxLength": 100
                   },
+                  "trade": {
+                    "type": "string",
+                    "enum": [
+                      "pool",
+                      "plumbing",
+                      "roofing",
+                      "hvac",
+                      "dental",
+                      "general"
+                    ],
+                    "default": "general"
+                  },
                   "note": {
                     "type": [
                       "string",
                       "null"
                     ],
                     "maxLength": 1000
+                  },
+                  "attribution": {
+                    "type": "object",
+                    "properties": {
+                      "utmSource": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 60
+                      },
+                      "utmMedium": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 60
+                      },
+                      "utmCampaign": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 100
+                      },
+                      "utmContent": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 100
+                      },
+                      "utmTerm": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 100
+                      },
+                      "clickIdKind": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "gclid",
+                          "fbclid",
+                          "msclkid",
+                          "ttclid",
+                          null
+                        ]
+                      },
+                      "landingPath": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 200
+                      },
+                      "referrerHost": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 120
+                      }
+                    }
+                  },
+                  "marketingOptOut": {
+                    "type": "boolean"
                   },
                   "_hp": {
                     "type": "string",
@@ -2739,6 +2833,17 @@
                               "null"
                             ]
                           },
+                          "trade": {
+                            "type": "string",
+                            "enum": [
+                              "pool",
+                              "plumbing",
+                              "roofing",
+                              "hvac",
+                              "dental",
+                              "general"
+                            ]
+                          },
                           "rating": {
                             "type": [
                               "number",
@@ -2827,6 +2932,7 @@
                           "phone",
                           "website",
                           "city",
+                          "trade",
                           "rating",
                           "reviews",
                           "source",
@@ -2994,6 +3100,17 @@
                     ],
                     "maxLength": 100
                   },
+                  "trade": {
+                    "type": "string",
+                    "enum": [
+                      "pool",
+                      "plumbing",
+                      "roofing",
+                      "hvac",
+                      "dental",
+                      "general"
+                    ]
+                  },
                   "rating": {
                     "type": [
                       "number",
@@ -3074,6 +3191,17 @@
                       "type": [
                         "string",
                         "null"
+                      ]
+                    },
+                    "trade": {
+                      "type": "string",
+                      "enum": [
+                        "pool",
+                        "plumbing",
+                        "roofing",
+                        "hvac",
+                        "dental",
+                        "general"
                       ]
                     },
                     "rating": {
@@ -3164,6 +3292,7 @@
                     "phone",
                     "website",
                     "city",
+                    "trade",
                     "rating",
                     "reviews",
                     "source",
@@ -3327,6 +3456,17 @@
                             "null"
                           ]
                         },
+                        "trade": {
+                          "type": "string",
+                          "enum": [
+                            "pool",
+                            "plumbing",
+                            "roofing",
+                            "hvac",
+                            "dental",
+                            "general"
+                          ]
+                        },
                         "rating": {
                           "type": [
                             "number",
@@ -3415,6 +3555,7 @@
                         "phone",
                         "website",
                         "city",
+                        "trade",
                         "rating",
                         "reviews",
                         "source",
@@ -3808,6 +3949,17 @@
                     ],
                     "maxLength": 100
                   },
+                  "trade": {
+                    "type": "string",
+                    "enum": [
+                      "pool",
+                      "plumbing",
+                      "roofing",
+                      "hvac",
+                      "dental",
+                      "general"
+                    ]
+                  },
                   "notes": {
                     "type": [
                       "string",
@@ -3925,6 +4077,17 @@
                         "null"
                       ]
                     },
+                    "trade": {
+                      "type": "string",
+                      "enum": [
+                        "pool",
+                        "plumbing",
+                        "roofing",
+                        "hvac",
+                        "dental",
+                        "general"
+                      ]
+                    },
                     "rating": {
                       "type": [
                         "number",
@@ -4013,6 +4176,7 @@
                     "phone",
                     "website",
                     "city",
+                    "trade",
                     "rating",
                     "reviews",
                     "source",
@@ -9496,6 +9660,634 @@
         }
       }
     },
+    "/api/admin/marketing": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "summary": "Acquisition by channel and campaign, ad spend, cost per lead/customer, retention to-dos",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 7,
+              "maximum": 365,
+              "default": 30
+            },
+            "required": false,
+            "name": "days",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "windowDays": {
+                      "type": "integer"
+                    },
+                    "totals": {
+                      "type": "object",
+                      "properties": {
+                        "leads": {
+                          "type": "integer"
+                        },
+                        "won": {
+                          "type": "integer"
+                        },
+                        "revenueCents": {
+                          "type": "integer"
+                        },
+                        "spendCents": {
+                          "type": "integer"
+                        },
+                        "cplCents": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "cacCents": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "conversionPct": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "mrrCents": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "leads",
+                        "won",
+                        "revenueCents",
+                        "spendCents",
+                        "cplCents",
+                        "cacCents",
+                        "conversionPct",
+                        "mrrCents"
+                      ]
+                    },
+                    "channels": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "channel": {
+                            "type": "string"
+                          },
+                          "leads": {
+                            "type": "integer"
+                          },
+                          "checked": {
+                            "type": "integer"
+                          },
+                          "won": {
+                            "type": "integer"
+                          },
+                          "revenueCents": {
+                            "type": "integer"
+                          },
+                          "spendCents": {
+                            "type": "integer"
+                          },
+                          "cplCents": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "cacCents": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "channel",
+                          "leads",
+                          "checked",
+                          "won",
+                          "revenueCents",
+                          "spendCents",
+                          "cplCents",
+                          "cacCents"
+                        ]
+                      }
+                    },
+                    "campaigns": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "campaign": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "string"
+                          },
+                          "leads": {
+                            "type": "integer"
+                          },
+                          "won": {
+                            "type": "integer"
+                          },
+                          "revenueCents": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "campaign",
+                          "source",
+                          "leads",
+                          "won",
+                          "revenueCents"
+                        ]
+                      }
+                    },
+                    "spend": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "date": {
+                            "type": "string"
+                          },
+                          "channel": {
+                            "type": "string"
+                          },
+                          "campaign": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "cents": {
+                            "type": "integer"
+                          },
+                          "note": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "date",
+                          "channel",
+                          "campaign",
+                          "cents",
+                          "note"
+                        ]
+                      }
+                    },
+                    "retention": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "leadId": {
+                            "type": "integer"
+                          },
+                          "business": {
+                            "type": "string"
+                          },
+                          "city": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "email": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "stale_check",
+                              "upsell_watch",
+                              "referral_ask",
+                              "review_ask",
+                              "win_back"
+                            ]
+                          },
+                          "detail": {
+                            "type": "string"
+                          },
+                          "optedOut": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "leadId",
+                          "business",
+                          "city",
+                          "email",
+                          "kind",
+                          "detail",
+                          "optedOut"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "windowDays",
+                    "totals",
+                    "channels",
+                    "campaigns",
+                    "spend",
+                    "retention"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Cross-site request rejected",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request too large",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/marketing/spend": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "summary": "Record ad spend",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string"
+                  },
+                  "channel": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "campaign": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 100
+                  },
+                  "cents": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  "note": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 300
+                  }
+                },
+                "required": [
+                  "date",
+                  "channel",
+                  "cents"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "date": {
+                      "type": "string"
+                    },
+                    "channel": {
+                      "type": "string"
+                    },
+                    "campaign": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "cents": {
+                      "type": "integer"
+                    },
+                    "note": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "date",
+                    "channel",
+                    "campaign",
+                    "cents",
+                    "note"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Cross-site request rejected",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request too large",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/marketing/spend/{id}": {
+      "delete": {
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "summary": "Delete an ad spend entry",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    }
+                  },
+                  "required": [
+                    "ok"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Cross-site request rejected",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request too large",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/admin/me": {
       "get": {
         "tags": [
@@ -10140,6 +10932,17 @@
                                   "null"
                                 ]
                               },
+                              "trade": {
+                                "type": "string",
+                                "enum": [
+                                  "pool",
+                                  "plumbing",
+                                  "roofing",
+                                  "hvac",
+                                  "dental",
+                                  "general"
+                                ]
+                              },
                               "rating": {
                                 "type": [
                                   "number",
@@ -10228,6 +11031,7 @@
                               "phone",
                               "website",
                               "city",
+                              "trade",
                               "rating",
                               "reviews",
                               "source",

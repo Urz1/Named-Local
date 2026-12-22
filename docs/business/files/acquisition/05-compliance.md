@@ -12,7 +12,7 @@ Read before you send anything. These rules protect you from legal risk and from 
 - Include a working opt-out in every email. Honour it the same day.
 - Include your real name and a way to reach you.
 - Never email a business that opted out, even years later.
-- Do not send from a free webmail address if you can avoid it; a domain you own looks more honest. (Optional — costs a domain.)
+- Do not send from a free webmail address if you can avoid it; a domain you own looks more honest. (Optional, costs a domain.)
 
 ## Phone
 
@@ -41,7 +41,7 @@ Read before you send anything. These rules protect you from legal risk and from 
 
 1. Apologise in one line. No argument.
 2. Delete their contact details the same day.
-3. Mark the lead "lost — complained" in /app.
+3. Mark the lead "lost, complained" in /app.
 4. Tell me so I can note it. Do not email them again.
 
 ## Records

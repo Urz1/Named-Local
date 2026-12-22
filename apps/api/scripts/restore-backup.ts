@@ -59,7 +59,7 @@ export function tableCounts(t: Target): Record<string, number> {
 export function restore(file: string, t: Target): { ms: number; rows: number } {
   const sql = gunzipSync(readFileSync(file)).toString("utf8");
   const m = /^-- manifest (.+)$/m.exec(sql);
-  if (!m) throw new Error("not a Named Local backup: no manifest line (truncated file?)");
+  if (!m) throw new Error("not a WhenAIAsks backup: no manifest line (truncated file?)");
   const manifest = JSON.parse(m[1] as string) as { tables: Record<string, number>; rows: number };
 
   const existing = tableCounts(t);

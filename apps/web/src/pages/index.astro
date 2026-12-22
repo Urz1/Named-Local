@@ -5,6 +5,11 @@ import Footnotes from "../components/Footnotes.astro";
 import LeadForm from "../components/LeadForm";
 import { apiUrl, turnstileSiteKey } from "../config/site";
 import { FAQ } from "../data/faq";
+import AskDemo from "../components/AskDemo.astro";
+import Street from "../components/Street.astro";
+import Assembly from "../components/Assembly.astro";
+import BeforeAfter from "../components/BeforeAfter.astro";
+import { DEMO_PROOF, PROOF } from "../data/proof";
 import Base from "../layouts/Base.astro";
 import { monthly, price } from "../lib/money";
 import { faqLd, serviceLd } from "../lib/seo";
@@ -12,127 +17,155 @@ import { faqLd, serviceLd } from "../lib/seo";
 const stats = ["soci", "localfalcon"];
 const n = (id: string) => stats.indexOf(id) + 1;
 const compare = ["competitor-prices"];
+const cases = PROOF.length ? PROOF : import.meta.env.DEV ? DEMO_PROOF : [];
+const isDemo = PROOF.length === 0;
 ---
 <Base
-  title="Named Local — See who AI names instead of your pool business"
-  description="For pool service companies: we check whether ChatGPT, Google AI, Gemini and Perplexity name you, fix what they read, and check again. Free check. One fixed price."
+  title="WhenAIAsks: see who AI names instead of your business"
+  description="For local service businesses: we check whether ChatGPT, Google AI, Gemini and Perplexity name you, fix what they read, and check again. Free check. One fixed price."
   path="/"
   og="/og/home.png"
   jsonLd={[serviceLd(), faqLd()]}
 >
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">For pool service &amp; repair companies</span>
-        <h1>You do good work. <em>AI does not know you exist.</em></h1>
+  <section class="story-hero">
+    <div class="wrap story-hero__grid">
+      <div class="story-hero__copy">
+        <h1>Someone just asked an AI for a plumber. It named three. You were not one.</h1>
         <p class="lede">
-          People now ask ChatGPT and Google AI who the best pool company in town is. Most pool businesses are never
-          named. I check whether AI names you, fix what it reads, and check again. Free check. One fixed price. No
-          monthly contract.
+          This happens to good businesses every day, in every trade. I find out what the AI says about you, fix what it
+          reads, and ask it again. Free check. One fixed price. No monthly contract.
         </p>
         <div class="cta-row">
-          <a class="btn" href="#start">Get the free AI check</a>
+          <a class="btn" href="#start">Get the free check</a>
           <a class="btn btn--ghost" href="#price">See the price</a>
         </div>
-        <p class="small">Delivered in 1 business day. No sign-up. No payment for the check.</p>
+        <p class="small">Back in your inbox within 1 business day. No sign-up. No payment for the check.</p>
       </div>
-      <div class="chat-card" role="img" aria-label="Illustration: a customer asks an AI tool who the best pool company in their city is, and the answer lists three competitors but not your business.">
-        <p class="label">Illustration, not real data</p>
-        <div class="msg"><div class="avatar" aria-hidden="true">You</div><div class="bubble">Who is the best pool company in my city?</div></div>
-        <div class="msg">
-          <div class="avatar avatar--ai" aria-hidden="true">AI</div>
-          <div class="bubble">
-            Here are a few well-rated options:
-            <ul>
-              <li><strong>Competitor A</strong> — strong reviews, full service page</li>
-              <li><strong>Competitor B</strong> — listed on 4 directories</li>
-              <li><strong>Competitor C</strong> — recent reviews, active profile</li>
-            </ul>
-          </div>
-        </div>
-        <div class="miss">Your pool business: not named.</div>
-      </div>
+      <AskDemo />
     </div>
   </section>
 
-  <section class="section section--tint" aria-labelledby="stats-h">
-    <div class="wrap">
-      <h2 id="stats-h">Customers already ask AI. Most pool companies are invisible.</h2>
-      <p class="sub">Independent 2026 studies measured what happens when customers ask AI for a local business. These are US figures.</p>
-      <div class="grid-3">
-        <div class="card"><span class="stat-num">52%</span><p>of US consumers used an AI tool to research a local business in the past 30 days. One year earlier: about 9%.<Cite id="soci" n={n("soci")} /></p></div>
-        <div class="card"><span class="stat-num">64%</span><p>of businesses in the Google Maps top 20 are not named by any AI tool.<Cite id="localfalcon" n={n("localfalcon")} /></p></div>
-        <div class="card"><span class="stat-num">75%</span><p>of pool service companies are not named — the highest share of any trade studied.<Cite id="localfalcon" n={n("localfalcon")} /></p></div>
-      </div>
+  <Assembly />
+
+  <section class="chapter" aria-labelledby="read-h">
+    <div class="wrap chapter__grid">
+    <div class="chapter__body">
+      <h2 id="read-h">The AI did not pick at random. It read about the other three.</h2>
+      <p>
+        Asked for a local business, an AI tool pulls from what is already public: the Google Business Profile, the
+        reviews, the listings on other sites, and the words on the business's own website. The three it named have those
+        in order. Most businesses do not.
+      </p>
+      <p>
+        More people ask this way every month. In a 2026 survey, 52% of US consumers said they used an AI tool to research
+        a local business in the past 30 days. A year earlier it was about 9%.<Cite id="soci" n={n("soci")} />
+        A separate study found that 64% of businesses in the Google Maps top 20 were not named by any AI tool.<Cite id="localfalcon" n={n("localfalcon")} />
+        Those are US figures. I would not promise you the same numbers.
+      </p>
       <Footnotes ids={stats} />
     </div>
-  </section>
-
-  <section class="section" id="how" aria-labelledby="how-h">
-    <div class="wrap">
-      <h2 id="how-h">Check. Fix. Check again.</h2>
-      <p class="sub">AI tools read the same signals customers do: your Google profile, reviews, listings and the words on your website. I fix those and measure the change.</p>
-      <ol class="grid-3" style="list-style:none;padding:0;margin:0">
-        <li class="card"><div class="step-num" aria-hidden="true">1</div><h3>Free check</h3><p>I ask ChatGPT, Google AI and Gemini 5 real customer questions in your city. You get screenshots of every answer, with who was named. Delivered in 1 business day.</p></li>
-        <li class="card"><div class="step-num" aria-hidden="true">2</div><h3>The fixes, done</h3><p>Google Business Profile cleanup, matching listings, clear service text and FAQ on your site, review requests, and a check that AI tools can read your site.</p></li>
-        <li class="card"><div class="step-num" aria-hidden="true">3</div><h3>Re-check</h3><p>Day 14 and day 30: the same questions, the same tools. A before/after table of what moved and what did not.</p></li>
-      </ol>
-      <p class="small" style="margin-top:var(--nl-space-5)">The full check ({QUESTION_COUNT} questions, {TOOLS.length} tools, {RUNS_PER_CELL} runs each) and the written report come with the paid Fix.</p>
+    <aside class="chapter__aside">
+      <Street label="Four shops on a street. The AI points at three. The fourth, yours, has no pin." />
+    </aside>
     </div>
   </section>
+
+  <section class="chapter chapter--tint" id="how" aria-labelledby="how-h">
+    <div class="wrap chapter__grid">
+    <div class="chapter__body">
+      <h2 id="how-h">What happens after you ask</h2>
+      <ol class="timeline">
+        <li>
+          <h3>Day 0, the free check</h3>
+          <p>I ask ChatGPT, Google AI and Gemini five real customer questions in your city. You get screenshots of every answer and who was named. No cost.</p>
+        </li>
+        <li>
+          <h3>Days 1 to 10, the fixes</h3>
+          <p>Google Business Profile cleanup, matching listings, clear service text and an FAQ on your site, review requests, and a check that AI tools can read the site.</p>
+        </li>
+        <li>
+          <h3>Day 14, the first re-check</h3>
+          <p>The same questions, the same tools. A table of what moved and what did not.</p>
+        </li>
+        <li>
+          <h3>Day 30, asked again</h3>
+          <p>One more round, and the before and after side by side. If AI still does not name you, the report says so plainly.</p>
+        </li>
+      </ol>
+      <p class="small">The full check ({QUESTION_COUNT} questions, {TOOLS.length} tools, {RUNS_PER_CELL} runs each) and the written report come with the paid Fix.</p>
+    </div>
+    <aside class="chapter__aside">
+      <Street you label="The same four shops after the fix. The AI points at all four, including yours." />
+    </aside>
+    </div>
+  </section>
+
+  {cases.length > 0 && (
+    <section class="chapter" id="proof" aria-labelledby="proof-h">
+      <div class="wrap">
+        <h2 id="proof-h">Same question. Asked again.</h2>
+        <p class="sub">What the AI named before the fix, and what it named after.</p>
+        <div class="proof-grid">
+          {cases.map((c) => <BeforeAfter item={c} demo={isDemo} />)}
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="section section--tint" id="price" aria-labelledby="price-h">
     <div class="wrap">
       <h2 id="price-h">One clear price</h2>
-      <p class="sub">Agencies sell AI visibility for $1,000+ a month. An automatic PDF report costs $49 and nobody reads it. This sits in between: a real fix, for less than one pool job.<Cite id="competitor-prices" n={1} /></p>
-      <div class="grid-3" style="align-items:stretch">
-        <div class="card plan">
-          <h3>Free AI Check</h3>
-          <p class="price">$0</p>
-          <p>See it with your own eyes.</p>
-          <ul>
-            <li>5 real customer questions</li>
-            <li>ChatGPT, Google AI, Gemini</li>
-            <li>Screenshots of every answer, with who was named</li>
-            <li>One line on what to fix first</li>
-            <li>Delivered in 1 business day</li>
-          </ul>
-          <a class="btn btn--ghost" href="#start">Ask for the free check</a>
-        </div>
-        <div class="card plan plan--main">
-          <span class="tag">Main offer</span>
-          <h3>AI Visibility Fix</h3>
-          <p class="price">{price("fix")} <small>once per location</small></p>
-          <p>The check, the report, the fixes and the re-checks.</p>
-          <ul>
-            <li>Full check: {QUESTION_COUNT} questions × {TOOLS.length} AI tools × {RUNS_PER_CELL} runs</li>
-            <li>Report with a score out of 100</li>
-            <li>Google Business Profile cleanup</li>
-            <li>Listings matched on 6 or more sites</li>
-            <li>Website text, FAQ, schema and crawler access</li>
-            <li>Review requests to 3 customers</li>
-            <li>ChatGPT Business Hub claim (free)</li>
-            <li>Re-check and before/after report on day 14 and day 30</li>
-            <li>Keep-it-up one-pager</li>
-            <li>Access removed at the end</li>
-          </ul>
-          <a class="btn" href="#start">Start with the free check</a>
-        </div>
-        <div class="card plan">
-          <h3>Fix + Watch</h3>
-          <p class="price">{price("fixwatch")} <small>one time</small></p>
-          <p>The Fix, plus 3 months of watching.</p>
-          <ul>
-            <li>Everything in the AI Visibility Fix</li>
-            <li>Monthly re-check of the same {QUESTION_COUNT} questions</li>
-            <li>Short report each month</li>
-            <li>One small fix each month</li>
-            <li>After 3 months: {monthly("fixwatch")}, cancel any time</li>
-          </ul>
-          <a class="btn btn--ghost" href="#start">Ask about Fix + Watch</a>
-        </div>
-      </div>
-      <p class="launch"><strong>Launch offer:</strong> the first 5 pool companies pay <strong>{price("launch")}</strong> for the full Fix. In return, I ask for a short review and permission to share the before/after result (business name can stay private).</p>
+      <p class="sub">Agencies sell AI visibility for $1,000+ a month. An automatic PDF report costs $49 and nobody reads it. This sits in between: a real fix, for less than one job.<Cite id="competitor-prices" n={1} /></p>
+      <ul class="ledger">
+        <li class="ledger__row">
+          <p class="ledger__price">$0<small>the check</small></p>
+          <div>
+            <h3>Free AI check</h3>
+            <p>See it with your own eyes. Five real customer questions, asked in your city.</p>
+            <ul>
+              <li>ChatGPT, Google AI and Gemini</li>
+              <li>Screenshots of every answer, with who was named</li>
+              <li>One line on what to fix first</li>
+              <li>In your inbox within 1 business day</li>
+            </ul>
+            <a class="btn btn--ghost" href="#start">Ask for the free check</a>
+          </div>
+        </li>
+        <li class="ledger__row ledger__row--main">
+          <p class="ledger__price"><span class="num">{price("fix")}</span><small>once per location</small></p>
+          <div>
+            <h3>AI Visibility Fix</h3>
+            <p>The check, the report, the fixes and the re-checks.</p>
+            <ul>
+              <li>Full check: {QUESTION_COUNT} questions × {TOOLS.length} AI tools × {RUNS_PER_CELL} runs</li>
+              <li>Report with a score out of 100</li>
+              <li>Google Business Profile cleanup</li>
+              <li>Listings matched on 6 or more sites</li>
+              <li>Website text, FAQ, schema and crawler access</li>
+              <li>Review requests to 3 customers</li>
+              <li>ChatGPT Business Hub claim (free)</li>
+              <li>Re-check and before/after report on day 14 and day 30</li>
+              <li>Keep-it-up one-pager, and your access removed at the end</li>
+            </ul>
+            <a class="btn" href="#start">Start with the free check</a>
+          </div>
+        </li>
+        <li class="ledger__row">
+          <p class="ledger__price">{price("fixwatch")}<small>one time</small></p>
+          <div>
+            <h3>Fix + Watch</h3>
+            <p>The Fix, plus 3 months of watching.</p>
+            <ul>
+              <li>Everything in the AI Visibility Fix</li>
+              <li>Monthly re-check of the same {QUESTION_COUNT} questions, with a short report</li>
+              <li>One small fix each month</li>
+              <li>After 3 months: {monthly("fixwatch")}, cancel any time</li>
+            </ul>
+            <a class="btn btn--ghost" href="#start">Ask about Fix + Watch</a>
+          </div>
+        </li>
+      </ul>
+      <p class="launch"><strong>Launch offer:</strong> the first 5 clients pay <strong>{price("launch")}</strong> for the full Fix. In return, I ask for a short review and permission to share the before/after result (business name can stay private).</p>
 
       <details style="margin-top:var(--nl-space-6);max-width:56rem">
         <summary style="cursor:pointer;font-weight:600;padding:0.75rem 0;min-height:48px">How this compares to other options (costs from each seller's own page, 21 Dec 2026)</summary>
@@ -141,15 +174,13 @@ const compare = ["competitor-prices"];
             <caption>Costs as published by each seller on 21 December 2026. Prices change.</caption>
             <thead><tr><th scope="col">Option</th><th scope="col">Cost</th><th scope="col">Who does the work</th><th scope="col">Before/after proof</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Free AI Check (Named Local)</th><td>$0</td><td>Me</td><td>Screenshots of who is named</td></tr>
-              <tr><th scope="row">AI Visibility Fix (Named Local)</th><td>{price("fix")} once</td><td>Me</td><td>Day 14 and day 30 re-check</td></tr>
-              <tr><th scope="row">Fix + Watch (Named Local)</th><td>{price("fixwatch")} once, then {monthly("fixwatch")}</td><td>Me</td><td>Monthly</td></tr>
+              <tr><th scope="row">Free AI Check (WhenAIAsks)</th><td>$0</td><td>Me</td><td>Screenshots of who is named</td></tr>
+              <tr><th scope="row">AI Visibility Fix (WhenAIAsks)</th><td>{price("fix")} once</td><td>Me</td><td>Day 14 and day 30 re-check</td></tr>
+              <tr><th scope="row">Fix + Watch (WhenAIAsks)</th><td>{price("fixwatch")} once, then {monthly("fixwatch")}</td><td>Me</td><td>Monthly</td></tr>
               <tr><th scope="row">Come Through Media setup</th><td>$297 once</td><td>Them (with a website)</td><td>Monthly re-check in the $346/month plan</td></tr>
               <tr><th scope="row">Come Through Media Get Found</th><td>$997 + $346/month</td><td>Them</td><td>Monthly</td></tr>
               <tr><th scope="row">oGoing.ai</th><td>$14.95 to $199/month</td><td>You (from their list)</td><td>Monthly score</td></tr>
               <tr><th scope="row">FoundByName</th><td>$249/month</td><td>Them for a page; you paste fixes</td><td>Weekly</td></tr>
-              <tr><th scope="row">Pool Pros Marketing</th><td>$3,000 to $7,000/month</td><td>Them</td><td>Monthly</td></tr>
-              <tr><th scope="row">Pool Monopoly</th><td>About $1,000/month plus $40/day ad spend</td><td>Them</td><td>Their reports</td></tr>
               <tr><th scope="row">General agency retainer</th><td>$2,500 to $5,000/month</td><td>Them</td><td>Usually vanity numbers</td></tr>
               <tr><th scope="row">Angi / Thumbtack / Google LSA</th><td>$44 to $300 per lead</td><td>You chase leads</td><td>Lead counts</td></tr>
               <tr><th scope="row">Do it yourself</th><td>Free</td><td>You</td><td>None</td></tr>
@@ -162,9 +193,11 @@ const compare = ["competitor-prices"];
   </section>
 
   <section class="section" id="faq" aria-labelledby="faq-h">
-    <div class="wrap">
-      <h2 id="faq-h">Questions owners ask</h2>
-      <p class="sub">Straight answers. No sales pitch.</p>
+    <div class="wrap faq-grid">
+      <div class="faq-head">
+        <h2 id="faq-h">Questions owners ask</h2>
+        <p class="sub">Straight answers. No sales pitch.</p>
+      </div>
       <div class="faq">
         {FAQ.map((f, i) => (
           <details open={i === 0}>

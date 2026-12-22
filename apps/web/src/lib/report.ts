@@ -32,6 +32,11 @@ export interface FetchOptions {
   countView: boolean;
   fetcher?: typeof fetch;
   timeoutMs?: number;
+  /**
+   * The visitor's address and the shared secret that lets the API trust it. Without them the API
+   * sees only this Worker's address, so every visitor would share one rate-limit bucket.
+   */
+  client?: { ip: string; secret: string };
 }
 
 export async function fetchReport(token: string, o: FetchOptions): Promise<ReportResult> {
@@ -41,7 +46,12 @@ export async function fetchReport(token: string, o: FetchOptions): Promise<Repor
   let res: Response;
   try {
     res = await (o.fetcher ?? fetch)(url, {
-      headers: { accept: "application/json" },
+      headers: {
+        accept: "application/json",
+        ...(o.client?.ip && o.client.secret
+          ? { "x-nl-client-ip": o.client.ip, "x-nl-web-secret": o.client.secret }
+          : {}),
+      },
       signal: AbortSignal.timeout(o.timeoutMs ?? 8000),
     });
   } catch {

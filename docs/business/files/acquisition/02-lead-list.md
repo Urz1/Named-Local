@@ -1,6 +1,6 @@
-# Lead list — Phoenix metro pool service companies
+# Lead list, Phoenix metro pool service companies
 
-Source: Google Maps listings and the company websites. Ratings and review counts are as indexed at the time of this list; check before you call. No phone numbers or emails are invented — fill them in from the listing or website.
+Source: Google Maps listings and the company websites. Ratings and review counts are as indexed at the time of this list; check before you call. No phone numbers or emails are invented, fill them in from the listing or website.
 
 Qualification gate (from files/10-investor-attack.md): 50+ reviews, real website, claimed Google Business Profile, 4.0+ rating, phone answered. 50+ reviews preferred; 100+ is better.
 
@@ -50,7 +50,7 @@ Priority tiers:
 | 30 | Pink Dolphin Pool Care | Peoria | 4.4 (188) | pinkdolphinpoolcare.com | [map](https://www.google.com/maps/place?q=place_id:ChIJ-8ixQ9pnK4cR4YlMNlERFwY) | rating below 4.5 |
 | 31 | Quality Pool Service, Inc. | Mesa | 4.4 (225) | qpsaz.com | [map](https://www.google.com/maps/place?q=place_id:ChIJuzeEcxWpK4cRxVuJOp8WxEk) | rating below 4.5 |
 
-## Tier C (below gate — use for partner referrals or later)
+## Tier C (below gate, use for partner referrals or later)
 
 None in this list fall below 50 reviews. If you find more, add them here.
 

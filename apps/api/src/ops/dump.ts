@@ -14,6 +14,20 @@ const PAGE = 500;
 /** Tables D1 or SQLite own; they are not ours to restore. */
 const SKIP = /^(sqlite_|_cf_|d1_migrations$)/;
 
+/**
+ * Credentials that must not sit in a backup file. Live session tokens and one-time verification
+ * values are useless after a restore (everyone signs in again) and TOTP secrets are the one thing
+ * that turns a stolen password into a working login. Password hashes ARE kept: without them a
+ * restored database has an owner who cannot sign in, and a salted scrypt hash is the least sensitive
+ * credential here. After a restore the owner re-enrols TOTP (see docs/RUNBOOK.md).
+ */
+export const SECRET_TABLES = new Set(["session", "verification", "two_factor"]);
+/** Values forced in the dump so the restored row stays consistent with the omitted tables. */
+const OVERRIDES: Record<string, Record<string, unknown>> = { user: { two_factor_enabled: 0 } };
+
+/** The dump is built in memory, so it must fail loudly long before the Worker's memory limit. */
+export const MAX_DUMP_CHARS = 48 * 1024 * 1024;
+
 export const quoteIdent = (name: string) => `"${name.replaceAll('"', '""')}"`;
 
 const toHex = (bytes: Uint8Array) =>
@@ -51,7 +65,7 @@ export async function tableNames(db: D1Database): Promise<string[]> {
   const { results } = await db
     .prepare("select name from sqlite_master where type = 'table' order by name")
     .all<{ name: string }>();
-  return results.map((r) => r.name).filter((n) => !SKIP.test(n));
+  return results.map((r) => r.name).filter((n) => !SKIP.test(n) && !SECRET_TABLES.has(n));
 }
 
 /** Calls `emit` with consecutive chunks of SQL text. Returns what was dumped. */
@@ -75,25 +89,36 @@ export async function dumpData(
   await emit(
     `-- named-local backup ${manifest.createdAt} schema=${manifest.schema ?? "unknown"}\nPRAGMA defer_foreign_keys = on;\n`,
   );
+  let chars = 0;
   for (const name of names) {
     const q = quoteIdent(name);
-    let offset = 0;
+    const override = OVERRIDES[name] ?? {};
+    // Keyset paging on rowid: rows inserted or deleted while the dump runs can never make a page
+    // repeat or skip a row (OFFSET paging could, and a repeated primary key breaks the restore).
+    let after = Number.MIN_SAFE_INTEGER;
     let count = 0;
     for (;;) {
       const { results } = await db
-        .prepare(`select * from ${q} order by rowid limit ${PAGE} offset ${offset}`)
+        .prepare(
+          `select rowid as "__rowid", * from ${q} where rowid > ? order by rowid limit ${PAGE}`,
+        )
+        .bind(after)
         .all<Record<string, unknown>>();
       if (results.length === 0) break;
       let buf = "";
-      for (const row of results) {
-        const cols = Object.keys(row);
+      for (const { __rowid, ...row } of results) {
+        after = Number(__rowid);
+        const data = { ...row, ...override };
+        const cols = Object.keys(data);
         buf += `INSERT INTO ${q} (${cols.map(quoteIdent).join(", ")}) VALUES (${cols
-          .map((c) => literal(row[c]))
+          .map((c) => literal(data[c]))
           .join(", ")});\n`;
       }
+      chars += buf.length;
+      if (chars > MAX_DUMP_CHARS)
+        throw new Error(`backup too large for an in-Worker dump (> ${MAX_DUMP_CHARS} characters)`);
       await emit(buf);
       count += results.length;
-      offset += results.length;
       if (results.length < PAGE) break;
     }
     manifest.tables[name] = count;

@@ -31,6 +31,7 @@ describe("migrations", () => {
       .all<{ name: string }>();
     expect(results.map((r) => r.name)).toEqual([
       "account",
+      "ad_spend",
       "assist_jobs",
       "assist_runs",
       "assist_settings",

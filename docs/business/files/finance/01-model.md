@@ -1,4 +1,4 @@
-# Financial model — Named Local
+# Financial model, WhenAIAsks
 
 Plain numbers. All costs are cash costs. Time is tracked separately because it is the real cost for a one-person business.
 
@@ -9,7 +9,7 @@ Sourced (from our own plan and published competitor data):
 - Cash cost of running the site: $0 on the free tier. (Cloudflare Workers free tier + freebuff site; no paid ads, no paid tools.)
 - Money spent to date by us: $0. (Standing rule.)
 
-Assumptions (marked (A) — change these to match your reality):
+Assumptions (marked (A), change these to match your reality):
 - (A1) Each Fix takes about 6 hours of your time: 1 hour check, 3 hours of fixes, 1 hour report, 1 hour follow-up.
 - (A2) Each free check takes about 30 minutes.
 - (A3) Each Watch client takes about 2 hours per month.

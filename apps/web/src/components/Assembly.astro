@@ -1,0 +1,63 @@
+---
+// Scroll story: scattered public facts about a business pull together into the answer an AI can give.
+// Progressive enhancement: without JS or with reduced motion, the finished state is shown.
+const pieces = [
+  { name: "Google profile", detail: "Category: plumber. Hours, phone and service area correct.", dx: "-34vw", dy: "-26vh", rot: "-14deg", d: "0" },
+  { name: "Reviews", detail: "4.8 stars, 212 reviews, every one answered.", dx: "30vw", dy: "-30vh", rot: "11deg", d: "0.08" },
+  { name: "Listings", detail: "Same name, address and phone on six sites.", dx: "-28vw", dy: "30vh", rot: "9deg", d: "0.16" },
+  { name: "Website text", detail: "Plain answers to what customers ask, with prices from.", dx: "36vw", dy: "24vh", rot: "-10deg", d: "0.24" },
+  { name: "Open to AI", detail: "Crawlers allowed. Business facts in code AI can read.", dx: "2vw", dy: "38vh", rot: "16deg", d: "0.32" },
+] as const;
+---
+<section class="assembly" data-assembly aria-labelledby="assembly-h">
+  <div class="assembly__stage">
+    <h2 id="assembly-h" class="assembly__title">Scroll. Watch an AI put a business together.</h2>
+    <p class="assembly__cap assembly__cap--0">Before: the facts about this plumber are scattered. An AI cannot be sure who they are, so it leaves them out.</p>
+    <p class="assembly__cap assembly__cap--1">Each fix pulls one piece into place.</p>
+    <p class="assembly__cap assembly__cap--2">After: the pieces agree with each other. Now the AI can name them. Scroll back up to take them apart again.</p>
+
+    <div class="a-card" role="group" aria-label="Illustration: an AI answer to who the best plumber in the city is">
+      <p class="a-q">Who is the best plumber in my city?</p>
+      <ul class="a-list">
+        <li>Competitor A</li>
+        <li>Competitor B</li>
+        <li class="a-you"><span class="a-you__gap">Riverside Plumbing is not in this answer.</span><span class="a-you__name">Riverside Plumbing</span></li>
+      </ul>
+      <p class="small a-note">Illustration, not real data</p>
+    </div>
+
+    <ul class="a-pieces">
+      {pieces.map((p) => (
+        <li class="a-piece" style={`--dx:${p.dx};--dy:${p.dy};--rot:${p.rot};--d:${p.d}`}>
+          <strong>{p.name}</strong>
+          <span>{p.detail}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-assembly]");
+  if (root && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    root.classList.add("is-live");
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const r = root.getBoundingClientRect();
+      const total = root.offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, total > 0 ? -r.top / total : 1));
+      root.style.setProperty("--p", p.toFixed(3));
+      root.dataset.stage = p < 0.18 ? "0" : p < 0.82 ? "1" : "2";
+    };
+    const onScroll = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    update();
+  }
+</script>

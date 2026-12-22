@@ -13,7 +13,7 @@ const KIND: Record<CheckKind, string> = {
   extra: "Extra check",
 };
 
-const share = (c: { share: number | null } | null) => (c && c.share !== null ? `${c.share}%` : "—");
+const share = (c: { share: number | null } | null) => (c && c.share !== null ? `${c.share}%` : "-");
 
 /**
  * The client page, rendered from the same `PublicReport` the public endpoint returns. The honesty
@@ -40,7 +40,7 @@ export function ReportView({ report: r }: { report: PublicReport }) {
       </header>
       <div className="grid grid-cols-3 gap-3 text-center">
         <div className="rounded-md bg-accent p-3">
-          <p className="text-2xl font-bold tabular-nums">{cur ? `${cur.total}/100` : "—"}</p>
+          <p className="text-2xl font-bold tabular-nums">{cur ? `${cur.total}/100` : "-"}</p>
           <p className="text-xs text-muted-foreground">AI Visibility Score</p>
         </div>
         <div className="rounded-md bg-muted p-3">
@@ -49,7 +49,7 @@ export function ReportView({ report: r }: { report: PublicReport }) {
         </div>
         <div className="rounded-md bg-muted p-3">
           <p className="text-2xl font-bold tabular-nums">
-            {cur ? `${cur.named} / ${cur.runs}` : "—"}
+            {cur ? `${cur.named} / ${cur.runs}` : "-"}
           </p>
           <p className="text-xs text-muted-foreground">runs that named you</p>
         </div>
@@ -183,7 +183,7 @@ export function ReportView({ report: r }: { report: PublicReport }) {
         <strong>About this report:</strong> {REPORT_HONESTY_NOTE}
       </p>
       <footer className="text-xs text-muted-foreground">
-        Prepared by Named Local · {REPORT_FOOTER_NOTE}
+        Prepared by WhenAIAsks · {REPORT_FOOTER_NOTE}
       </footer>
     </article>
   );

@@ -9,14 +9,14 @@ export const getStaticPaths = (async () => {
       params: { slug: "home" },
       props: {
         title: "You do good work. AI does not know you exist.",
-        kicker: "For pool companies",
+        kicker: "For local businesses",
       },
     },
     {
       params: { slug: "guides" },
-      props: { title: "Guides for pool service owners", kicker: "Guides" },
+      props: { title: "Guides for local business owners", kicker: "Guides" },
     },
-    { params: { slug: "about" }, props: { title: "About Named Local", kicker: "About" } },
+    { params: { slug: "about" }, props: { title: "About WhenAIAsks", kicker: "About" } },
     ...guides.map((g) => ({
       params: { slug: `guides/${g.id}` },
       props: { title: g.data.title, kicker: "Guide" },

@@ -1,15 +1,32 @@
 ---
+import { ga4Id, googleAdsId, metaPixelId } from "../config/site";
 import Legal from "../layouts/Legal.astro";
+const tags = Boolean(ga4Id || googleAdsId || metaPixelId);
 ---
-<Legal title="Cookie Notice" description="Named Local sets no cookies of its own and uses no tracking or advertising scripts." path="/cookies/" tagline="Plain words." owner={false}>
+<Legal title="Cookie Notice" description="What WhenAIAsks stores in your browser, and the advertising and analytics tags that load only if you accept." path="/cookies/" tagline="Plain words." owner={false}>
   <h2>Short answer</h2>
-  <p>This website sets no cookies of its own. It uses no advertising scripts and no tracking pixels. Because nothing non-essential is stored, there is no cookie banner.</p>
+  {tags
+    ? <p>This website sets no cookies of its own. Advertising and analytics tags (listed below) load only after you press Accept on the cookie banner. If you decline, or ignore it, none of them load and the site works the same.</p>
+    : <p>This website sets no cookies of its own. It uses no advertising scripts and no tracking pixels. Because nothing non-essential is stored, there is no cookie banner.</p>}
 
   <h2>What is loaded, and when</h2>
   <ul>
     <li><strong>Spam check.</strong> When you click or type in the free check form, the page loads Cloudflare Turnstile from challenges.cloudflare.com to tell people from bots. It is needed for the form to work and it is not loaded before you touch the form. Cloudflare publishes how Turnstile handles data in its own documentation; I have not made a separate claim about what it stores.</li>
     <li><strong>Analytics.</strong> Only if enabled, a cookieless Plausible script counts page views. It is described in the <a href="/privacy/">privacy notice</a>.</li>
   </ul>
+
+  <h2>Remembering which link you came from</h2>
+  <p>If you arrive from an ad or a tagged link, the page saves the campaign name (the <code>utm_</code> part of the address), the page you landed on and the site you came from in your browser's local storage for 30 days. It holds no name, no email and no ad-click id value. If you send the free check form, it is sent with your request so I know which message worked. Clear your browser data to remove it.</p>
+  {tags && (
+    <>
+      <h2>Tags that load only if you accept</h2>
+      <ul>
+        {(ga4Id || googleAdsId) && <li><strong>Google (Analytics and Ads).</strong> Counts visits and measures whether a Google ad led to a free-check request. Sets Google cookies.</li>}
+        {metaPixelId && <li><strong>Meta Pixel.</strong> Measures whether a Facebook or Instagram ad led to a free-check request. Sets Meta cookies.</li>}
+      </ul>
+      <p>Use "Cookie choices" in the footer to change your mind at any time.</p>
+    </>
+  )}
 
   <h2>If this changes</h2>
   <p>If I add analytics, advertising or any tool that sets non-essential cookies, I will update this page and ask for your consent first.</p>

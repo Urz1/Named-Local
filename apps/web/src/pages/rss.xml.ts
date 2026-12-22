@@ -9,7 +9,7 @@ export async function GET() {
   );
   return rss({
     title: `${SITE_NAME} guides`,
-    description: "Plain-language guides for pool service and repair owners.",
+    description: "Plain-language guides for local service business owners.",
     site: siteUrl,
     items: guides.map((g) => ({
       title: g.data.title,

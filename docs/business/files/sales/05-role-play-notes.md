@@ -1,10 +1,10 @@
-# Role-play notes — three difficult customers
+# Role-play notes, three difficult customers
 
 I played both sides: the owner (difficult) and me. Each round found a gap. I changed the script and the objection answers after each round. The final versions are in 01-discovery-call.md and 02-objections.md.
 
 ---
 
-## Round 1 — "I've been burned by agencies"
+## Round 1, "I've been burned by agencies"
 
 Owner: "I paid $5,000 to an agency over six weeks and got nothing. Why would I pay you?"
 
@@ -14,11 +14,11 @@ Owner: "That's what the last guy said. 'One price, real results.' Then nothing."
 
 Gap: my answer sounded like a slogan. It did not separate me from the agency. The owner needed proof of difference, not a claim.
 
-Change made: added the specific differences — no monthly contract, you keep everything I do, refund in full if I do not deliver the work as described, and the free check comes first so they see evidence before paying. Added to objection 1 in 02-objections.md and to Step 4 of the discovery script.
+Change made: added the specific differences, no monthly contract, you keep everything I do, refund in full if I do not deliver the work as described, and the free check comes first so they see evidence before paying. Added to objection 1 in 02-objections.md and to Step 4 of the discovery script.
 
 ---
 
-## Round 2 — "AI doesn't matter; my customers come from word of mouth"
+## Round 2, "AI doesn't matter; my customers come from word of mouth"
 
 Owner: "I have 300 customers. They all came from referrals. I don't need ChatGPT."
 
@@ -32,7 +32,7 @@ Change made: Step 3 now says "Does that surprise you?" and Step 4 says "Fair. Th
 
 ---
 
-## Round 3 — "Price pushback plus can you guarantee"
+## Round 3, "Price pushback plus can you guarantee"
 
 Owner: "I'll pay $200, not $349. And I want a guarantee you'll be named."
 

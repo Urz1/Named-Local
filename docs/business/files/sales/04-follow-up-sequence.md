@@ -2,13 +2,13 @@
 
 Five touches over two weeks. Stop at any "no" or "stop". Log each touch in /app.
 
-## Touch 1 — Day 0 (same day as the call)
+## Touch 1, Day 0 (same day as the call)
 
 Send the proposal email (files/sales/03-proposal-template.md).
 
-## Touch 2 — Day 2 (email)
+## Touch 2, Day 2 (email)
 
-Subject: Re: Your free AI check — [business name]
+Subject: Re: Your free AI check, [business name]
 
 Hi [first name],
 
@@ -18,13 +18,13 @@ Just floating this up. Did the screenshots make sense? Happy to walk through the
 
 Reply "stop" and I won't email again.
 
-## Touch 3 — Day 5 (phone or voicemail)
+## Touch 3, Day 5 (phone or voicemail)
 
-"Hi [first name], it's [your name] from Named Local. I sent the free check report on [day]. I wanted to see if you had questions about it. If it's not a priority right now, no problem. My number is [phone]."
+"Hi [first name], it's [your name] from WhenAIAsks. I sent the free check report on [day]. I wanted to see if you had questions about it. If it's not a priority right now, no problem. My number is [phone]."
 
-## Touch 4 — Day 9 (email)
+## Touch 4, Day 9 (email)
 
-Subject: Re: Your free AI check — [business name]
+Subject: Re: Your free AI check, [business name]
 
 Hi [first name],
 
@@ -34,9 +34,9 @@ One more note. If the free check showed nothing to fix, I will tell you and you 
 
 Reply "stop" and I won't email again.
 
-## Touch 5 — Day 14 (final email)
+## Touch 5, Day 14 (final email)
 
-Subject: Re: Your free AI check — [business name]
+Subject: Re: Your free AI check, [business name]
 
 Hi [first name],
 
@@ -51,5 +51,5 @@ Thanks for your time.
 - Never send more than one email per day to the same person.
 - Stop after Touch 5. Do not chase.
 - If they reply at any point, move to a call, not another email.
-- If they say stop, delete their details the same day and mark "lost — opted out".
+- If they say stop, delete their details the same day and mark "lost, opted out".
 - Log the result of each touch in /app.

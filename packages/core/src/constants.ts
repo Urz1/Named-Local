@@ -1,19 +1,11 @@
 /** Source of truth: docs/business/OFFER.md (scoring rules ported from the retired prototype, verified by scoring.test.ts). Do not reword. */
 
-export const PRODUCT_NAME = "Named Local" as const;
+import { TRADES } from "./trades";
 
-export const QUESTIONS = [
-  "Who is the best pool service company in {city}?",
-  "Who should I call for pool repair in {city}?",
-  "Best pool cleaning service near me in {city}, open on weekends?",
-  "Who fixes a leaking pool pump in {city}?",
-  "Which pool company in {city} has the best reviews?",
-  "I need a pool opening / closing service in {city}. Who do you recommend?",
-  "Who can replace a pool heater in {city}?",
-  "Affordable pool maintenance in {city} for a family home?",
-  "Who repairs pool tiles and plaster in {city}?",
-  "Green pool cleanup in {city} — who can help fast?",
-] as const;
+export const PRODUCT_NAME = "WhenAIAsks" as const;
+
+/** The default (pool) pack. Other trades: see `questionsFor` in trades.ts. All packs have the same number of questions. */
+export const QUESTIONS = TRADES.pool.questions;
 
 export const QUESTION_COUNT = QUESTIONS.length;
 
@@ -121,7 +113,7 @@ export const REPORT_CAPTION_MAX = 200;
 export const REPORT_HONESTY_NOTE =
   "AI answers change by day, by user and by tool. These numbers are the share across repeated runs on the dates shown, not a single answer. We fix the information AI tools read. We do not control AI answers and do not guarantee any mention, ranking or number of customers.";
 export const REPORT_FOOTER_NOTE =
-  "Named Local improves the information AI tools read. It does not control AI answers and does not guarantee any mention, ranking or number of customers.";
+  "WhenAIAsks improves the information AI tools read. It does not control AI answers and does not guarantee any mention, ranking or number of customers.";
 
 /** Outcome of one outreach call / message. */
 export const CALL_OUTCOMES = [

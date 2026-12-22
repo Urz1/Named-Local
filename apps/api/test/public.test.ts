@@ -22,8 +22,11 @@ beforeEach(async () => {
     }
     if (url === "https://api.resend.com/emails") {
       sent.push({ url, init: init ?? {} });
-      const status =
-        resendStatuses.length > 1
+      // The scripted statuses apply to the owner alert; the visitor confirmation always succeeds.
+      const isAlert = String(init?.body ?? "").includes("New lead");
+      const status = !isAlert
+        ? 200
+        : resendStatuses.length > 1
           ? (resendStatuses.shift() as number)
           : (resendStatuses[0] as number);
       return new Response(JSON.stringify({ id: "x" }), { status });
@@ -37,6 +40,41 @@ const submit = (extra: Record<string, unknown> = {}, opts: Parameters<typeof cal
   call("/api/leads", { json: { ...VALID_LEAD, turnstileToken: "tok", ...extra }, ...opts });
 const count = async (t = "leads") =>
   (await baseEnv.DB.prepare(`SELECT count(*) AS n FROM ${t}`).first<{ n: number }>())?.n;
+
+describe("POST /api/leads attribution", () => {
+  it("stores campaign attribution and labels the lead by utm source", async () => {
+    const res = await submit({
+      attribution: {
+        utmSource: "Google",
+        utmMedium: "cpc",
+        utmCampaign: "pool-repair",
+        clickIdKind: "gclid",
+        landingPath: "/lp/ai-check/",
+      },
+    });
+    expect(res.status).toBe(201);
+    const row = await baseEnv.DB.prepare("SELECT * FROM leads").first<Record<string, unknown>>();
+    expect(row).toMatchObject({
+      source: "google",
+      utm_source: "google",
+      utm_medium: "cpc",
+      utm_campaign: "pool-repair",
+      click_id_kind: "gclid",
+      landing_path: "/lp/ai-check/",
+    });
+  });
+  it("falls back to referrer then web when there is no campaign", async () => {
+    await submit({ attribution: { referrerHost: "l.facebook.com" } });
+    expect(
+      (await baseEnv.DB.prepare("SELECT source FROM leads").first<{ source: string }>())?.source,
+    ).toBe("ref:l.facebook.com");
+    await resetDb();
+    await submit();
+    expect(
+      (await baseEnv.DB.prepare("SELECT source FROM leads").first<{ source: string }>())?.source,
+    ).toBe("web");
+  });
+});
 
 describe("POST /api/leads", () => {
   it("stores a valid lead, answers 201 without leaking the id, and audits it", async () => {
@@ -170,11 +208,45 @@ describe("POST /api/leads", () => {
   });
 });
 
+const ownerMails = () =>
+  sent.filter((s) => s.url.includes("resend") && String(s.init.body).includes("New lead"));
+
+describe("lead confirmation email", () => {
+  it("emails the visitor a plain confirmation with the owner as reply-to", async () => {
+    await submit();
+    const mail = sent.find(
+      (s) =>
+        s.url.includes("resend") &&
+        String(s.init.body).includes("pat@bluewave.test") &&
+        String(s.init.body).includes("received your request"),
+    );
+    const p = JSON.parse(String(mail?.init.body)) as Record<string, unknown>;
+    expect(p.to).toEqual(["pat@bluewave.test"]);
+    expect(p.reply_to).toBe("owner@mail.test");
+    expect(String(p.text)).toContain("Blue Wave Pools");
+  });
+
+  it("escapes what the visitor typed", async () => {
+    await submit({ business: "<b>x</b>" });
+    const mail = sent.find((s) => String(s.init.body).includes("received your request"));
+    expect(String(JSON.parse(String(mail?.init.body)).html)).not.toContain("<b>");
+  });
+
+  it("sends nothing to a honeypot submission", async () => {
+    await submit({ _hp: "bot" });
+    expect(sent.filter((s) => s.url.includes("resend"))).toHaveLength(0);
+  });
+});
+
 describe("owner alert email (Resend)", () => {
   it("sends a plain-text + HTML alert with the lead details, without delaying the 201", async () => {
     const res = await submit();
     expect(res.status).toBe(201);
-    const mail = sent.find((s) => s.url === "https://api.resend.com/emails");
+    const mail = sent.find(
+      (s) =>
+        s.url === "https://api.resend.com/emails" &&
+        String(s.init.body).includes("owner@mail.test"),
+    );
     const payload = JSON.parse(String(mail?.init.body)) as Record<string, string>;
     expect(payload.to).toEqual(["owner@mail.test"]);
     expect(payload.subject).toBe("New lead: Blue Wave Pools");
@@ -191,7 +263,10 @@ describe("owner alert email (Resend)", () => {
       note: "<script>alert(1)</script>",
     });
     const payload = JSON.parse(
-      String(sent.find((s) => s.url.includes("resend"))?.init.body),
+      String(
+        sent.find((s) => s.url.includes("resend") && String(s.init.body).includes("New lead"))?.init
+          .body,
+      ),
     ) as Record<string, string>;
     expect(payload.html).not.toContain("<script>");
     expect(payload.html).not.toContain("<img");
@@ -203,7 +278,7 @@ describe("owner alert email (Resend)", () => {
     resendStatuses = [500, 429, 200];
     const res = await submit();
     expect(res.status).toBe(201);
-    expect(sent.filter((s) => s.url.includes("resend"))).toHaveLength(3);
+    expect(ownerMails()).toHaveLength(3);
   }, 15_000);
 
   it("failure is logged and never blocks or fails the request", async () => {
@@ -218,7 +293,7 @@ describe("owner alert email (Resend)", () => {
   it("does not retry a 4xx (it cannot succeed)", async () => {
     resendStatuses = [422];
     await submit();
-    expect(sent.filter((s) => s.url.includes("resend"))).toHaveLength(1);
+    expect(ownerMails()).toHaveLength(1);
   });
 
   it("no alert is attempted when email is not configured", async () => {

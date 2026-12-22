@@ -174,7 +174,7 @@ describe("sign-in, sessions and lockout", () => {
     expect(await a.text()).toBe(await b.text());
   });
 
-  it("locks out after repeated failures (even for the right password), per account, with Retry-After", async () => {
+  it("locks out after repeated failures (even for the right password), per account and address, with Retry-After", async () => {
     for (let i = 0; i < 4; i++)
       expect((await attempt(OWNER.email, "wrong-wrong-wrong")).status).toBe(401);
     const fifth = await attempt(OWNER.email, "wrong-wrong-wrong");
@@ -185,8 +185,9 @@ describe("sign-in, sessions and lockout", () => {
     expect(locked.headers.get("content-type")).toContain("application/problem+json");
     expect(locked.headers.get("set-cookie")).toBeNull();
 
-    // A different IP does not help: the lock is on the account, not the address.
-    expect((await attempt(OWNER.email, OWNER.password, "203.0.113.9")).status).toBe(429);
+    // The lock is per (account, address): a stranger who knows the owner's email cannot lock the
+    // owner out from the owner's own address.
+    expect((await attempt(OWNER.email, OWNER.password, "203.0.113.9")).status).toBe(200);
 
     // An unknown email is throttled in exactly the same way (no enumeration).
     for (let i = 0; i < 5; i++) await attempt("ghost@mail.test", "wrong-wrong-wrong");
@@ -199,6 +200,30 @@ describe("sign-in, sessions and lockout", () => {
       "SELECT count(*) AS n FROM login_throttle WHERE failures > 0 AND key IN (SELECT key FROM login_throttle)",
     ).first<{ n: number }>();
     expect(left?.n).toBe(1); // only the ghost entry remains
+  });
+
+  it("a stranger's failed guesses cannot lock the owner out from another address", async () => {
+    for (let i = 0; i < 12; i++) await attempt(OWNER.email, "wrong-wrong-wrong", "198.51.100.99");
+    expect((await attempt(OWNER.email, "wrong-wrong-wrong", "198.51.100.99")).status).toBe(429);
+    expect((await attempt(OWNER.email, OWNER.password, "203.0.113.5")).status).toBe(200);
+  });
+
+  it("second-factor codes have their own account-wide lock (6-digit codes must not be guessable)", async () => {
+    const verify = (ip: string) =>
+      call("/api/auth/two-factor/verify-totp", { json: { code: "000000" }, ip });
+    const seen: number[] = [];
+    for (let i = 0; i < 5; i++) seen.push((await verify("198.51.100.1")).status);
+    expect(seen.every((s) => s === 401 || s === 400)).toBe(true);
+    // Counted only when Better Auth answers 401; make sure the lock really engages for 401s.
+    await baseEnv.DB.prepare("DELETE FROM login_throttle").run();
+    const { totpThrottleKey, recordFailure } = await import("../src/lib/throttle");
+    const { drizzle, schema } = await import("@named-local/db");
+    const db = drizzle(baseEnv.DB, { schema });
+    const key = await totpThrottleKey();
+    for (let i = 0; i < 5; i++) await recordFailure(db, key, Date.now());
+    const locked = await verify("203.0.113.77"); // a different address does not help
+    expect(locked.status).toBe(429);
+    expect(Number(locked.headers.get("retry-after"))).toBeGreaterThan(0);
   });
 
   it("malformed or rejected requests (400/403) never count as failed passwords", async () => {

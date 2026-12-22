@@ -3,12 +3,7 @@ import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn("rounded-lg border border-border bg-card shadow-sm", className)}
-      {...props}
-    />
-  );
+  return <div className={cn("rounded-lg border border-border bg-card", className)} {...props} />;
 }
 
 export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
@@ -21,18 +16,24 @@ export function CardContent({ className, ...props }: HTMLAttributes<HTMLDivEleme
   return <div className={cn("p-4 pt-2", className)} {...props} />;
 }
 
-const badge = cva("inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium", {
-  variants: {
-    tone: {
-      neutral: "border-border bg-muted text-foreground",
-      primary: "border-transparent bg-accent text-primary",
-      success: "border-transparent bg-muted text-success",
-      warning: "border-transparent bg-muted text-warning",
-      danger: "border-transparent bg-muted text-destructive",
+const badge = cva(
+  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium",
+  {
+    variants: {
+      tone: {
+        neutral: "border-border bg-muted text-foreground",
+        primary: "border-transparent bg-accent text-primary",
+        success:
+          "border-transparent bg-[color-mix(in_srgb,var(--success)_12%,var(--card))] text-success",
+        warning:
+          "border-transparent bg-[color-mix(in_srgb,var(--warning)_13%,var(--card))] text-warning",
+        danger:
+          "border-transparent bg-[color-mix(in_srgb,var(--destructive)_11%,var(--card))] text-destructive",
+      },
     },
+    defaultVariants: { tone: "neutral" },
   },
-  defaultVariants: { tone: "neutral" },
-});
+);
 export function Badge({
   className,
   tone,
@@ -77,7 +78,7 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-border p-8 text-center">
+    <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-border bg-card/50 p-10 text-center">
       <p className="text-base font-semibold">{title}</p>
       {children ? <p className="max-w-md text-sm text-muted-foreground">{children}</p> : null}
       {action}

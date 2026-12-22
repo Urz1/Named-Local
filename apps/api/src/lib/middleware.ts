@@ -3,15 +3,38 @@ import type { Context, MiddlewareHandler } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { routePath } from "hono/route";
 import type { AppEnv, RateLimiter } from "../env";
+import { timingSafeEqual } from "./crypto";
 import { log } from "./log";
 import { ApiProblem } from "./problem";
 
 export const KiB = 1024;
 export const MiB = 1024 * KiB;
 
-/** The only client IP we trust: set by Cloudflare's edge, not spoofable by the caller. */
+const IP_SHAPE = /^[0-9a-fA-F:.]{3,45}$/;
+
+/**
+ * The client IP we rate-limit on. Normally the one Cloudflare's edge sets (`cf-connecting-ip`, not
+ * spoofable by the caller). One exception: our own website server calls this API on behalf of a
+ * visitor (the client report page), and from the API's side every such call comes from the same
+ * place. If that call proves it is our website, by sending `WEB_SHARED_SECRET` in `x-nl-web-secret`,
+ * the address it forwards in `x-nl-client-ip` is used instead. Without the secret the header is
+ * ignored, so nobody else can choose their own bucket.
+ */
 export function clientIp(c: Context<AppEnv>): string {
-  return c.req.header("cf-connecting-ip") ?? "no-ip";
+  const edge = c.req.header("cf-connecting-ip") ?? "no-ip";
+  const secret = c.env.WEB_SHARED_SECRET;
+  const presented = c.req.header("x-nl-web-secret");
+  const forwarded = c.req.header("x-nl-client-ip");
+  if (
+    secret &&
+    secret.length >= 16 &&
+    presented &&
+    forwarded &&
+    IP_SHAPE.test(forwarded) &&
+    timingSafeEqual(secret, presented)
+  )
+    return forwarded;
+  return edge;
 }
 
 /** Fresh request id per request. An inbound id is NOT trusted (log forging); cf-ray is logged beside it. */
@@ -40,7 +63,9 @@ function observedD1(db: D1Database, onQuery: (sql: string) => void): D1Database 
 }
 
 export const database: MiddlewareHandler<AppEnv> = async (c, next) => {
-  const d1 = queryHooks.onQuery ? observedD1(c.env.DB, queryHooks.onQuery) : c.env.DB;
+  // Never in production: a hook set by mistake must not change how live requests reach the database.
+  const hook = c.env.ENVIRONMENT === "production" ? undefined : queryHooks.onQuery;
+  const d1 = hook ? observedD1(c.env.DB, hook) : c.env.DB;
   c.set("db", drizzle(d1, { schema }));
   await next();
 };

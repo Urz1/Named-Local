@@ -4,7 +4,7 @@ import { FAQ } from "../data/faq";
 
 export const SITE_NAME = PRODUCT_NAME;
 export const DEFAULT_DESCRIPTION =
-  "For pool service companies: we check whether ChatGPT, Google AI, Gemini and Perplexity name you, fix what they read, and check again. Free check. One fixed price.";
+  "For local service businesses: we check whether ChatGPT, Google AI, Gemini and Perplexity name you, fix what they read, and check again. Free check. One fixed price.";
 
 /** Absolute URL for a site path. */
 export function abs(path: string): string {
@@ -18,7 +18,7 @@ export const organizationLd = () => ({
   name: SITE_NAME,
   url: abs("/"),
   description:
-    "A one-person service for pool service and repair companies: AI visibility checks, fixes and re-checks.",
+    "A one-person service for local service businesses: AI visibility checks, fixes and re-checks.",
   ...(ownerIsPlaceholder(owner.email) ? {} : { email: owner.email }),
 });
 
@@ -37,11 +37,11 @@ export const serviceLd = () => ({
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": abs("/#service"),
-  name: "AI visibility check and fix for pool companies",
+  name: "AI visibility check and fix for local businesses",
   serviceType: "AI visibility check, listing and website fixes, and re-checks",
   provider: { "@id": abs("/#org") },
   description:
-    "Check whether AI tools name a pool business, fix the information they read, and re-check on day 14 and day 30. No guarantee of any mention, ranking or number of customers.",
+    "Check whether AI tools name a local business, fix the information they read, and re-check on day 14 and day 30. No guarantee of any mention, ranking or number of customers.",
   offers: [
     offer("Free AI Check", 0),
     offer(PLANS.fix.label, PLANS.fix.priceCents),

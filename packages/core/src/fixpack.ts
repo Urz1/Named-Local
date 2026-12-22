@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { QUESTIONS } from "./constants";
 import { factOr, hasPlaceholders } from "./placeholders";
+import { TRADES, tradePack } from "./trades";
 
 /** Facts the owner confirms with the client. Empty means unconfirmed -> visible placeholder. */
 export const FACT_KEYS = [
@@ -35,21 +35,14 @@ export const FACT_LABEL: Record<FactKey, string> = {
 export type FixPackFacts = Partial<Record<FactKey, string | null | undefined>>;
 
 /** Services the owner may confirm. Only confirmed services are claimed in the copy. */
-export const SERVICE_OPTIONS = [
-  { key: "cleaning", label: "Weekly pool cleaning and maintenance" },
-  { key: "repair", label: "Pool repair" },
-  { key: "pump", label: "Pool pump repair and replacement" },
-  { key: "heater", label: "Pool heater replacement" },
-  { key: "tile_plaster", label: "Pool tile and plaster repair" },
-  { key: "opening_closing", label: "Pool opening and closing" },
-  { key: "green_pool", label: "Green pool cleanup" },
-  { key: "weekend", label: "Weekend service" },
-] as const;
-export type ServiceKey = (typeof SERVICE_OPTIONS)[number]["key"];
+export const SERVICE_OPTIONS = TRADES.pool.services;
+export type ServiceKey = string;
 
 export interface FixPackInput {
   facts: FixPackFacts;
   services: readonly ServiceKey[];
+  /** Trade pack key. Defaults to pool. */
+  trade?: string | null;
 }
 
 export interface FaqItem {
@@ -72,22 +65,6 @@ export interface FixPack {
   plan: PlanStep[];
 }
 
-const label = (k: ServiceKey) => SERVICE_OPTIONS.find((s) => s.key === k)?.label ?? k;
-
-/** Which confirmed service answers each of the 10 questions (index = question number - 1). */
-const QUESTION_SERVICE: readonly (ServiceKey | null)[] = [
-  null,
-  "repair",
-  "weekend",
-  "pump",
-  null,
-  "opening_closing",
-  "heater",
-  "cleaning",
-  "tile_plaster",
-  "green_pool",
-];
-
 function fact(f: FixPackFacts, k: FactKey): string {
   return factOr(f[k], FACT_LABEL[k]);
 }
@@ -98,25 +75,27 @@ export function generateFixPack(input: FixPackInput): FixPack {
   const city = fact(f, "city");
   const phone = fact(f, "phone");
   const have = new Set(input.services);
-  const serviceLabels = SERVICE_OPTIONS.filter((s) => have.has(s.key)).map((s) => s.label);
+  const pack = tradePack(input.trade);
+  const label = (k: ServiceKey) => pack.services.find((s) => s.key === k)?.label ?? k;
+  const serviceLabels = pack.services.filter((s) => have.has(s.key)).map((s) => s.label);
 
   const serviceSentence =
     serviceLabels.length > 0
       ? `Services: ${serviceLabels.map((s) => s.toLowerCase()).join("; ")}.`
       : "Services: [Confirmed services].";
   const gbpDescription = [
-    `${biz} is a pool service company in ${city}, serving ${fact(f, "serviceArea")}.`,
+    `${biz} is a ${pack.businessKind} in ${city}, serving ${fact(f, "serviceArea")}.`,
     serviceSentence,
     `${fact(f, "yearsInBusiness")} in business. ${fact(f, "licence")}.`,
     `Open ${fact(f, "hours")}. Call ${phone} or visit ${fact(f, "website")}.`,
   ].join(" ");
 
-  const faq: FaqItem[] = QUESTIONS.map((question, i) => {
-    const svc = QUESTION_SERVICE[i] ?? null;
+  const faq: FaqItem[] = pack.questions.map((question, i) => {
+    const svc = pack.questionService[i] ?? null;
     const q = question.replace("{city}", city);
     let a: string;
     if (svc === null) {
-      a = `${biz} is a pool service company in ${city}. [Add one or two verifiable facts for this answer]. Call ${phone}.`;
+      a = `${biz} is a ${pack.businessKind} in ${city}. [Add one or two verifiable facts for this answer]. Call ${phone}.`;
     } else if (have.has(svc)) {
       a = `Yes. ${biz} offers ${label(svc).toLowerCase()} in ${city}. Prices start from ${fact(f, "priceFrom")}. Call ${phone}.`;
     } else {
@@ -206,7 +185,7 @@ export function generateFixPack(input: FixPackInput): FixPack {
 
 /** Plain-text rendering of the 30-day plan (for copy). */
 export function planToText(plan: readonly PlanStep[]): string {
-  return plan.map((p) => `${p.step}. ${p.when} — ${p.title}: ${p.detail}`).join("\n");
+  return plan.map((p) => `${p.step}. ${p.when}, ${p.title}: ${p.detail}`).join("\n");
 }
 
 export function faqToText(faq: readonly FaqItem[]): string {

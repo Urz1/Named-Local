@@ -1,8 +1,8 @@
-/* Named Local design tokens. One source for the public site and the OG image generator. */
+/* WhenAIAsks design tokens. One source for the public site and the OG image generator. */
 :root {
   /* Colour: warm sand paper, deep pool teal, tile blue, sun. Contrast pairs are noted. */
-  --nl-sand-50: #fbf8f2;
-  --nl-sand-100: #f4eee3; /* page background */
+  --nl-sand-50: #fcfaf5;
+  --nl-sand-100: #f6f1e7; /* page background */
   --nl-sand-200: #e8dfce;
   --nl-sand-300: #d6c9b1; /* borders */
   --nl-ink-900: #11262d; /* text on sand: 13.6:1 */
@@ -27,7 +27,7 @@
 
   /* Type */
   --nl-font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --nl-font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --nl-font-display: "Archivo Variable", "Arial Narrow", system-ui, sans-serif;
   --nl-text-sm: 0.9375rem;
   --nl-text-base: 1.0625rem;
   --nl-text-lg: 1.25rem;
@@ -44,9 +44,20 @@
   --nl-space-7: 3rem;
   --nl-space-8: 4.5rem;
 
-  --nl-radius-sm: 6px;
-  --nl-radius: 12px;
-  --nl-radius-lg: 20px;
+  --nl-radius-sm: 4px;
+  --nl-radius: 6px;
+  --nl-radius-lg: 8px;
+
+  /* Flat on purpose: separation comes from borders and spacing, not glow. */
+  --nl-shadow-xs: none;
+  --nl-shadow-sm: none;
+  --nl-shadow-md: none;
+  --nl-shadow-lg: none;
+  --nl-ring: 0 0 0 3px rgba(10, 77, 88, 0.25);
+  --nl-grad-teal: var(--nl-teal-800);
+  --nl-grad-sun: var(--nl-sun-400);
+  --nl-ease: ease-out;
+  --nl-dur: 120ms;
   --nl-measure: 68ch;
   --nl-page: 68rem;
 }

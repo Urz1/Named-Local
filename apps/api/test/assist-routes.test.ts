@@ -363,11 +363,56 @@ describe("end to end: queue -> review -> apply", () => {
       depsFor(baseEnv, fn),
     );
     const detail = await body<any>(await get(`/api/admin/assist/runs/${q.sent[0]?.runId}`));
-    expect(detail.question).toBe("Who is the best pool service company in Phoenix?");
+    expect(detail.question).toBe("Who is the best local service provider in Phoenix?");
     expect(detail.rawAnswer).toContain("Blue Wave Pools LLC");
     expect(detail.modelVersion).toBe("fixture-model-2026-01-01");
     expect(JSON.stringify(detail)).not.toMatch(/sk-test|Bearer/);
     expect((await get("/api/admin/assist/runs/99999")).status).toBe(404);
+  });
+
+  it("a crash after the budget was reserved is recovered: retried while attempts remain, failed and freed on the last", async () => {
+    const id = await newLead();
+    await liveOn();
+    const q = fakeQueue();
+    await send(`/api/admin/leads/${id}/assist/jobs`, { dryRun: false }, "POST", configured(q));
+    const rid = q.sent[0]?.runId;
+    const crashing = () => {
+      const { fn } = replayFetch(standardRoute("named"));
+      let n = 0;
+      // The 2nd clock read happens after the paid calls, outside any provider error handling.
+      return depsFor(baseEnv, fn, () => {
+        if (++n === 2) throw new Error("simulated crash after reservation");
+        return Date.UTC(2026, 0, 15, 13);
+      });
+    };
+    const events: string[] = [];
+    const msg = (attempts: number) =>
+      ({
+        messages: [
+          {
+            body: q.sent[0],
+            attempts,
+            ack: () => void events.push("ack"),
+            retry: () => void events.push("retry"),
+          },
+        ],
+      }) as never;
+
+    await handleAssistQueue(msg(1), { ...baseEnv, ...ASSIST_ENV }, crashing());
+    expect(events).toEqual(["retry"]);
+    let run = await body<any>(await get(`/api/admin/assist/runs/${rid}`));
+    expect(run.status).toBe("pending"); // reservation released, so the retry can run
+
+    await handleAssistQueue(msg(3), { ...baseEnv, ...ASSIST_ENV }, crashing());
+    expect(events).toEqual(["retry", "ack"]);
+    run = await body<any>(await get(`/api/admin/assist/runs/${rid}`));
+    expect(run.status).toBe("error");
+    const open = await baseEnv.DB.prepare(
+      "SELECT count(*) AS n FROM assist_runs WHERE id = ? AND status IN ('pending','running')",
+    )
+      .bind(rid)
+      .first<{ n: number }>();
+    expect(open?.n).toBe(0);
   });
 
   it("an ambiguous answer needs an explicit yes/no (409 otherwise), and can teach the alias", async () => {

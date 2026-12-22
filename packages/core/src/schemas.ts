@@ -15,6 +15,7 @@ import {
 } from "./constants";
 import { isIsoDate } from "./dates";
 import { REPORT_TOKEN_LOOKUP_RE } from "./token";
+import { TRADE_KEYS } from "./trades";
 
 // ---------- primitives ----------
 
@@ -26,6 +27,8 @@ const optText = (max: number) =>
     .max(max)
     .nullish()
     .transform((v) => (v ? v : null));
+
+export const tradeSchema = z.enum(TRADE_KEYS);
 
 export const isoDateSchema = z.string().refine(isIsoDate, "Expected a date as YYYY-MM-DD");
 export const epochMsSchema = z.number().int().nonnegative();
@@ -64,6 +67,39 @@ const blankToNull = <T extends z.ZodType>(s: T) =>
 
 // ---------- API inputs ----------
 
+const attrText = (n: number) =>
+  z
+    .string()
+    .trim()
+    .max(n)
+    .transform((v) => (v === "" ? null : v.toLowerCase()))
+    .nullish()
+    .transform((v) => v ?? null);
+
+/** First-touch campaign attribution the public site captures from the landing URL. All optional. */
+export const attributionSchema = z
+  .object({
+    utmSource: attrText(60),
+    utmMedium: attrText(60),
+    utmCampaign: attrText(100),
+    utmContent: attrText(100),
+    utmTerm: attrText(100),
+    clickIdKind: z
+      .enum(["gclid", "fbclid", "msclkid", "ttclid"])
+      .nullish()
+      .transform((v) => v ?? null),
+    landingPath: z
+      .string()
+      .trim()
+      .max(200)
+      .nullish()
+      .transform((v) => v ?? null),
+    referrerHost: attrText(120),
+  })
+  .partial()
+  .optional();
+export type Attribution = NonNullable<z.infer<typeof attributionSchema>>;
+
 /** Public lead form. `_hp` is the honeypot; the API drops the submission silently if it is set. */
 export const publicLeadInputSchema = z
   .object({
@@ -73,7 +109,10 @@ export const publicLeadInputSchema = z
     phone: blankToNull(phoneSchema),
     website: blankToNull(websiteSchema),
     city: optText(100),
+    trade: tradeSchema.default("general"),
     note: optText(1000),
+    attribution: attributionSchema,
+    marketingOptOut: z.boolean().optional(),
     _hp: z.string().max(200).optional(),
     turnstileToken: z.string().max(2048).optional(),
   })
@@ -104,6 +143,7 @@ export const publicLeadFormSchema = z.object({
   business: businessSchema,
   contact: z.string().trim().max(120),
   city: z.string().trim().min(2, "Add your city.").max(100),
+  trade: tradeSchema,
   email: z.string().trim().min(1, "Add your email so I can send the check.").pipe(emailSchema),
   phone: blankOr(phoneSchema),
   website: blankOr(websiteSchema),
@@ -118,6 +158,7 @@ export const adminLeadCreateSchema = z.object({
   phone: blankToNull(phoneSchema),
   website: blankToNull(websiteSchema),
   city: optText(100),
+  trade: tradeSchema.optional(),
   rating: z
     .number()
     .min(0)
@@ -144,6 +185,7 @@ export const adminLeadPatchSchema = z
     phone: blankToNull(phoneSchema),
     website: blankToNull(websiteSchema),
     city: optText(100),
+    trade: tradeSchema,
     notes: optText(4000),
     rating: z.number().min(0).max(5).nullable(),
     reviews: z.number().int().min(0).max(100_000).nullable(),
@@ -225,6 +267,7 @@ export const leadSchema = z.object({
   phone: z.string().nullable(),
   website: z.string().nullable(),
   city: z.string().nullable(),
+  trade: tradeSchema,
   rating: z.number().nullable(),
   reviews: z.number().int().nullable(),
   source: z.string(),

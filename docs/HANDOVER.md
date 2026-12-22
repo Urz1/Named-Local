@@ -26,6 +26,7 @@ This is a planning budget. **No full check has been timed on real tools**; time 
 |---|---|---|
 | `BETTER_AUTH_SECRET` | Worker secret, per env | Signs sessions. Unset or short → admin returns 503 |
 | `TURNSTILE_SECRET` | Worker secret | Verifies the public form. Unset → form returns 503 |
+| `WEB_SHARED_SECRET` | Secret on BOTH the API and the website Worker (same value, 16+ chars) | Lets the report page forward the visitor's IP for rate limiting |
 | `PUBLIC_TURNSTILE_SITE_KEY` | Web build variable (public by design) | Widget on the form |
 | `RESEND_API_KEY`, `EMAIL_FROM`, `OWNER_ALERT_EMAIL` | Worker secrets | Email |
 | `SENTRY_DSN` | Worker secret / web build variable | Error reports |
