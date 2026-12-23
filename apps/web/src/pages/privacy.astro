@@ -27,7 +27,7 @@ const tags = Boolean(ga4Id || googleAdsId || metaPixelId);
   <h2>Analytics</h2>
   {plausibleDomain
     ? <p>This site uses Plausible, a cookieless analytics service. It counts visits and form submissions without personal data and without cookies. It does not follow you across sites.</p>
-    : <p>This site currently runs no analytics or advertising scripts. If that changes, this notice and the <a href="/cookies/">cookie notice</a> will change first.</p>}
+    : <p>This site uses Cloudflare Web Analytics, a privacy-friendly service that counts visits, which pages are read and which site sent the visitor. It sets no cookies, does not follow you across sites and does not build a profile of you. It does see standard technical details such as your approximate country, browser and device type. The site runs no advertising scripts. If that changes, this notice and the <a href="/cookies/">cookie notice</a> will change first.</p>}
 
   {tags && (
     <>

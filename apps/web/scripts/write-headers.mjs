@@ -26,15 +26,18 @@ const adImg = [
     "https://www.googletagmanager.com https://*.google-analytics.com https://*.doubleclick.net https://www.google.com",
   meta && "https://www.facebook.com",
 ];
+// Cloudflare Web Analytics: cookieless, injected by Cloudflare itself (a dashboard toggle), so its origins are always allowed.
+const cfAnalytics = "https://static.cloudflareinsights.com";
+const cfBeacon = "https://cloudflareinsights.com";
 const sp = (...a) => a.filter(Boolean).join(" ");
 
 const csp = [
   "default-src 'self'",
-  `script-src ${sp("'self'", "'unsafe-inline'", "https://challenges.cloudflare.com", plausible, ...adScripts)}`,
+  `script-src ${sp("'self'", "'unsafe-inline'", "https://challenges.cloudflare.com", cfAnalytics, plausible, ...adScripts)}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src ${sp("'self'", "data:", ...adImg)}`,
   "font-src 'self'",
-  `connect-src ${sp("'self'", api, plausible, ...adConnect)}`,
+  `connect-src ${sp("'self'", api, cfBeacon, plausible, ...adConnect)}`,
   "frame-src https://challenges.cloudflare.com",
   "base-uri 'self'",
   "form-action 'self'",

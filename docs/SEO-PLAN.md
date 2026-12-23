@@ -2,6 +2,8 @@
 
 Written 2026-12-23. Goal: whenaiasks.com passes its own check first. We only sell the Fix after the site itself is found by search, named by AI tools, and able to show the before and after numbers.
 
+Companion docs: [GEO-PLAYBOOK.md](GEO-PLAYBOOK.md) (AI-search techniques ranked by evidence) and [ENTITY-FACTS.md](ENTITY-FACTS.md) (the one approved description for every profile).
+
 ## 1. Where we are (audited live, 2026-12-23)
 
 **Already good (do not redo)**
