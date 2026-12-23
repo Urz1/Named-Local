@@ -48,6 +48,16 @@ const isDemo = PROOF.length === 0;
     </div>
   </section>
 
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      {[0, 1].map(() => (
+        <>
+          <span>Plumbers</span><span>Roofers</span><span>HVAC</span><span>Dentists</span><span>Electricians</span><span>Cleaners</span><span>Landscapers</span><span>Pool crews</span>
+        </>
+      ))}
+    </div>
+  </div>
+
   <Assembly />
 
   <section class="chapter" aria-labelledby="read-h">
@@ -59,12 +69,17 @@ const isDemo = PROOF.length === 0;
         reviews, the listings on other sites, and the words on the business's own website. The three it named have those
         in order. Most businesses do not.
       </p>
-      <p>
-        More people ask this way every month. In a 2026 survey, 52% of US consumers said they used an AI tool to research
-        a local business in the past 30 days. A year earlier it was about 9%.<Cite id="soci" n={n("soci")} />
-        A separate study found that 64% of businesses in the Google Maps top 20 were not named by any AI tool.<Cite id="localfalcon" n={n("localfalcon")} />
-        Those are US figures. I would not promise you the same numbers.
-      </p>
+      <div class="bignums">
+        <div class="bignum bignum--dark">
+          <p class="bignum__n" data-count="52">52%</p>
+          <p>of US consumers used an AI tool to research a local business in the past 30 days. A year earlier it was about 9%.<Cite id="soci" n={n("soci")} /></p>
+        </div>
+        <div class="bignum bignum--sun">
+          <p class="bignum__n" data-count="64">64%</p>
+          <p>of businesses in the Google Maps top 20 were not named by any AI tool.<Cite id="localfalcon" n={n("localfalcon")} /></p>
+        </div>
+      </div>
+      <p class="small">Those are US figures. I would not promise you the same numbers.</p>
       <Footnotes ids={stats} />
     </div>
     <aside class="chapter__aside">
@@ -78,20 +93,20 @@ const isDemo = PROOF.length === 0;
     <div class="chapter__body">
       <h2 id="how-h">What happens after you ask</h2>
       <ol class="timeline">
-        <li>
-          <h3>Day 0, the free check</h3>
+        <li data-day="Day 0">
+          <h3>The free check</h3>
           <p>I ask ChatGPT, Google AI and Gemini five real customer questions in your city. You get screenshots of every answer and who was named. No cost.</p>
         </li>
-        <li>
-          <h3>Days 1 to 10, the fixes</h3>
+        <li data-day="Days 1 to 10">
+          <h3>The fixes</h3>
           <p>Google Business Profile cleanup, matching listings, clear service text and an FAQ on your site, review requests, and a check that AI tools can read the site.</p>
         </li>
-        <li>
-          <h3>Day 14, the first re-check</h3>
+        <li data-day="Day 14">
+          <h3>The first re-check</h3>
           <p>The same questions, the same tools. A table of what moved and what did not.</p>
         </li>
-        <li>
-          <h3>Day 30, asked again</h3>
+        <li data-day="Day 30">
+          <h3>Asked again</h3>
           <p>One more round, and the before and after side by side. If AI still does not name you, the report says so plainly.</p>
         </li>
       </ol>
@@ -254,6 +269,23 @@ const isDemo = PROOF.length === 0;
         t.classList.add("reveal");
         io.observe(t);
       }
+    }
+    for (const el of document.querySelectorAll<HTMLElement>("[data-count]")) {
+      const end = Number(el.dataset.count);
+      if (calm || !("IntersectionObserver" in window)) continue;
+      el.textContent = "0%";
+      const io2 = new IntersectionObserver((entries) => {
+        if (!entries[0]?.isIntersecting) return;
+        io2.disconnect();
+        const t0 = performance.now();
+        const tick = (t: number) => {
+          const k = Math.min(1, (t - t0) / 1100);
+          el.textContent = `${Math.round(end * (1 - (1 - k) ** 3))}%`;
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+      io2.observe(el);
     }
     const dock = document.querySelector<HTMLElement>("[data-dock]");
     const hero = document.querySelector<HTMLElement>(".story-hero");
