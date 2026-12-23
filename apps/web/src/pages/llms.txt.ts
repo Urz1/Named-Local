@@ -8,7 +8,7 @@ export async function GET() {
   const guides = (await getCollection("guides")).sort((a, b) => a.data.order - b.data.order);
   const body = `# ${PRODUCT_NAME}
 
-> ${PRODUCT_NAME} is a one-person service for local service businesses. It checks whether AI tools (ChatGPT, Google AI, Gemini, Perplexity) name a business when a customer asks for a local provider, fixes the information those tools read, and checks again on day 14 and day 30.
+> ${PRODUCT_NAME} is a one-person service for US local service businesses. It checks whether AI tools (ChatGPT, Google AI, Gemini, Perplexity) name a business when a customer asks for a local provider, fixes the information those tools read, and checks again on day 14 and day 30.
 
 ## What it does
 - Free AI check: 5 customer questions across ChatGPT, Google AI and Gemini, screenshots sent to the owner within 1 business day.

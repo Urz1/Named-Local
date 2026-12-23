@@ -18,6 +18,11 @@ WhenAIAsks checks whether ChatGPT, Google AI, Gemini and Perplexity name your lo
 **Short description (about 50 words)**
 WhenAIAsks is a one-person service for local service businesses. It asks AI tools the questions your customers ask, shows who they name, fixes the Google Business Profile, listings, website text and reviews they read, then checks again on day 14 and day 30. Free check. Fixed price. No guarantee of a mention.
 
+**Paste-ready text for the ChatGPT Business Hub "tell us what else customers should know" box (and any "about" box)**
+WhenAIAsks helps US local service businesses find out whether AI tools like ChatGPT, Gemini and Perplexity name them when customers ask. I ask the questions customers ask, record what each tool says, and send you the screenshots with clear next steps. The first check is free. Run by Sadam Husen Ali, a software developer working by email from Addis Ababa, Ethiopia.
+
+(No rankings or guarantees are promised, on purpose. If you change this text, change it here first.)
+
 **Prices to state (keep identical to the site)**
 Free AI check $0. AI Visibility Fix $349 once per location ($249 launch price for the first five). Fix + Watch $549 once, then $149/month.
 

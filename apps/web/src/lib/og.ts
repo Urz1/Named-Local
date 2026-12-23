@@ -83,7 +83,7 @@ export async function renderOg(title: string, kicker: string): Promise<Uint8Arra
       el(
         "div",
         { display: "flex", fontFamily: "Inter", fontSize: 28, color: colors.ink600 },
-        "AI visibility checks for local service businesses",
+        "AI visibility checks for US local service businesses",
       ),
     ],
   );

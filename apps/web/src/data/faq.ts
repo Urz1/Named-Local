@@ -44,7 +44,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Which businesses is this for?",
-    a: "Local service businesses where one new customer is worth hundreds of dollars or more: plumbers, roofers, HVAC, pool service, dentists and similar. I tailor the questions, directories and competitors to your trade and city.",
+    a: "US local service businesses where one new customer is worth hundreds of dollars or more: plumbers, roofers, HVAC, pool service, dentists and similar. I tailor the questions, directories and competitors to your trade and city.",
   },
   {
     q: "How will you contact me, and what happens to my details?",

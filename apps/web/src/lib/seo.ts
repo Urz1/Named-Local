@@ -4,7 +4,7 @@ import { FAQ } from "../data/faq";
 
 export const SITE_NAME = PRODUCT_NAME;
 export const DEFAULT_DESCRIPTION =
-  "For local service businesses: we check whether ChatGPT, Google AI, Gemini and Perplexity name you, fix what they read, and check again. Free check. One fixed price.";
+  "For US local service businesses: we check whether ChatGPT, Google AI, Gemini and Perplexity name you, fix what they read, and check again. Free check. One fixed price.";
 
 /** Absolute URL for a site path. */
 export function abs(path: string): string {
@@ -18,7 +18,7 @@ export const organizationLd = () => ({
   name: SITE_NAME,
   url: abs("/"),
   description:
-    "A one-person service for local service businesses: AI visibility checks, fixes and re-checks.",
+    "A one-person service for US local service businesses: AI visibility checks, fixes and re-checks.",
   ...(ownerIsPlaceholder(owner.email) ? {} : { email: owner.email }),
   areaServed: { "@type": "Country", name: "United States" },
   knowsAbout: [
