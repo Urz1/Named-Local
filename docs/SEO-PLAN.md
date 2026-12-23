@@ -97,10 +97,32 @@ Targets are goals, not promises. If a metric stalls for 6 weeks, change the tact
 - Keep every claim sourced (`docs/business/CLAIMS.md`). Re-verify when figures update.
 - Keep `/report/` and `/lp/` out of the index (already done).
 
-## 5. Decisions needed from the owner
-1. **Order of trades and one starting city for the data pieces.** The site stays service-agnostic. The order only decides which trade gets the first guide set and data piece, because we cannot write five well at once. Recommendation: pick the trade where you can reach owners fastest; the guides for the other four follow in the order you choose. Pool is already written, so it ships first at no extra cost.
-2. **Public identity:** are you happy to be named and visible (photo, LinkedIn)? Named, real people are cited far more than anonymous sites. Recommendation: yes.
-3. **Time per week** you can give to posting and outreach. The plan assumes about 5 hours.
+## 5. Defaults chosen (change any of them by saying so)
+1. **Trade order for guide sets:** pool (done), then plumbing, roofing, HVAC, dental, then a general "any local service" set. Same order as the form.
+2. **Starting city for the first data piece:** Phoenix (the market notes already exist in `docs/business/files/09-phoenix-demand.md`). The site itself stays city-neutral; cities appear only in data pieces.
+3. **Identity:** real name, LinkedIn and photo on About. Named people are cited far more than anonymous sites.
+4. **Time:** about 5 hours a week from the owner for accounts, profiles and outreach; Claude does the building and drafting.
+
+## 5a. Keyword targets and how to test them
+The test is: search a keyword *without our name* and see whether we appear in the top 3. That is the right test, and it is hard, so we aim at the keywords we can win first and work up.
+
+| Tier | Example searches | Chance of top 3 | When to expect it |
+|---|---|---|---|
+| A. Very specific questions | "does ChatGPT recommend my plumbing business", "how to claim your business in ChatGPT", "why doesn't ChatGPT mention my roofing company" | Realistic: few sites answer these well | months 2 to 4 |
+| B. Service + audience | "AI visibility check for local service businesses", "AI search audit for plumbers" | Possible with strong pages and a few links | months 3 to 6 |
+| C. Broad | "AI visibility", "AI SEO", "GEO services" | Very unlikely; large agencies and tools own these | not a target for now |
+
+Rules:
+- Each target phrase gets one page that answers it in the first two sentences, with the phrase in the title, the headline and the URL.
+- We validate real search demand with Search Console data once it exists (what people actually type), and drop phrases nobody searches.
+- We do not promise a position for any phrase on the site or to clients.
+
+**Your test protocol (so results are comparable)**
+1. Use a private/incognito window, logged out, with a US location or a US VPN if you are testing for US customers.
+2. Search the exact phrase; check the first two pages and the AI answer box; note the date.
+3. Record: phrase, tool (Google, Bing, ChatGPT, Gemini, Perplexity), whether we appear, our position or "mentioned/not mentioned", and who appears instead. Keep a screenshot.
+4. Repeat monthly with the same phrases. Do not judge on one day; results vary by place, device and time.
+5. Searches that include our name are a different test (brand search). Count them separately.
 
 ## 6. First 10 actions (in order)
 1. Verify Search Console and Bing Webmaster; submit the sitemap. (owner)
