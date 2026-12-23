@@ -8,6 +8,9 @@ async function openHome(page: Page) {
   await page.locator("astro-island[client]:not([ssr])").waitFor({ state: "attached" });
 }
 
+/** The home page also has a small demo with its own "City" field, so scope to the real form. */
+const leadForm = (page: Page) => page.getByRole("form", { name: "Free AI check request" });
+
 const apiDir = join(import.meta.dirname, "..", "..", "api");
 const state = join(import.meta.dirname, ".state");
 
@@ -39,12 +42,18 @@ test("free-check form: submit end to end and the lead appears in the database", 
   const email = `e2e-${Date.now()}@namedlocal.test`;
   await openHome(page);
 
-  await page.getByLabel(/Business name/).fill("Blue Ridge Pool Care");
-  await page.getByLabel(/^City/).fill("Phoenix");
-  await page.getByLabel(/^Email/).fill(email);
-  await page.getByLabel("Your name").fill("Dana Reyes");
-  await page.getByLabel("Phone").fill("602 555 0142");
-  await page.getByLabel(/Website/).fill("blueridgepools.example");
+  await leadForm(page)
+    .getByLabel(/Business name/)
+    .fill("Blue Ridge Pool Care");
+  await leadForm(page).getByLabel(/^City/).fill("Phoenix");
+  await leadForm(page)
+    .getByLabel(/^Email/)
+    .fill(email);
+  await leadForm(page).getByLabel("Your name").fill("Dana Reyes");
+  await leadForm(page).getByLabel("Phone").fill("602 555 0142");
+  await leadForm(page)
+    .getByLabel(/Website/)
+    .fill("blueridgepools.example");
 
   // Turnstile loads on first interaction; its always-pass test key issues a token on its own.
   await expect(page.getByText("Spam check passed.")).toBeVisible();
@@ -98,7 +107,9 @@ test("free-check form: bad input shows accessible errors and sends nothing", asy
     if (r.url().endsWith("/api/leads") && r.method() === "POST") posted = true;
   });
   await openHome(page);
-  await page.getByLabel(/^Email/).fill("not-an-email");
+  await leadForm(page)
+    .getByLabel(/^Email/)
+    .fill("not-an-email");
   await page.getByRole("button", { name: "Send me the free AI check" }).click();
 
   const summary = page.getByRole("alert").filter({ hasText: "Please fix" });
@@ -107,7 +118,7 @@ test("free-check form: bad input shows accessible errors and sends nothing", asy
   await expect(summary).toContainText("Business name is required.");
   await expect(summary).toContainText("Add your city.");
   await expect(summary).toContainText("That email looks wrong.");
-  await expect(page.getByLabel(/^Email/)).toHaveAttribute("aria-invalid", "true");
+  await expect(leadForm(page).getByLabel(/^Email/)).toHaveAttribute("aria-invalid", "true");
   await expect(page.locator("#f_email_err")).toHaveText("That email looks wrong.");
   expect(posted).toBe(false);
 });
@@ -115,9 +126,13 @@ test("free-check form: bad input shows accessible errors and sends nothing", asy
 test("free-check form: a filled honeypot is dropped without a trace", async ({ page }) => {
   const email = `bot-${Date.now()}@namedlocal.test`;
   await openHome(page);
-  await page.getByLabel(/Business name/).fill("Bot Pools");
-  await page.getByLabel(/^City/).fill("Phoenix");
-  await page.getByLabel(/^Email/).fill(email);
+  await leadForm(page)
+    .getByLabel(/Business name/)
+    .fill("Bot Pools");
+  await leadForm(page).getByLabel(/^City/).fill("Phoenix");
+  await leadForm(page)
+    .getByLabel(/^Email/)
+    .fill(email);
   // A bot fills every input it finds, including the one humans never see.
   await page.locator("#f__hp").fill("http://spam.example", { force: true });
   await expect(page.getByText("Spam check passed.")).toBeVisible();

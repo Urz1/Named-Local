@@ -248,7 +248,7 @@ export default function LeadForm({ apiUrl, turnstileSiteKey }: Props) {
 
   if (phase === "done") {
     return (
-      <div className="form-card">
+      <div className="form-card" style={lockedHeight ? { minHeight: lockedHeight } : undefined}>
         <div className="success" role="status" data-testid="lead-success" ref={successRef}>
           <h3>Got it. Your request is in.</h3>
           <p>

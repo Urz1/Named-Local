@@ -66,6 +66,9 @@ test("fix pack: copy stays off until every placeholder is filled and the JSON-LD
 }) => {
   await signIn(page);
   await addLead(page, { business: "Fix Pack Pools" });
+  // New leads default to "other local service"; the pool service list below belongs to the pool trade.
+  await page.getByLabel("Kind of business").selectOption("pool");
+  await expect(page.getByText("Saved", { exact: false }).first()).toBeVisible();
   await page.getByRole("tab", { name: "Fix pack" }).click();
 
   const gbp = page
