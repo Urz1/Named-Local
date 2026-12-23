@@ -28,6 +28,9 @@ const isDemo = PROOF.length === 0;
   jsonLd={[serviceLd(), faqLd()]}
 >
   <section class="story-hero">
+    <div class="hero-photo" aria-hidden="true">
+      <img src="/img/hero-plumber.webp" alt="" width="1200" height="900" fetchpriority="high" decoding="async" />
+    </div>
     <div class="wrap story-hero__grid">
       <div class="story-hero__copy">
         <h1>Someone just asked an AI for a plumber. It named three. You were not one.</h1>
@@ -111,6 +114,14 @@ const isDemo = PROOF.length === 0;
       </div>
     </section>
   )}
+
+  <section class="craft" aria-labelledby="craft-h">
+    <img class="craft__img" src="/img/craft-tools.webp" alt="" width="1200" height="800" loading="lazy" decoding="async" />
+    <div class="wrap craft__copy">
+      <h2 id="craft-h">One person does the work.</h2>
+      <p>No agency layers and no account manager. I run the check, make the fixes, and ask the AI again.</p>
+    </div>
+  </section>
 
   <section class="section section--tint" id="price" aria-labelledby="price-h">
     <div class="wrap">
@@ -219,4 +230,50 @@ const isDemo = PROOF.length === 0;
       <LeadForm client:idle apiUrl={apiUrl} turnstileSiteKey={turnstileSiteKey} />
     </div>
   </section>
+
+  <a class="dock" href="#start" data-dock>Get the free check</a>
+  <script>
+    const root = document.documentElement;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const targets = document.querySelectorAll<HTMLElement>(
+      ".chapter__body, .chapter__aside, .timeline > *, .ledger > *, .faq-grid > *, .craft__copy",
+    );
+    if (!calm && "IntersectionObserver" in window) {
+      root.classList.add("has-reveal");
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries)
+            if (e.isIntersecting) {
+              e.target.classList.add("is-in");
+              io.unobserve(e.target);
+            }
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+      );
+      for (const t of targets) {
+        t.classList.add("reveal");
+        io.observe(t);
+      }
+    }
+    const dock = document.querySelector<HTMLElement>("[data-dock]");
+    const hero = document.querySelector<HTMLElement>(".story-hero");
+    const start = document.getElementById("start");
+    if (dock && hero && start && "IntersectionObserver" in window) {
+      let heroGone = false;
+      let startSeen = false;
+      const set = () => dock.classList.toggle("is-on", heroGone && !startSeen);
+      new IntersectionObserver((entries) => {
+        const e = entries[0];
+        if (!e) return;
+        heroGone = !e.isIntersecting;
+        set();
+      }).observe(hero);
+      new IntersectionObserver((entries) => {
+        const e = entries[0];
+        if (!e) return;
+        startSeen = e.isIntersecting;
+        set();
+      }).observe(start);
+    }
+  </script>
 </Base>
