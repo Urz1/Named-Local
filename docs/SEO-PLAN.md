@@ -147,6 +147,23 @@ Rules:
 4. Repeat monthly with the same phrases. Do not judge on one day; results vary by place, device and time.
 5. Searches that include our name are a different test (brand search). Count them separately.
 
+## 5b. First live test, 2026-12-23 (day of launch)
+Run with a web search tool (not Google's own results page, so confirm by hand in a private window). Site was deployed the same day.
+| Search | Result |
+|---|---|
+| "WhenAIAsks" | Not found; results were unrelated (iAsk.ai, Wikipedia pages). Site not indexed yet. |
+| "does ChatGPT recommend my plumbing business" | Not found. At least 9 vendor pages already answer it (pushleads, chatclick, pantora, aimention, mentioned-on, thepromptinsider, getvisus, competitorgap, recommendedpro). |
+| "how to claim your business in ChatGPT Business Hub" | Not found. OpenAI's own help article ranks first, followed by 9 agency guides and Forbes. |
+| "AI visibility check for local service businesses free" | Not found. BrightLocal, Lighthouse Local, 6Signal, Workbench SEO, Lead Local SEO, More Jobs Local, Pulse, Cheers all compete. |
+| "why doesn't ChatGPT mention my pool company" | Not found. 9 general "why ChatGPT doesn't mention my company" pages; none pool-specific. |
+| "AI visibility for local businesses" | Not found. BrightLocal, Localogy, Lighthouse Local, and many vendor guides. |
+
+**What this changes**
+- The market is crowded with vendors. My earlier estimate that Tier A questions were "few sites answer these" was wrong for the plumbing question. Treat Tier A as competitive too.
+- The "pool company" phrasing has no dedicated page, which is an opening: trade-specific and city-specific phrases are where we can win first.
+- We cannot out-rank BrightLocal or OpenAI on their own topics soon. We win by being specific (trade + city + a named question), by publishing original dated data nobody else has, and by being the only one that shows real before/after screenshots.
+- Next test: repeat this list at day 14, day 30, then monthly.
+
 ## 6. First 10 actions (in order)
 1. Verify Search Console and Bing Webmaster; submit the sitemap. (owner)
 2. Cloudflare: HTTPS redirect and www redirect. (owner)
