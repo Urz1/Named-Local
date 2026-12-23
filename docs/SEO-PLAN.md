@@ -1,0 +1,113 @@
+# SEO and AI visibility plan for whenaiasks.com
+
+Written 2026-12-23. Goal: whenaiasks.com passes its own check first. We only sell the Fix after the site itself is found by search, named by AI tools, and able to show the before and after numbers.
+
+## 1. Where we are (audited live, 2026-12-23)
+
+**Already good (do not redo)**
+- robots.txt allows everyone; GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot and Googlebot all get HTTP 200. Sitemap (12 URLs), `llms.txt` and RSS exist.
+- Home page has a unique title, description, canonical, Open Graph tags, and Organization, Service and FAQPage JSON-LD.
+- Claims on the site now cite sources; legal pages exist.
+
+**Gaps found**
+| # | Gap | Why it matters |
+|---|---|---|
+| 1 | No evidence the domain is indexed: searching for the brand and the domain returns nothing from the site | Nothing else works until Google and Bing know the site |
+| 2 | `http://` and `www.` both answer 200 instead of redirecting to `https://whenaiasks.com` | Duplicate versions split signals |
+| 3 | Only 12 URLs; 5 guides, all pool-only, while the home page is for every trade | Thin content and an unclear topic |
+| 4 | No named entity outside the site (no LinkedIn, Crunchbase, directories, sameAs links) | AI tools trust what several independent sources say |
+| 5 | No backlinks (new domain) | Biggest ranking and citation factor |
+| 6 | No measurement: Search Console, Bing Webmaster Tools and an AI mention log are not set up | Can't prove anything |
+| 7 | No published proof from our own site | The promise is unproven |
+| 8 | Cloudflare analytics script blocked by our content security policy | Console error; fix or remove |
+| 9 | Alt text: 2 home page images need a check | Accessibility and image search |
+
+## 2. Principles
+1. Prove it on ourselves first, with real numbers, before selling the same thing.
+2. Never invent results, rankings or testimonials. Every figure has a source or our own dated screenshots.
+3. Honest timeline: a new domain with no links usually takes 3 to 6 months to rank for anything competitive. We measure leading indicators, not promises.
+4. AI tools mostly repeat what several trusted pages say. So the job is not only our site; it is getting the same facts about us on other places.
+
+## 3. Phases
+
+### Phase 0: Foundation (days 1 to 7). Owner + Claude
+Owner (needs your accounts)
+- [ ] Verify the domain in Google Search Console and Bing Webmaster Tools (DNS method); submit `sitemap-index.xml`.
+- [ ] Turn on IndexNow via Bing Webmaster so new pages are pushed.
+- [ ] Cloudflare: "Always Use HTTPS" on, and a 301 from `www` to the apex.
+- [ ] Claim the business in ChatGPT Business Hub (free at launch). We tell clients to do it, so we do it first.
+- [ ] Create consistent profiles with the same name, one-line description, URL and email: LinkedIn (personal and company page), X, GitHub, Crunchbase, Product Hunt page (draft only).
+- [ ] A Google Business Profile needs a real storefront or service area in a place you serve. Ethiopia-based and serving the US, we likely do not qualify. Do not fake an address. Skip it and say so.
+
+Claude (code, committed after your approval)
+- [ ] Add `sameAs` links, a `Person` for the owner, `founder`, `areaServed` and `contactPoint` to the schema.
+- [ ] Fix or remove the blocked Cloudflare analytics script.
+- [ ] Alt text pass; Lighthouse run for speed, accessibility and SEO; fix anything under 90.
+- [ ] Add `lastmod` to the sitemap and visible "Updated" dates on guides.
+- [ ] Add an About section with real owner details (who, where, why) and what we test.
+
+Done when: Search Console shows the sitemap as read, with the home page and guides inspected as "indexed" or queued.
+
+### Phase 1: Dogfood. Run our own check on ourselves (weeks 1 to 3)
+This is the credibility asset.
+- [ ] Define 10 customer questions about *our* service (for example "who checks whether ChatGPT recommends my plumbing business?", "AI visibility service for local businesses") plus a few brand queries ("WhenAIAsks").
+- [ ] Run them: 4 tools × 3 runs, same method as the paid Fix. Store screenshots and the date. This is the **baseline** (expected to be near zero).
+- [ ] Publish the method as a page, "How we check", with the questions and the date. Transparent method is a citation magnet and answers the trust question.
+- [ ] Re-run on day 14 and day 30 and publish the before/after, whatever it shows. Honest results, including no change, are stronger than hidden ones.
+- Tools: our own admin has the assisted check; use it and keep the exports.
+
+### Phase 2: Content that earns citations (weeks 2 to 12)
+Decide the wedge first (see section 5). Then:
+- [ ] Rebuild the guides around one trade and one city to start. The home page says every trade but the guides are pool-only; the site must be consistent.
+- [ ] **Original data pieces** (the best link and AI-citation material): "We asked ChatGPT, Gemini and Perplexity who the best [trade] in [city] is. Here is who they named and why." Use real runs, dated, with screenshots and a method note. No business named negatively; describe patterns.
+- [ ] Answer-first pages for the exact questions owners type: "does ChatGPT recommend my business", "how to get my business named by ChatGPT", "how to claim your business in ChatGPT", "AI search vs Google Maps for contractors". Each: a direct answer in the first 2 sentences, a short numbered process, a sourced figure, an FAQ, a visible author and date.
+- [ ] One free tool or checklist (a 10-question DIY check sheet) as a lead magnet and link target.
+- [ ] Internal links: every guide links to the free check and to two sibling guides.
+- Cadence: 1 strong page per week beats 5 thin pages. Stop at what we can source honestly.
+
+### Phase 3: Authority and third-party mentions (weeks 3 to 16)
+AI tools pick up businesses named on several independent pages.
+- [ ] Submit to reputable AI-tool and startup directories (Product Hunt, BetaList-type lists, relevant "AI for local business" directories). Same name, description and URL everywhere.
+- [ ] Share the data pieces in honest communities where owners and marketers are (local-SEO forums, relevant subreddits, LinkedIn). Contribute first, link second, follow each community's rules.
+- [ ] Pitch journalists and newsletters with the original data (Connectively/Qwoted-type services for expert quotes).
+- [ ] Trade associations and local business groups in the chosen wedge: offer a free talk or a free check for members.
+- [ ] Guest posts only on real publications with real readers. No paid link schemes; they risk a penalty.
+- [ ] Every client who agrees in writing gives a short review plus a before/after, published with their permission.
+
+### Phase 4: Measure and iterate (monthly, from week 4)
+Monthly scorecard in `docs/SEO-SCORECARD.md` (to create):
+| Metric | Source | Target by month 3 | Target by month 6 |
+|---|---|---|---|
+| Pages indexed | Search Console | 12+ | 25+ |
+| Impressions / clicks | Search Console | any growth | steady weekly growth |
+| Branded searches ("WhenAIAsks") | Search Console | > 0 | growing |
+| Referring domains | Bing WMT / free backlink checker | 5 | 20 |
+| AI mention share on our 10 questions | our own check, 4 tools × 3 runs | first non-zero mention | named in a measurable share |
+| Free-check requests from organic | admin lead source | 1 to 3 | 5 to 10 |
+| Core Web Vitals / Lighthouse | Lighthouse | all green | all green |
+
+Targets are goals, not promises. If a metric stalls for 6 weeks, change the tactic, not the number.
+
+## 4. Risks and rules
+- A brand-new domain, a one-person business and a crowded topic mean slow progress. Plan for months.
+- Do not buy links, fake reviews, or AI-generated filler pages. Google can demote the site; it would also destroy the credibility we are selling.
+- Do not say "#1" or "ranked" anywhere until Search Console or a dated screenshot shows it.
+- Keep every claim sourced (`docs/business/CLAIMS.md`). Re-verify when figures update.
+- Keep `/report/` and `/lp/` out of the index (already done).
+
+## 5. Decisions needed from the owner
+1. **Wedge:** which trade and which city first? The docs already study pool service in Phoenix (`docs/business/files/09-phoenix-demand.md`); the guides are pool-only. Recommendation: stay with pool service + Phoenix for content and outreach, and keep the home page general.
+2. **Public identity:** are you happy to be named and visible (photo, LinkedIn)? Named, real people are cited far more than anonymous sites. Recommendation: yes.
+3. **Time per week** you can give to posting and outreach. The plan assumes about 5 hours.
+
+## 6. First 10 actions (in order)
+1. Verify Search Console and Bing Webmaster; submit the sitemap. (owner)
+2. Cloudflare: HTTPS redirect and www redirect. (owner)
+3. Merge and deploy the pending site changes. (Claude, on your go)
+4. Schema upgrade, sameAs, Person, analytics fix, alt text, Lighthouse fixes. (Claude)
+5. Create LinkedIn, X, GitHub, Crunchbase profiles with identical wording. (owner)
+6. Claim the ChatGPT Business Hub profile. (owner)
+7. Run the baseline check on ourselves and save screenshots. (Claude + owner)
+8. Publish "How we check" with the method and baseline date. (Claude)
+9. Publish the first data piece for the chosen trade and city. (Claude drafts, owner checks)
+10. Submit to the first five directories and share the data piece. (owner)
