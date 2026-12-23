@@ -1,3 +1,5 @@
+import { owner } from "../config/site";
+
 /** Verbatim from the prototype home page. Also feeds the FAQPage JSON-LD, so it must match what is visible. */
 export const FAQ: { q: string; a: string }[] = [
   {
@@ -27,6 +29,10 @@ export const FAQ: { q: string; a: string }[] = [
   {
     q: "Which businesses is this for?",
     a: "Local service businesses where one new customer is worth hundreds of dollars or more: plumbers, roofers, HVAC, pool service, dentists and similar. I tailor the questions, directories and competitors to your trade and city.",
+  },
+  {
+    q: "How will you contact me, and what happens to my details?",
+    a: `I answer by email from ${owner.email}, and send your screenshots there within 1 business day. I only phone you if you gave a number and it is useful, for example to agree a time to set up access. I do not add you to a mailing list and I do not sell your details. Reply "stop" at any time and I will stop and delete them.`,
   },
   {
     q: "How do I pay?",
