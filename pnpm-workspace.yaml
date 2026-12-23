@@ -6,3 +6,8 @@ onlyBuiltDependencies:
   - workerd
   - sharp
   - lefthook
+# Pin build-time transitive deps past their high advisories (CI runs `pnpm audit --audit-level high`).
+overrides:
+  "@vercel/routing-utils>path-to-regexp": "^6.3.0"
+  "@mapbox/node-pre-gyp>tar": "^8.0.2"
+  "css-select>domutils": "^4.1.0"
