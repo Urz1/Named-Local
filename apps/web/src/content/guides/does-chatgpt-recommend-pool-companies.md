@@ -21,9 +21,9 @@ I have not published any results of my own checks, and I am not publishing made-
 ## What public research says
 
 - One 2026 survey reports that 52% of US consumers used an AI tool to research a local business in the past 30 days.<sup><a href="#src-soci">1</a></sup> That is one survey; I treat it as a signal.
-- A November 2026 report on local AI search found that pool service companies were not named at a rate of 75.3%, the highest share of the trades it studied.<sup><a href="#src-localfalcon">2</a></sup>
+- A November 2026 report on local AI search found that 75.3% of small pool service businesses were not named by any of the four AI tools tested, the highest share of the business types it studied.<sup><a href="#src-localfalcon">2</a></sup>
 - AI tools read your Google Business Profile, your website, your reviews and your listings when they answer.
-- OpenAI launched a free "Businesses in ChatGPT" profile in November 2026. You can claim yours and see mentions and clicks. OpenAI says claiming does not guarantee higher placement or sales.<sup><a href="#src-openai-businesses">3</a></sup> I believe them.
+- OpenAI launched a "Businesses in ChatGPT" profile, free at launch, in November 2026. You can claim yours and see mentions and clicks. OpenAI says claiming does not guarantee higher placement or sales.<sup><a href="#src-openai-businesses">3</a></sup> I believe them.
 
 ## What is not known
 

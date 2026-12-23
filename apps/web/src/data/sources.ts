@@ -18,28 +18,28 @@ export const SOURCES: Record<string, Source> = {
     id: "soci",
     publisher: "SOCi",
     title: "Local Discovery Index 2026",
-    date: "2026",
+    date: "24 September 2026",
     supports:
-      "52% of US consumers used an AI tool to research a local business in the past 30 days, up from about 9% a year earlier.",
-    url: null,
+      "52% of US consumers used an AI tool to research a local business in the past 30 days, up from 9% a year earlier (survey of more than 1,000 US consumers). SOCi sells local marketing software.",
+    url: "https://www.soci.ai/blog/ai-local-search-verification-loop/",
   },
   localfalcon: {
     id: "localfalcon",
     publisher: "Local Falcon",
     title: "The State of Local AI Search Report",
-    date: "November 2026",
+    date: "26 November 2026",
     supports:
-      "63.9% of businesses in the Google Maps top 20 are not named by any AI tool; pool services were highest among the trades studied at 75.3%.",
-    url: null,
+      "63.9% of businesses in the Google Maps top 20 are not named by any of the four AI tools tested; among small businesses, pool services were highest of the types studied at 75.3%.",
+    url: "https://www.localfalcon.com/research/the-state-of-local-ai-search-report",
   },
   "openai-businesses": {
     id: "openai-businesses",
     publisher: "OpenAI",
     title: "Businesses in ChatGPT (free profile claim, mentions and clicks)",
-    date: "November 2026",
+    date: "10 November 2026",
     supports:
-      "OpenAI launched a free business profile you can claim; OpenAI says claiming does not guarantee higher placement or sales.",
-    url: null,
+      "OpenAI launched a business profile you can claim, free at launch (OpenAI has not ruled out charging later); OpenAI says claiming does not guarantee higher placement or sales.",
+    url: "https://openai.com/index/introducing-businesses-chatgpt/",
   },
   "google-fake-engagement": {
     id: "google-fake-engagement",
@@ -58,15 +58,6 @@ export const SOURCES: Record<string, Source> = {
     supports:
       "Use your real-world business name (no added keywords), pick accurate categories, and list only areas you serve; Google can suspend profiles that break the guidelines.",
     url: "https://support.google.com/business/answer/3038177",
-  },
-  "competitor-prices": {
-    id: "competitor-prices",
-    publisher: "Each seller's own pricing page",
-    title: "Competitor price comparison, collected by WhenAIAsks",
-    date: "21 December 2026",
-    supports:
-      "The costs in the comparison table. Prices change; check the seller before you decide.",
-    url: null,
   },
 };
 

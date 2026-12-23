@@ -1,7 +1,6 @@
 ---
 import OwnerDetails from "../components/OwnerDetails.astro";
 import { LAST_UPDATED } from "../config/site";
-import { showDraftBanner } from "../lib/seo";
 import Base from "./Base.astro";
 
 interface Props {
@@ -16,11 +15,6 @@ interface Props {
 const { title, description, path, heading = title, tagline, owner = true } = Astro.props;
 ---
 <Base title={title} description={description} path={path} og="/og/home.png">
-  {showDraftBanner && (
-    <div class="draft-banner" role="note">
-      <div class="wrap"><strong>Draft.</strong> This page is written in plain words and has not been reviewed by a lawyer. Owner details are filled in from one config file before launch.</div>
-    </div>
-  )}
   <div class="wrap page-head">
     <h1>{heading}</h1>
     <p class="lede">{tagline} Last updated: {LAST_UPDATED}.</p>

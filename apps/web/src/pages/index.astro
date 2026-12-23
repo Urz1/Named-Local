@@ -16,7 +16,6 @@ import { faqLd, serviceLd } from "../lib/seo";
 
 const stats = ["soci", "localfalcon"];
 const n = (id: string) => stats.indexOf(id) + 1;
-const compare = ["competitor-prices"];
 const cases = PROOF.length ? PROOF : import.meta.env.DEV ? DEMO_PROOF : [];
 const isDemo = PROOF.length === 0;
 ---
@@ -141,7 +140,7 @@ const isDemo = PROOF.length === 0;
   <section class="section section--tint" id="price" aria-labelledby="price-h">
     <div class="wrap">
       <h2 id="price-h">One clear price</h2>
-      <p class="sub">Agencies sell AI visibility for $1,000+ a month. An automatic PDF report costs $49 and nobody reads it. This sits in between: a real fix, for less than one job.<Cite id="competitor-prices" n={1} /></p>
+      <p class="sub">One fixed price, shown before you pay. A real fix, for less than one job.</p>
       <ul class="ledger">
         <li class="ledger__row">
           <p class="ledger__price">$0<small>the check</small></p>
@@ -193,28 +192,6 @@ const isDemo = PROOF.length === 0;
       </ul>
       <p class="launch"><strong>Launch offer:</strong> the first 5 clients pay <strong>{price("launch")}</strong> for the full Fix. In return, I ask for a short review and permission to share the before/after result (business name can stay private).</p>
 
-      <details style="margin-top:var(--nl-space-6);max-width:56rem">
-        <summary style="cursor:pointer;font-weight:600;padding:0.75rem 0;min-height:48px">How this compares to other options (costs from each seller's own page, 21 Dec 2026)</summary>
-        <div class="table-wrap">
-          <table>
-            <caption>Costs as published by each seller on 21 December 2026. Prices change.</caption>
-            <thead><tr><th scope="col">Option</th><th scope="col">Cost</th><th scope="col">Who does the work</th><th scope="col">Before/after proof</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Free AI Check (WhenAIAsks)</th><td>$0</td><td>Me</td><td>Screenshots of who is named</td></tr>
-              <tr><th scope="row">AI Visibility Fix (WhenAIAsks)</th><td>{price("fix")} once</td><td>Me</td><td>Day 14 and day 30 re-check</td></tr>
-              <tr><th scope="row">Fix + Watch (WhenAIAsks)</th><td>{price("fixwatch")} once, then {monthly("fixwatch")}</td><td>Me</td><td>Monthly</td></tr>
-              <tr><th scope="row">Come Through Media setup</th><td>$297 once</td><td>Them (with a website)</td><td>Monthly re-check in the $346/month plan</td></tr>
-              <tr><th scope="row">Come Through Media Get Found</th><td>$997 + $346/month</td><td>Them</td><td>Monthly</td></tr>
-              <tr><th scope="row">oGoing.ai</th><td>$14.95 to $199/month</td><td>You (from their list)</td><td>Monthly score</td></tr>
-              <tr><th scope="row">FoundByName</th><td>$249/month</td><td>Them for a page; you paste fixes</td><td>Weekly</td></tr>
-              <tr><th scope="row">General agency retainer</th><td>$2,500 to $5,000/month</td><td>Them</td><td>Usually vanity numbers</td></tr>
-              <tr><th scope="row">Angi / Thumbtack / Google LSA</th><td>$44 to $300 per lead</td><td>You chase leads</td><td>Lead counts</td></tr>
-              <tr><th scope="row">Do it yourself</th><td>Free</td><td>You</td><td>None</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </details>
-      <Footnotes ids={compare} heading="Source for the price comparison" />
     </div>
   </section>
 

@@ -81,11 +81,6 @@ describe("sources", () => {
     const pending = Object.values(SOURCES)
       .filter((s) => s.url === null)
       .map((s) => s.id);
-    expect(pending.sort()).toEqual([
-      "competitor-prices",
-      "localfalcon",
-      "openai-businesses",
-      "soci",
-    ]);
+    expect(pending.sort()).toEqual([]);
   });
 });

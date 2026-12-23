@@ -1,5 +1,5 @@
 import { PLANS, PRODUCT_NAME } from "@named-local/core";
-import { legalReviewed, owner, ownerIsPlaceholder, siteUrl } from "../config/site";
+import { owner, ownerIsPlaceholder, siteUrl } from "../config/site";
 import { FAQ } from "../data/faq";
 
 export const SITE_NAME = PRODUCT_NAME;
@@ -77,5 +77,3 @@ export const articleLd = (a: ArticleLdInput) => ({
   author: { "@id": abs("/#org") },
   publisher: { "@id": abs("/#org") },
 });
-
-export const showDraftBanner = !legalReviewed;

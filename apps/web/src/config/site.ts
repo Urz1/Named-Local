@@ -19,4 +19,4 @@ export const googleAdsId: string = import.meta.env.PUBLIC_GOOGLE_ADS_ID ?? "";
 export const adsLeadLabel: string = import.meta.env.PUBLIC_GOOGLE_ADS_LEAD_LABEL ?? "";
 export const metaPixelId: string = import.meta.env.PUBLIC_META_PIXEL_ID ?? "";
 
-export const LAST_UPDATED = "22 December 2026";
+export const LAST_UPDATED = "23 December 2026";

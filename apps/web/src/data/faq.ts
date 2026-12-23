@@ -30,6 +30,6 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How do I pay?",
-    a: "By invoice before the work starts: bank transfer or a payment link. The free check needs no payment at all.",
+    a: "I send you an invoice before the work starts. You pay it by US bank transfer (ACH) in US dollars, with the details on the invoice. Nothing is charged until you have the invoice and say yes. The free check needs no payment at all.",
   },
 ];
