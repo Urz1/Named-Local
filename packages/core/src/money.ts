@@ -2,7 +2,13 @@ import { MAX_AMOUNT_CENTS, PLANS, type PlanKey } from "./constants";
 
 /** Dollars (possibly fractional, from a form or legacy export) -> integer cents. */
 export function dollarsToCents(dollars: unknown): number {
-  const n = Number(dollars);
+  let n: number;
+  try {
+    n = Number(dollars);
+  } catch {
+    // An object whose toString/valueOf is broken (for example {toString: 0}) makes Number() throw.
+    return 0;
+  }
   if (!Number.isFinite(n) || n <= 0) return 0;
   return Math.min(Math.round(n * 100), MAX_AMOUNT_CENTS);
 }

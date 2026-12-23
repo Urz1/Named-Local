@@ -41,6 +41,8 @@ describe("dollarsToCents", () => {
     expect(dollarsToCents("abc")).toBe(0);
     expect(dollarsToCents(null)).toBe(0);
     expect(dollarsToCents(1e12)).toBe(MAX_AMOUNT_CENTS);
+    // Regression: found by the property test (CI seed 772672216). Number() throws on this object.
+    expect(dollarsToCents({ toString: 0 })).toBe(0);
   });
   it("property: always an integer within 0..cap", () => {
     fc.assert(
