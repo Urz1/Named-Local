@@ -14,7 +14,7 @@ Written 2026-12-23. Goal: whenaiasks.com passes its own check first. We only sel
 |---|---|---|
 | 1 | No evidence the domain is indexed: searching for the brand and the domain returns nothing from the site | Nothing else works until Google and Bing know the site |
 | 2 | `http://` and `www.` both answer 200 instead of redirecting to `https://whenaiasks.com` | Duplicate versions split signals |
-| 3 | Only 12 URLs; 5 guides, all pool-only, while the home page is for every trade | Thin content and an unclear topic |
+| 3 | Only 12 URLs; the product covers 5 trades (pool, plumbing, roofing, HVAC, dental) and any other local service, but all 5 guides are about pool companies | Content does not match the service-agnostic positioning; plumbers, roofers, HVAC and dental owners find nothing for them |
 | 4 | No named entity outside the site (no LinkedIn, Crunchbase, directories, sameAs links) | AI tools trust what several independent sources say |
 | 5 | No backlinks (new domain) | Biggest ranking and citation factor |
 | 6 | No measurement: Search Console, Bing Webmaster Tools and an AI mention log are not set up | Can't prove anything |
@@ -57,9 +57,11 @@ This is the credibility asset.
 - Tools: our own admin has the assisted check; use it and keep the exports.
 
 ### Phase 2: Content that earns citations (weeks 2 to 12)
-Decide the wedge first (see section 5). Then:
-- [ ] Rebuild the guides around one trade and one city to start. The home page says every trade but the guides are pool-only; the site must be consistent.
-- [ ] **Original data pieces** (the best link and AI-citation material): "We asked ChatGPT, Gemini and Perplexity who the best [trade] in [city] is. Here is who they named and why." Use real runs, dated, with screenshots and a method note. No business named negatively; describe patterns.
+WhenAIAsks is service-agnostic, so the content is too. Structure: one **method hub** that applies to every trade, plus one **section per trade** with the same set of guides, so nothing is pool-only.
+- [ ] Keep the 5 pool guides as the first trade section, and clone the set for plumbing, roofing, HVAC and dental (each rewritten with that trade's questions, directories and sources; never a find-and-replace).
+- [ ] Add trade landing pages under `/trades/<trade>/` that link to that trade's guides and the free check, and list them in the sitemap and `llms.txt`.
+- [ ] A general section for any other local service ("AI visibility for local service businesses") so unlisted trades land somewhere.
+- [ ] **Original data pieces** (the best link and AI-citation material): "We asked ChatGPT, Gemini and Perplexity who the best [trade] in [city] is. Here is who they named and why." Use real runs, dated, with screenshots and a method note. No business named negatively; describe patterns. Rotate across trades so each trade gets one, and add a cross-trade summary ("which trades AI names least").
 - [ ] Answer-first pages for the exact questions owners type: "does ChatGPT recommend my business", "how to get my business named by ChatGPT", "how to claim your business in ChatGPT", "AI search vs Google Maps for contractors". Each: a direct answer in the first 2 sentences, a short numbered process, a sourced figure, an FAQ, a visible author and date.
 - [ ] One free tool or checklist (a 10-question DIY check sheet) as a lead magnet and link target.
 - [ ] Internal links: every guide links to the free check and to two sibling guides.
@@ -96,7 +98,7 @@ Targets are goals, not promises. If a metric stalls for 6 weeks, change the tact
 - Keep `/report/` and `/lp/` out of the index (already done).
 
 ## 5. Decisions needed from the owner
-1. **Wedge:** which trade and which city first? The docs already study pool service in Phoenix (`docs/business/files/09-phoenix-demand.md`); the guides are pool-only. Recommendation: stay with pool service + Phoenix for content and outreach, and keep the home page general.
+1. **Order of trades and one starting city for the data pieces.** The site stays service-agnostic. The order only decides which trade gets the first guide set and data piece, because we cannot write five well at once. Recommendation: pick the trade where you can reach owners fastest; the guides for the other four follow in the order you choose. Pool is already written, so it ships first at no extra cost.
 2. **Public identity:** are you happy to be named and visible (photo, LinkedIn)? Named, real people are cited far more than anonymous sites. Recommendation: yes.
 3. **Time per week** you can give to posting and outreach. The plan assumes about 5 hours.
 
@@ -109,5 +111,5 @@ Targets are goals, not promises. If a metric stalls for 6 weeks, change the tact
 6. Claim the ChatGPT Business Hub profile. (owner)
 7. Run the baseline check on ourselves and save screenshots. (Claude + owner)
 8. Publish "How we check" with the method and baseline date. (Claude)
-9. Publish the first data piece for the chosen trade and city. (Claude drafts, owner checks)
+9. Publish the method hub and the first data piece, then the guide set for the next trade. (Claude drafts, owner checks)
 10. Submit to the first five directories and share the data piece. (owner)
