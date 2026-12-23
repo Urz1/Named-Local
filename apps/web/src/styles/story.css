@@ -1077,6 +1077,53 @@ h3 {
     transform: translateX(-50%);
   }
 }
+/* dancing labels: each word bobs and tilts on its own beat while the strip scrolls */
+@media (prefers-reduced-motion: no-preference) {
+  .ticker__track span {
+    display: inline-block;
+    transform-origin: 50% 80%;
+    animation: tick-dance 0.9s ease-in-out infinite;
+  }
+  .ticker__track span:nth-child(8n + 2) {
+    animation-delay: -0.15s;
+  }
+  .ticker__track span:nth-child(8n + 3) {
+    animation-delay: -0.3s;
+  }
+  .ticker__track span:nth-child(8n + 4) {
+    animation-delay: -0.45s;
+  }
+  .ticker__track span:nth-child(8n + 5) {
+    animation-delay: -0.6s;
+  }
+  .ticker__track span:nth-child(8n + 6) {
+    animation-delay: -0.75s;
+  }
+  .ticker__track span:nth-child(8n + 7) {
+    animation-delay: -0.9s;
+  }
+  .ticker__track span:nth-child(8n + 8) {
+    animation-delay: -1.05s;
+  }
+  .ticker__track span::after {
+    display: inline-block;
+    animation: tick-spin 3.2s linear infinite;
+  }
+}
+@keyframes tick-dance {
+  0%,
+  100% {
+    transform: perspective(400px) translateX(-0.12em) rotate(-8deg) skewX(-6deg) rotateX(14deg);
+  }
+  50% {
+    transform: perspective(400px) translateX(0.12em) rotate(8deg) skewX(6deg) rotateX(-14deg);
+  }
+}
+@keyframes tick-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 
 /* big numbers */
 .bignums {
