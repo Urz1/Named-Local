@@ -7,6 +7,8 @@ const raw: SiteConfig = cfg;
 export const siteUrl: string = (import.meta.env.PUBLIC_SITE_URL || raw.siteUrl).replace(/\/$/, "");
 export const owner = raw.owner;
 export const legalReviewed = raw.legalReviewed;
+/** Public profile URLs (LinkedIn, X, GitHub, Crunchbase...). Add each one here once the account exists. */
+export const profiles: string[] = (raw as { profiles?: string[] }).profiles ?? [];
 export const ownerIsPlaceholder = (v: string) => isPlaceholder(v);
 
 export const apiUrl: string = (import.meta.env.PUBLIC_API_URL ?? "").replace(/\/$/, "");

@@ -1,5 +1,5 @@
 import { PLANS, PRODUCT_NAME } from "@named-local/core";
-import { owner, ownerIsPlaceholder, siteUrl } from "../config/site";
+import { owner, ownerIsPlaceholder, profiles, siteUrl } from "../config/site";
 import { FAQ } from "../data/faq";
 
 export const SITE_NAME = PRODUCT_NAME;
@@ -20,6 +20,36 @@ export const organizationLd = () => ({
   description:
     "A one-person service for local service businesses: AI visibility checks, fixes and re-checks.",
   ...(ownerIsPlaceholder(owner.email) ? {} : { email: owner.email }),
+  areaServed: { "@type": "Country", name: "United States" },
+  knowsAbout: [
+    "AI search visibility for local businesses",
+    "Google Business Profile",
+    "Local business listings and schema markup",
+  ],
+  founder: { "@id": abs("/#owner") },
+  ...(profiles.length > 0 ? { sameAs: profiles } : {}),
+  ...(ownerIsPlaceholder(owner.email)
+    ? {}
+    : {
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          email: owner.email,
+          availableLanguage: "English",
+        },
+      }),
+});
+
+/** The one person behind the service. Named authors and founders are easier for readers and AI tools to trust. */
+export const ownerLd = () => ({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": abs("/#owner"),
+  name: owner.name,
+  jobTitle: "Founder",
+  url: abs("/about/"),
+  worksFor: { "@id": abs("/#org") },
+  ...(profiles.length > 0 ? { sameAs: profiles } : {}),
 });
 
 export const faqLd = () => ({
@@ -74,6 +104,6 @@ export const articleLd = (a: ArticleLdInput) => ({
   image: abs(`/og${a.path.replace(/\/$/, "")}.png`),
   datePublished: a.published.toISOString().slice(0, 10),
   dateModified: a.updated.toISOString().slice(0, 10),
-  author: { "@id": abs("/#org") },
+  author: { "@id": abs("/#owner") },
   publisher: { "@id": abs("/#org") },
 });

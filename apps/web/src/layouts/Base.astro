@@ -9,7 +9,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Tracking from "../components/Tracking.astro";
 import { plausibleDomain } from "../config/site";
-import { DEFAULT_DESCRIPTION, SITE_NAME, abs, organizationLd } from "../lib/seo";
+import { DEFAULT_DESCRIPTION, SITE_NAME, abs, organizationLd, ownerLd } from "../lib/seo";
 
 interface Props {
   title: string;
@@ -37,7 +37,7 @@ const {
 } = Astro.props;
 const fullTitle = path === "/" ? title : `${title} | ${SITE_NAME}`;
 const canonical = abs(path);
-const ld = [organizationLd(), ...jsonLd];
+const ld = [organizationLd(), ownerLd(), ...jsonLd];
 ---
 <!doctype html>
 <html lang="en">

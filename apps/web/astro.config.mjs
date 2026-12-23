@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
@@ -32,6 +32,16 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !page.endsWith("/404/") && !page.includes("/report/") && !page.includes("/lp/"),
+      // lastmod only where we know it is true: a guide's own "updated" date. Never the build date.
+      serialize(item) {
+        const m = item.url.match(/\/guides\/([^/]+)\/$/);
+        const file = m && new URL(`./src/content/guides/${m[1]}.md`, import.meta.url);
+        if (file && existsSync(file)) {
+          const u = readFileSync(file, "utf8").match(/^updated:\s*(\d{4}-\d{2}-\d{2})/m);
+          if (u) item.lastmod = new Date(`${u[1]}T00:00:00Z`).toISOString();
+        }
+        return item;
+      },
     }),
   ],
 });
