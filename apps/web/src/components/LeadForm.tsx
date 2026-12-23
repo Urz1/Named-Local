@@ -8,6 +8,7 @@ import {
 } from "@named-local/core";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { owner } from "../config/site";
 
 interface Props {
   apiUrl: string;
@@ -252,7 +253,7 @@ export default function LeadForm({ apiUrl, turnstileSiteKey }: Props) {
           <h3>Got it. Your request is in.</h3>
           <p>
             I will run your free check and email the screenshots within 1 business day. If you do
-            not hear back, reply to any email from me.
+            not hear back, write to <a href={`mailto:${owner.email}`}>{owner.email}</a>.
           </p>
           <p className="small">Nothing was charged and nothing is needed from you now.</p>
         </div>
