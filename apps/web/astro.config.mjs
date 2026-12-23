@@ -29,6 +29,9 @@ export default defineConfig({
   },
   integrations: [
     react(),
-    sitemap({ filter: (page) => !page.endsWith("/404/") && !page.includes("/report/") && !page.includes("/lp/") }),
+    sitemap({
+      filter: (page) =>
+        !page.endsWith("/404/") && !page.includes("/report/") && !page.includes("/lp/"),
+    }),
   ],
 });

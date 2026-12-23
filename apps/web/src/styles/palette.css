@@ -1,0 +1,37 @@
+/* Story layer. Loaded after site.css: recolours the shared tokens for the public site and styles the narrative homepage. */
+@font-face {
+  font-family: "Fraunces Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+
+:root {
+  /* Palette from the subject: a highlighter marking a name on a printed answer.
+     Aubergine ink, a pale lilac-grey sheet, marigold for "named". Missing is shown by redaction, not by red. */
+  --nl-sand-50: #f8f6fa;
+  --nl-sand-100: #eeeaf1;
+  --nl-sand-200: #ded8e4;
+  --nl-sand-300: #bdb3c6;
+  --nl-ink-900: #22112a;
+  --nl-ink-700: #48344f;
+  --nl-ink-600: #5c4863;
+  --nl-teal-800: #3a1d44;
+  --nl-teal-900: #270f30;
+  --nl-teal-100: #e6dcec;
+  --nl-tile-500: #3a1d44;
+  --nl-sun-400: #f5b014;
+  --nl-sun-100: #fde9b0;
+  --nl-clay-700: #7d2350;
+  --nl-moss-700: #3a1d44;
+  --nl-focus: #3a1d44;
+  --nl-ring: 0 0 0 3px rgba(245, 176, 20, 0.55);
+  --nl-page: 82rem;
+  --nl-radius-sm: 2px;
+  --nl-radius: 3px;
+  --nl-radius-lg: 3px;
+  --nl-font-display: "Fraunces Variable", Georgia, serif;
+  --nl-font-body: "Archivo Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+}

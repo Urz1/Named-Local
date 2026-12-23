@@ -1227,3 +1227,226 @@ html,
 body {
   overflow-x: clip;
 }
+
+/* ================= inner pages: plate headers, tiles, numbered sections, guide cards ================= */
+.page-head {
+  --ph: url("/img/craft-tools.webp");
+  position: relative;
+  isolation: isolate;
+  margin-top: -4.25rem;
+  padding: 7.5rem 0 2.5rem;
+  color: #fff;
+}
+.page-head--b {
+  --ph: url("/img/hero-plumber.webp");
+}
+.page-head::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(180deg, rgba(34, 17, 42, 0.35) 0%, rgba(34, 17, 42, 0.92) 100%),
+    var(--ph) center / cover,
+    #3a1d44;
+  background-blend-mode: normal, luminosity, normal;
+}
+.page-head h1 {
+  color: #fff;
+  max-width: 20ch;
+  font-size: clamp(2.1rem, 8vw, 3.4rem);
+  line-height: 1.05;
+  margin-bottom: var(--nl-space-3);
+}
+.page-head .lede,
+.page-head p {
+  color: #e6dcec;
+  max-width: 38rem;
+}
+.page-head a {
+  color: var(--nl-sun-400);
+}
+.page-head .meta {
+  font-size: 0.85rem;
+  margin-bottom: var(--nl-space-3);
+}
+.draft-banner {
+  position: relative;
+  z-index: 2;
+}
+
+/* numbered sections for the long reading pages */
+.prose--steps {
+  counter-reset: sec;
+  padding-top: var(--nl-space-6);
+}
+.prose--steps > h2::before {
+  counter-increment: sec;
+  content: counter(sec, decimal-leading-zero);
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--nl-sun-400);
+  color: #22112a;
+  font-family: var(--nl-font-body);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.prose--steps > h2 {
+  margin-top: var(--nl-space-7);
+}
+.prose--steps > h2:first-child {
+  margin-top: 0;
+}
+
+.tiles {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+.tiles li {
+  position: relative;
+  margin: 0;
+  padding: 1rem 1rem 1rem 3.2rem;
+  background: #fff;
+  border: 1px solid var(--nl-sand-300);
+  border-radius: 1.1rem;
+}
+.tiles li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0.95rem;
+  top: 0.95rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--nl-sun-400);
+  color: #22112a;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.tiles--no li::before {
+  content: "\2715";
+  background: #22112a;
+  color: #fff;
+}
+
+/* guides: numbered colour cards */
+.guide-list {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: var(--nl-space-6) 0 0;
+  counter-reset: g;
+}
+@media (min-width: 48rem) {
+  .guide-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.guide-list li.card {
+  counter-increment: g;
+  position: relative;
+  padding: 1.4rem 1.4rem 1.6rem;
+  border: 1px solid #22112a;
+  border-radius: 1.5rem;
+  background: #fff;
+  transition: transform 0.2s ease;
+}
+.guide-list li.card:hover {
+  transform: translateY(-3px);
+}
+.guide-list li.card::before {
+  content: counter(g, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.7rem;
+  font-family: var(--nl-font-display);
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.guide-list li.card:nth-child(3n + 1) {
+  background: #22112a;
+  color: #fff;
+}
+.guide-list li.card:nth-child(3n + 1)::before {
+  color: var(--nl-sun-400);
+}
+.guide-list li.card:nth-child(3n + 2) {
+  background: var(--nl-sun-400);
+}
+.guide-list li.card a.title {
+  color: inherit;
+  font-family: var(--nl-font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.guide-list li.card a.title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* guide article extras */
+.cta-band {
+  background: #22112a;
+  color: #fff;
+  border: 0;
+  border-radius: 1.6rem;
+  padding: 1.8rem 1.4rem;
+}
+.cta-band h2,
+.cta-band p {
+  color: #fff;
+}
+.cta-band .btn {
+  background: var(--nl-sun-400);
+  color: #22112a;
+  border-color: var(--nl-sun-400);
+}
+.related {
+  border-radius: 1.2rem;
+}
+.read-progress {
+  position: fixed;
+  z-index: 70;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--nl-sun-400);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    display: block;
+    animation: read-grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes read-grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.draft-banner {
+  background: var(--nl-sun-400);
+  color: #22112a;
+  font-size: 0.85rem;
+  padding: 0.6rem 0 0.6rem;
+  padding-top: 5rem;
+  margin-bottom: -4.25rem;
+  border: 0;
+}
