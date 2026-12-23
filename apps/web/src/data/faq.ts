@@ -15,6 +15,22 @@ export const FAQ: { q: string; a: string }[] = [
     a: "Fair point. The Fix also cleans your Google profile, reviews and website, which helps Maps too. AI is a new lane, not a replacement. If your Maps traffic is strong and you do not want to add a lane, the free check will show you where you stand and you can stop there.",
   },
   {
+    q: "Who am I dealing with, and where are you based?",
+    a: "One person: Sadam Husen Ali, working from Addis Ababa, Ethiopia. I work with local businesses in the US by email, so time zones do not get in the way and I reply within 1 business day. There is no sales team and no call centre. You can write to me directly at any time.",
+  },
+  {
+    q: "Is it safe to give you access to my Google profile and website?",
+    a: "I ask for manager access only, never owner access, and only to the things the work needs. You send the invite yourself, so you can see exactly what I can touch, and you can remove me at any time. I never ask for your passwords. When the work ends I remove my access and your accounts stay yours.",
+  },
+  {
+    q: "Will you change or post anything without asking me?",
+    a: "No. You approve text before it goes live. I do not post as you, I do not contact your customers, and I do not write or buy reviews. For review requests I give you a ready-made message and you send it to your own customers.",
+  },
+  {
+    q: "Is there a catch with the free check, and will you chase me?",
+    a: "No catch. You get the screenshots with nothing to pay and no call required. If you decide not to go further, that is fine. I may follow up once to make sure the screenshots reached you; after that it is up to you, and if you ask me to stop I stop and delete your details.",
+  },
+  {
     q: "How much of my time does it take?",
     a: "About 10 minutes. You accept a Google Business Profile invite, give website access (or your web person's email), name 3 happy customers, and confirm facts only you know: prices, years in business, licence, payment methods, towns served. I do the rest.",
   },
