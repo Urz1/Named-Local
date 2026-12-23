@@ -10,6 +10,7 @@ const PAGES = [
   "/guides/google-business-profile-pool-company/",
   "/guides/first-20-pool-customers/",
   "/about/",
+  "/how-we-check/",
   "/terms/",
   "/refund/",
   "/privacy/",

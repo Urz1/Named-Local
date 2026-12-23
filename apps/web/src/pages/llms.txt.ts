@@ -22,6 +22,7 @@ export async function GET() {
 ## Pages
 - [Home](${abs("/")})
 - [About](${abs("/about/")})
+- [How we check](${abs("/how-we-check/")}): the method and our own results
 - [Guides](${abs("/guides/")})
 ${guides.map((g) => `- [${g.data.title}](${abs(`/guides/${g.id}/`)}): ${g.data.description}`).join("\n")}
 - [Privacy](${abs("/privacy/")})

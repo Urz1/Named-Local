@@ -1,0 +1,48 @@
+---
+import Legal from "../layouts/Legal.astro";
+---
+<Legal
+  title="How we check whether AI names a business"
+  description="The exact method WhenAIAsks uses: real customer questions, four AI tools, three runs each, dated screenshots, and a rate instead of a single answer. Includes our own results."
+  path="/how-we-check/"
+  tagline="The method, in the open, and our own results."
+>
+  <h2>The short answer</h2>
+  <p>I ask each AI tool the questions a customer would really ask, three times each, keep the screenshots and the date, and count how often a business is named. One answer proves nothing because AI answers change from run to run. A rate does.</p>
+
+  <h2>The steps</h2>
+  <ol>
+    <li><strong>Write the questions.</strong> Ten real customer questions for the trade and city, such as "who is the best plumber in Mesa?" or "who fixes a leaking water heater near me?". They are written the way a customer types, not the way a marketer would.</li>
+    <li><strong>Ask four tools.</strong> ChatGPT, Google AI, Gemini and Perplexity. The free check uses five questions on three tools.</li>
+    <li><strong>Repeat three times.</strong> Each question is asked three times per tool, in a fresh session, because the same question can return different names minutes apart. The full check is 10 questions × 4 tools × 3 runs, which is 120 answers.</li>
+    <li><strong>Record everything.</strong> For each answer: the date, the tool, whether the business was named, where in the list, who else was named, and a screenshot.</li>
+    <li><strong>Report a rate.</strong> "Named in 4 of 120 checks" is a result. "ChatGPT named you once" is not.</li>
+    <li><strong>Check again.</strong> The same questions, the same tools, the same way, on day 14 and day 30, so any change is real and comparable.</li>
+  </ol>
+
+  <h2>What I do not do</h2>
+  <ul>
+    <li>I do not use one lucky or unlucky answer as a result.</li>
+    <li>I do not change the questions between checks to make the numbers look better.</li>
+    <li>I do not hide results that show no change.</li>
+    <li>AI tools differ by place, device and day, so every result is a snapshot with a date, not a promise about the future.</li>
+  </ul>
+
+  <h2>Our own results</h2>
+  <p>A business that sells this should be able to pass it. So I run the same check on WhenAIAsks itself and publish what it shows, including the bad news. The questions are the kind a business owner would ask when looking for this service.</p>
+
+  <h3>Day 0: 23 December 2026 (the site had just launched)</h3>
+  <div class="table-wrap">
+    <table>
+      <caption>First results. More tools and runs will be added as they are done.</caption>
+      <thead><tr><th scope="col">Tool</th><th scope="col">Question</th><th scope="col">Was WhenAIAsks named?</th><th scope="col">Who was named</th></tr></thead>
+      <tbody>
+        <tr><td>Perplexity (signed out)</td><td>"Is there a free AI visibility check for local service businesses?"</td><td>No</td><td>BrightLocal, Cheers, Loop Fans, Locan</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>This is one answer on one tool, so it is a start and not a result. The rest of the set (ten questions, four tools, three runs) is being added, and the day 14 and day 30 re-checks will be posted on this page with the dates. The expected day 0 outcome for a site that opened this week is "not named". I am publishing it anyway.</p>
+
+  <h2>Want your own check?</h2>
+  <p>The free check runs this method on five questions for your business and sends you the screenshots. <a href="/#start">Ask for it here</a>.</p>
+</Legal>
