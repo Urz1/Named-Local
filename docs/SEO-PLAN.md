@@ -104,13 +104,36 @@ Targets are goals, not promises. If a metric stalls for 6 weeks, change the tact
 4. **Time:** about 5 hours a week from the owner for accounts, profiles and outreach; Claude does the building and drafting.
 
 ## 5a. Keyword targets and how to test them
-The test is: search a keyword *without our name* and see whether we appear in the top 3. That is the right test, and it is hard, so we aim at the keywords we can win first and work up.
+The test is: search a keyword *without our name* and see whether we appear in the top 3. That is the right test. We start with the keywords we can win soonest, to build the authority that Tier C needs, and we pursue Tier C from the first week.
 
 | Tier | Example searches | Chance of top 3 | When to expect it |
 |---|---|---|---|
 | A. Very specific questions | "does ChatGPT recommend my plumbing business", "how to claim your business in ChatGPT", "why doesn't ChatGPT mention my roofing company" | Realistic: few sites answer these well | months 2 to 4 |
 | B. Service + audience | "AI visibility check for local service businesses", "AI search audit for plumbers" | Possible with strong pages and a few links | months 3 to 6 |
-| C. Broad | "AI visibility", "AI SEO", "GEO services" | Very unlikely; large agencies and tools own these | not a target for now |
+| C. Broad (the long game) | "AI visibility", "AI SEO", "GEO for local business", "AI search for contractors" | Hard, not impossible. Realistic window 12 to 24 months | months 12 to 24, built on A and B |
+
+**How we go after Tier C (we do not skip it)**
+Broad terms are won by topical authority: being the site that covers the whole subject best, and being cited by others for it. We build it in layers, and every Tier A and B page feeds it.
+1. **Topic clusters.** One pillar page per broad term (for example "AI visibility for local businesses: the complete guide") that links to every specific guide, per trade, per question. The pillar gets the links; the cluster proves depth.
+2. **Original data that others must cite.** Dated, repeatable studies across trades and cities (which trades AI names least; what the named businesses have in common). Outlets link to data, not opinions. This is the single biggest lever for broad terms.
+3. **Digital PR.** Pitch each data piece to trade publications, local-marketing newsletters and journalists. One mention in a respected outlet is worth more than dozens of directory links.
+4. **Brand demand.** Searches for "WhenAIAsks" and for the owner's name rise when people see the data, talks and posts. Google reads that as authority.
+5. **Everywhere presence.** Each platform below is a separate way to be found and cited, not a vanity profile.
+6. **Refresh.** Re-run and re-date every study and guide each quarter. Freshness and accuracy beat volume.
+
+**Where we publish (visibility everywhere)**
+| Surface | What we do |
+|---|---|
+| Google and Bing | Sitemap, Search Console, Bing Webmaster, IndexNow, schema |
+| AI answers (ChatGPT, Gemini, Perplexity, Google AI Overviews, Copilot, Claude) | Answer-first pages, `llms.txt`, third-party mentions, ChatGPT Business Hub claim, crawler access |
+| YouTube | Short explainers and screen recordings of our own check, with transcripts; YouTube is a major source for AI answers |
+| LinkedIn | Owner profile and company page; weekly post from real findings |
+| Reddit and forums | Useful, non-promotional answers in trade and local-SEO communities; follow each rule |
+| Quora and Medium/Substack | Repurpose guides with a link back, never a copy-paste |
+| X and short video | Clips of AI answers naming or missing businesses (with permission or generic) |
+| Podcasts, newsletters, associations | Guest spots and free talks for owners |
+| Directories and review sites | Consistent name, description and URL |
+| Image search and Maps-style results | Original diagrams and screenshots with alt text |
 
 Rules:
 - Each target phrase gets one page that answers it in the first two sentences, with the phrase in the title, the headline and the URL.
