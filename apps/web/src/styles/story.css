@@ -1006,7 +1006,8 @@ h3 {
     border-radius: 0.9rem;
     padding: 0.6rem 0.8rem;
     transform: none;
-    opacity: calc(0.3 + var(--t) * 0.7);
+    /* Text stays fully opaque so it always meets contrast; only the marker and border animate. */
+    opacity: 1;
   }
   .assembly .a-piece::before {
     content: "";

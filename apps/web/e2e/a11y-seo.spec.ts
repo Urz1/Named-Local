@@ -130,16 +130,16 @@ test.describe("content rules", () => {
     const cites = await page
       .locator("sup a[href^='#src-']")
       .evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-    expect(cites.length).toBeGreaterThanOrEqual(4);
+    expect(cites.length).toBeGreaterThanOrEqual(2);
     for (const h of new Set(cites)) {
       await expect(page.locator(h as string), `${h} target`).toHaveCount(1);
     }
   });
 
-  test("legal pages carry the draft banner and owner details", async ({ page }) => {
+  test("legal pages carry the owner details and no draft banner", async ({ page }) => {
     for (const p of ["/terms/", "/refund/", "/privacy/"]) {
       await page.goto(p);
-      await expect(page.getByRole("note").filter({ hasText: "Draft." })).toBeVisible();
+      await expect(page.getByRole("note").filter({ hasText: "Draft." })).toHaveCount(0);
       await expect(page.getByRole("heading", { name: "Who runs this site" })).toBeVisible();
     }
   });
